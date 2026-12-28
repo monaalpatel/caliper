@@ -1,6 +1,6 @@
 ---
 name: caliper-data
-description: Design reliable relational schemas, zero-downtime idempotent migrations, single-snapshot consistent reads, soft-delete lifecycles, atomic batch flushes, and fast indexed queries free of N+1 patterns. Use when touching database models, SQL queries, migrations, transactions, balances, or storage flush paths.
+description: Design reliable relational schemas, idempotent rolling migrations, single-snapshot reads, soft-delete lifecycles, durable database commits and file replacement, and fast indexed queries. Use for database models, SQL, migrations, transactions, balances, and storage write paths.
 ---
 
 # Caliper Data
@@ -9,10 +9,17 @@ Data bugs are the most expensive bugs in software. Treat every schema change, ag
 
 ## 1. Consistent Reads & Transactions
 
-- **Single-snapshot reads for derived numbers:** when computing totals, balances, or analytics across multiple queries, read all of them inside **one transaction/snapshot** — never let concurrent writes skew part A vs part B.
+- **Single-snapshot reads for derived numbers:** compute related totals, balances, or analytics in one statement where practical. When multiple statements are necessary, use a transaction isolation level that guarantees a stable read snapshot on the target engine. PostgreSQL's default `READ COMMITTED` takes a new snapshot per statement. `REPEATABLE READ` gives successive reads a stable snapshot for concurrent changes. [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
 - **Atomic multi-step writes:** wrap related writes (record + balance update + status flip + audit entry) in one transaction with explicit rollback on failure.
 - **Stale-write defense:** carry a `version` / `snapshot_version` / updated-timestamp precondition on sheet/record edits; reject mismatched writes with **`409 Conflict`** before overwriting or archiving.
-- **Batch flush hygiene:** inside tight bulk loops (e.g., importing/migrating rows), defer expensive disk/hardware sync flushes until the batch finishes, then execute **one atomic flush** (`fsync` / atomic rename where file-backed). Restore sync state in `finally`.
+- **Batch writes within the durability contract.** For imports or migrations, use bounded transactions or commit batches and acknowledge only completed durable batches. Keep the engine's durability settings in force for acknowledged writes.
+
+### Durable Writes & Crash Boundaries
+
+- **Define what success survives:** application exit, OS crash or power loss, or loss of the active host or storage. Match the acknowledgement point to that guarantee. Host or storage loss requires a durable copy in another failure domain before acknowledgement if zero loss is promised. Use backup and restore for recovery within the documented data-loss window.
+- **Database commits:** wait for the database's durable commit acknowledgement. Verify the effective session, engine, and replication settings against the promise. For example, PostgreSQL `synchronous_commit=off` can acknowledge before WAL is durable. SQLite WAL with `synchronous=NORMAL` can preserve consistency while losing recent commits after power loss. [PostgreSQL WAL settings](https://www.postgresql.org/docs/current/runtime-config-wal.html) · [SQLite synchronous modes](https://sqlite.org/pragma.html#pragma_synchronous)
+- **Single-file replacement on Linux with a filesystem and device that honor sync:** create a temporary file in the destination directory, write the full payload and flush any application buffers, then `fsync` the temporary file and close it. Atomically rename it over the destination and `fsync` the parent directory. Acknowledge success only after all steps succeed. Rename makes the replacement visible atomically. The file sync persists its data, and the directory sync persists the name change. Use the platform or storage provider's documented equivalent on other stacks. [Linux rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html) · [Linux fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html)
+- **Treat a failure after publication as an uncertain outcome.** If the rename succeeded but directory sync failed, the new file can be visible while crash persistence remains uncertain. Report the uncertainty and reconcile state before retrying. For atomic changes spanning multiple files, use an existing transactional store or recovery protocol.
 
 ## 2. Soft-Delete Lifecycle (Business Records)
 
@@ -25,10 +32,10 @@ Never hard-delete financial, operational, or auditable business records in produ
 
 ## 3. Idempotent, Safe Migrations
 
-- **Expand → Backfill → Contract** for zero-downtime schema changes (add nullable column/table → backfill in bounded batches → switch reads/writes → enforce constraints / drop legacy).
-- **Make migrations idempotent:** inspect current schema (`PRAGMA table_info` / `information_schema`) before altering; support widening `CHECK` constraints cleanly when rebuilding tables (e.g., SQLite).
-- **Always preserve rollback:** write/verify the reverse path or snapshot backup before destructive changes.
-- **Test migrations on a disposable copy first:** verify legacy rows survive, stale preconditions fail safely, reopen/restart works, and **explicitly assert the legacy values the migration was meant to remove are gone**.
+- **Expand → Backfill → Cut over → Contract.** On a rolling deploy, expand with a compatible schema first. Verify both deployed app versions can read and write against it, including workers and rollback targets. Specify how writes during the backfill are captured or reconciled.
+- **Make migration steps safe to rerun.** Check the expected schema before applying DDL. Use bounded, idempotent backfill batches and persist progress atomically with their writes or after confirming commit. Protect newer writes from stale backfill values. Reconcile counts and affected domain invariants before cutover.
+- **Define the rollback boundary.** Test app rollback while the expanded schema and data still support the previous version. Defer destructive cleanup until old readers and writers are retired and the rollback window closes. Identify the first incompatible step and verify restore or roll-forward recovery for failures after it.
+- **Test on a disposable copy.** Exercise both app versions where they overlap, interrupt and resume the backfill, and verify reconciliation and recovery. Assert retained records survive and values targeted for removal are gone after cleanup.
 
 ## 4. Query Performance & Indexing
 

@@ -18,7 +18,7 @@ When the user asks to `"deploy"`, `"ship it"`, `"push to production"`, or `"go l
 Run the zero-dependency static scanner across Python, JS/TS, Rust, SQL, YAML, Dockerfiles, and Shell:
 
 ```bash
-# Human-readable summary (exit 0 = no Critical/High findings, exit 1 = blockers found)
+# Human-readable findings and scan coverage
 python3 skills/caliper-security/caliper-preprod/check_security.py .
 
 # Machine-readable JSON for CI
@@ -28,7 +28,8 @@ python3 skills/caliper-security/caliper-preprod/check_security.py . --json
 python3 skills/caliper-security/caliper-preprod/check_security.py . --fail-on medium
 ```
 
-*Always note:* static scanning catches common high-signal patterns fast — it does **not** replace authz logic review, dependency CVE scanning (`pip-audit` / `npm audit` / `cargo audit`), or live staging verification.
+- **Exit 0** means the scan completed with no findings at or above the configured threshold. **Exit 1** means findings met the threshold. **Exit 2** means invalid input or insufficient coverage. A scan with zero nonempty supported files or a selected input that could not be scanned is incomplete. When blocking findings and incomplete coverage coexist, exit 1 takes precedence and the report still flags incomplete coverage.
+- Review the number of files scanned and skipped counts by reason. JSON findings use rule, severity, category, location, and message. Report coverage gaps before marking Ship Gate complete. Use the static scan alongside authorization regression tests, dependency auditing, and staging verification.
 
 ## 3. Eight-Category Ship Gate (Detect Stack First)
 
@@ -36,12 +37,12 @@ Skip checks that don't apply to the detected stack (`package.json`, `pyproject.t
 
 | Code | Category | Critical Must-Pass Checks |
 | :--- | :--- | :--- |
-| **`SEC`** | Security | Zero committed secrets/keys; auth + RBAC + tenant checks (BOLA/BFLA/BOPLA); parameterized SQL; explicit JWT `alg` & OAuth2.1 PKCE; CSRF, CSP/CORS/cookie, `postMessage` origin & XXE guards; path-traversal & SSRF guards; constant-time secret compare; zero `verify=False` / `danger_accept_invalid_certs` |
+| **`SEC`** | Security | Zero committed secrets/keys; [authorization regression evidence](../caliper-threat/SKILL.md) for affected roles, objects, and tenants; parameterized SQL; explicit JWT `alg` & OAuth2.1 PKCE; CSRF, CSP/CORS/cookie, `postMessage` origin & XXE guards; path-traversal & SSRF guards; constant-time secret compare; zero `verify=False` / `danger_accept_invalid_certs` |
 | **`DB`** | Database | Migrations idempotent, reversible & tested on a disposable copy; backups verified; soft-delete filters consistent; indexes on hot predicates; single-snapshot aggregations; connection limits set |
 | **`CODE`** | Code Quality | Zero `TODO`/`FIXME`/`HACK` or mock stubs in prod paths; typecheck + lint + tests pass *after* last edit; Rust `#![forbid(unsafe_code)]` / no untrusted `.unwrap()` / checked math; no swallowed exceptions |
 | **`DEP`** | Dependencies | Lockfiles committed; SCA audit (`npm audit` / `pip-audit` / `cargo audit` / `cargo deny`) has zero unmitigated Critical/High CVEs |
 | **`AI`** | AI / LLM *(if used)* | Prompt-injection boundaries treat repo/web/user content as untrusted data; output validated before sink/SQL/exec; cost/rate budgets capped; API keys server-side only |
-| **`DEPLOY`** | Deployment | Env vars documented (no prod defaults); debug mode off; rollback command tested; non-root container; signed release assets staged before hashing |
+| **`DEPLOY`** | Deployment | Env vars documented (no prod defaults); debug mode off; rollback command tested; non-root container; verify required [provenance](../caliper-hardening/SKILL.md) for the exact artifact digest before deployment |
 | **`FE`** | Frontend | `npm run build` green; `caliper-audit` + `check_hig.py` clean; zero source maps exposing private source if unwanted; error boundaries & empty/loading/error states handled |
 | **`OBS`** | Observability | Structured error/audit logging with zero secrets/PII; health/readiness endpoint; alerting for auth spikes, 5xx surges, and failed writes |
 
@@ -49,6 +50,6 @@ Skip checks that don't apply to the detected stack (`package.json`, `pyproject.t
 
 Report clearly:
 - **Detected stack**
-- **`check_security.py` summary** (counts by severity + `file:line` for Critical/High)
+- **`check_security.py` summary** (files scanned, skipped inputs, incomplete coverage, counts by severity, and `file:line` for Critical/High)
 - **Manual / unverified items** (e.g., prod env vars, physical device/USB tests, `cargo audit` if `rustc` unavailable)
 - **Final verdict:** `SHIP GATE: PASS` or `SHIP GATE: BLOCKED — <numbers/items>`

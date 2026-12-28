@@ -26,6 +26,16 @@ Defense in depth: make attacks expensive, accidental leaks impossible, and build
 - **Stage before signing:** copy/stage final static assets before computing release manifests & signatures; verify artifact hashes match staged files.
 - **Secrets in CI:** masked secrets only, never echo env vars, never print config files in logs.
 
+### Release Provenance
+
+Generate signed build provenance for the final artifact digest when the release pipeline supports it. At installation or deployment, verify the attestation signature against configured trust roots, match its subject to the digest being deployed, and enforce the expected source repository, revision or release ref, and builder identity or workflow. Promote the verified digest through environments and stop on missing or mismatched evidence where provenance is required. Record the digest and verification outcome. [SLSA artifact verification](https://slsa.dev/spec/v1.2/verifying-artifacts)
+
+### Credential Rotation
+
+- Track each credential's owner, scope, expiry or review date, and consumers in inventory metadata without the credential value. Prefer short-lived workload identity and automate rotation where the provider supports it.
+- **Planned rotation:** issue a least-privilege replacement, switch consumers, verify their normal operations, then revoke the old credential and verify rejection. Keep the overlap bounded and document recovery if the switch fails.
+- **Confirmed exposure:** revoke or disable the compromised credential at the provider as part of containment, scope affected access, and issue a new credential through a trusted channel. Verify consumers work again and the revoked credential is unusable. Record evidence without secret values and keep compromised credentials revoked during recovery.
+
 ## 3. Defensive Anti-RE / Counter-REA Packaging (Owned Builds Only)
 
 When defending owned binaries/packages against automated AI reverse-engineering agents (e.g., BLA / obfuscator pipelines):

@@ -1,6 +1,6 @@
 ---
 name: caliper-craft
-description: Design, restyle, and polish interfaces with Apple HIG rigor, Liquid Glass material discipline, quiet tinted-neutral palettes, optical typography, and zero AI-slop tells. Use when building new screens, redesigning UI, tuning spacing/color/icons/type, implementing frosted chrome or bento cards, or removing generic vibecoded aesthetics.
+description: Design, restyle, and polish interfaces with Apple HIG rigor, Liquid Glass material discipline, quiet tinted-neutral palettes, optical typography, responsive images, and product-specific imagery. Use when building new screens, redesigning UI, tuning spacing/color/icons/type, choosing imagery, implementing frosted chrome or bento cards, or removing generic vibecoded aesthetics.
 ---
 
 # Caliper Craft
@@ -28,7 +28,14 @@ Apply passes in order — spacing changes how everything else reads, and copy le
 5. **Typography:** One UI family (plus at most one partner: mono for figures/IDs, or display for large headlines). Use `tabular-nums` for changing numbers, financial figures, timers, and table columns. Weights: `400` and `500` (`600` rarely; avoid loud `700–900` headings). Build hierarchy with size and color, not heavy weight. Use **sentence case** everywhere — avoid `ALL CAPS` wide-tracked section labels. Respect optical tracking: slightly tighter on large display headings (`-0.02em` to `-0.03em`), neutral on body (`0`), slightly open only on micro labels.
 6. **Layout & Surfaces:** Favor calm whitespace, clear reading order, and consistent corner radii (nested radius formula: `innerRadius = outerRadius - padding`). Bento grids work when each tile has one clear job and balanced density — never stuff unrelated controls into decorative cards.
 7. **Micro-details:** Layered semi-transparent shadows (never solid border-as-shadow). Instant `:active` feedback (`scale(0.97)` on buttons). Crisp focus-visible rings for keyboard users. Consistent `transform-origin` on anchored popovers.
-8. **Polish & Motion:** Delegate interactive motion to `caliper-motion` and verification to `caliper-audit`.
+8. **Imagery:** Choose a visual that serves the product direction and the user's task. Use the guidance below where imagery earns space.
+9. **Polish & Motion:** Delegate interactive motion to `caliper-motion` and verification to `caliper-audit`.
+
+### Imagery & Art Direction
+
+- **Start with the job.** Identify what the visual should demonstrate or help someone recognize. For a landing page, show a real product interaction, result, or relevant scene. For onboarding or an empty state, use an illustration when it clarifies what to expect or do next.
+- **Use product material first.** Prefer existing approved photography, a preview built from the product's components with realistic data, or the chart or document people came to use. If commissioning or generating an image, specify the subject, viewpoint, lighting, crop, and space needed for nearby text. Use previews and imagery that accurately represent the product.
+- **Check placement in the real layout.** Preserve the subject at narrow and wide crops, reserve image dimensions to prevent layout shift, and check text contrast against the busiest part of the crop. Give informative images a text alternative and use empty alt text for decorative images. Keep critical instructions and labels as selectable text.
 
 ## 3. Liquid Glass & Material Rules
 

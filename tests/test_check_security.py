@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -47,7 +48,90 @@ class CheckSecurityTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             payload = json.loads(proc.stdout)
             self.assertEqual(payload["status"], "PASS")
+            self.assertEqual(payload["files_scanned"], 3)
             self.assertEqual(payload["summary"], {"critical": 0, "high": 0, "medium": 0})
+
+    def test_reports_exclude_source_text(self) -> None:
+        credential = "SYNTHETIC_CALIPER_VALUE_9341"
+        marker = "SOURCE_ONLY_MARKER_8163"
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "settings.py"
+            source.write_text(
+                f'api_key = "{credential}"\n'
+                f'logger.info("{marker}", requests.get(url, ' + 'verify=' + 'False))\n',
+                encoding="utf-8",
+            )
+            for options in ((), ("--json",)):
+                with self.subTest(options=options):
+                    proc = _run(str(source), *options)
+                    self.assertEqual(proc.returncode, 1)
+                    self.assertNotIn(credential, proc.stdout + proc.stderr)
+                    self.assertNotIn(marker, proc.stdout + proc.stderr)
+            findings = json.loads(proc.stdout)["findings"]
+            self.assertEqual({(item["rule_id"], item["line"]) for item in findings}, {("SEC003", 1), ("SEC008", 2)})
+            self.assertTrue(all("snippet" not in item for item in findings))
+
+    def test_empty_scan_is_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proc = _run(str(root))
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("RESULT: INCOMPLETE", proc.stdout)
+
+            (root / "notes.txt").write_text("Not source code.", encoding="utf-8")
+            (root / "empty.py").touch()
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["status"], "INCOMPLETE")
+            self.assertEqual(payload["files_scanned"], 0)
+            self.assertEqual(payload["skipped"], {"empty_files": 1, "unsupported_files": 1})
+
+    def test_partial_scan_reports_skipped_inputs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.py").write_text("print('ready')\n", encoding="utf-8")
+            (root / "build").mkdir()
+            (root / "build" / "generated.py").write_text("print('generated')\n", encoding="utf-8")
+            (root / "large.py").write_bytes(b"x" * (2 * 1024 * 1024 + 1))
+            (root / "binary.py").write_bytes(b"\x00invalid")
+            (root / "encoding.py").write_bytes(b"\xff")
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["files_scanned"], 1)
+            self.assertEqual(payload["status"], "INCOMPLETE")
+            self.assertEqual(payload["skipped"], {
+                "excluded_directories": 1,
+                "oversized_files": 1,
+                "binary_files": 1,
+                "undecodable_files": 1,
+            })
+            (root / "Dockerfile").write_text("FROM python:3.12-slim\nUSER root\n", encoding="utf-8")
+            blocked = _run(str(root), "--json")
+            result = json.loads(blocked.stdout)
+            self.assertEqual(blocked.returncode, 1)
+            self.assertEqual(result["status"], "BLOCKED")
+            self.assertTrue(result["coverage_incomplete"])
+
+    def test_unreadable_source_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.py").write_text("print('ready')\n", encoding="utf-8")
+            source = root / "unreadable.py"
+            source.touch()
+            source.chmod(0)
+            try:
+                if os.access(source, os.R_OK):
+                    self.skipTest("Runner can read files without read permissions")
+                proc = _run(str(root), "--json")
+                payload = json.loads(proc.stdout)
+                self.assertEqual(proc.returncode, 2)
+                self.assertEqual(payload["status"], "INCOMPLETE")
+                self.assertEqual(payload["files_scanned"], 1)
+                self.assertEqual(payload["skipped"], {"unreadable_files": 1})
+            finally:
+                source.chmod(0o600)
 
     def test_python_critical_and_high_rules(self) -> None:
         fake_gh = "gh" + "p_" + ("A1b2C3d4" * 3)

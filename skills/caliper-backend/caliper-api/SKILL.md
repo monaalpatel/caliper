@@ -42,12 +42,12 @@ Return one consistent error shape everywhere:
 | `401` | Unauthenticated / expired session |
 | `403` | Authenticated but forbidden / locked session / wrong role |
 | `404` | Missing resource (avoid leaking existence across tenants/roles) |
-| `409` | Stale snapshot version, duplicate idempotency/conflict, invalid state transition |
+| `409` | Stale snapshot version, idempotency key reused with different input, invalid state transition |
 | `413` | Payload exceeds route byte budget |
 | `429` | Rate limit exceeded |
 | `500` | Unexpected failure — log full detail server-side, return generic safe message to client |
 
-- **Preserve recovery metadata** on recoverable errors (e.g., committed-in-memory / retry-pending status codes) so clients can guide safe retries instead of losing committed work.
+- **Preserve recovery metadata.** Distinguish accepted or pending work, durable completion, and an uncertain outcome. Expose the operation key or status reference where applicable so callers can reconcile before retrying. Report durable completion only after the promised storage guarantee is met.
 - **Never leak** stack traces, SQL errors, file paths, or secrets in HTTP responses.
 
 ## 5. FastAPI & Middleware Essentials
@@ -55,3 +55,9 @@ Return one consistent error shape everywhere:
 - Keep middleware lean and non-blocking; avoid constant disk flushes on rolling session timestamps (`last_active`).
 - Align CORS origins and cookie `SameSite` policy with exact hostnames (`localhost` vs `127.0.0.1` drop `SameSite=Strict` cookies across each other).
 - Document breaking API changes via versioned routes/schemas rather than silently mutating existing contracts.
+
+## 6. Compatibility Checks for Evolving APIs
+
+- **Establish the baseline.** Identify supported consumers and use the last shipped contract when checking an existing API. Compare OpenAPI schemas with the project's existing tooling when available. Review required request inputs, removed or renamed fields, type/nullability changes, response enums, status codes, and error shapes.
+- **Exercise a supported existing consumer against the changed server.** Cover representative success and error paths, plus behavior the schema cannot capture, such as pagination order or retry semantics when affected. Use existing client or contract fixtures where available. Record any consumers or checks you could not verify.
+- **Handle intentional breaks explicitly.** Keep the old behavior available through the transition or coordinate a versioned migration with affected consumers.

@@ -1,6 +1,6 @@
 ---
 name: caliper-design
-description: Unified design-engineering router covering Apple HIG, Liquid Glass, anti-slop visual craft, fluid 120fps motion, zero-fluff UX copy, HIG/CLS/mobile auditing, reusable React component systems (with Mantine MCP), and UI prototyping. Start here and load the matching focused module below.
+description: Unified design-engineering router covering Apple HIG, Liquid Glass, visual craft and imagery, fluid motion, UX copy, accessibility and visual regression audits, reusable React component systems (with Mantine MCP), and UI prototyping. Start here and load the matching focused module below.
 ---
 
 # Caliper Design
@@ -11,10 +11,10 @@ One entry point for all design-engineering work. Load **only the module(s)** the
 
 | Task | Load Module |
 | :--- | :--- |
-| New screen, redesign, spacing/color/type/icons, Liquid Glass, bento cards, removing AI slop | [`./caliper-craft/SKILL.md`](./caliper-craft/SKILL.md) |
+| New screen, redesign, spacing/color/type/icons, imagery, Liquid Glass, bento cards, removing AI slop | [`./caliper-craft/SKILL.md`](./caliper-craft/SKILL.md) |
 | Building, choreographing, optimizing, auditing, or cutting animations and gestures | [`./caliper-motion/SKILL.md`](./caliper-motion/SKILL.md) |
 | Buttons, empty states, errors, destructive dialogs, permissions, trimming explanatory copy | [`./caliper-copy/SKILL.md`](./caliper-copy/SKILL.md) |
-| Contrast/tap-target scorecard, worst-case data stress test, CLS fixes, mobile-native feel, taste rules | [`./caliper-audit/SKILL.md`](./caliper-audit/SKILL.md) |
+| Accessibility, visual regression, contrast/tap-target scorecard, worst-case data, CLS, mobile-native feel, taste rules | [`./caliper-audit/SKILL.md`](./caliper-audit/SKILL.md) |
 | Forms, comboboxes, data grids, calendars, toasts, theming tokens, library picks, Mantine MCP patterns | [`./caliper-systems/SKILL.md`](./caliper-systems/SKILL.md) |
 | Pre-build UI research, 2–3 live design variants behind a switcher, optional Expo/Swift notes | [`./caliper-prototype/SKILL.md`](./caliper-prototype/SKILL.md) |
 

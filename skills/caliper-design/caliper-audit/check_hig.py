@@ -6,7 +6,7 @@ Usage:
   python3 check_hig.py target 32 32
   python3 check_hig.py batch audit.json
 
-Batch JSON shape:
+Batch input requires a nonempty checks array:
   {
     "checks": [
       {"type": "contrast", "name": "caption-on-card", "fg": "#8E8E93", "bg": "#FFFFFF", "large": false},
@@ -80,7 +80,10 @@ def main(argv: list[str]) -> int:
 
     if cmd == "batch" and len(argv) == 3:
         payload = json.loads(Path(argv[2]).read_text(encoding="utf-8"))
-        checks = payload.get("checks", [])
+        checks = payload.get("checks") if isinstance(payload, dict) else None
+        if not isinstance(checks, list) or not checks:
+            print("Batch input must be a JSON object with a nonempty 'checks' array.", file=sys.stderr)
+            return 2
         violations: list[str] = []
         for item in checks:
             ctype = item.get("type")

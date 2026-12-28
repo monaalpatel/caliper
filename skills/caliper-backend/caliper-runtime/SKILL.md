@@ -25,7 +25,8 @@ Walk down and stop at the first option that fully works:
 ## 2. Error Handling & Resilience
 
 - **Never silently swallow exceptions.** Catch the narrowest expected type, log technical context separately (zero secrets/PII/tokens), and surface a calm structured error.
-- **Idempotency & double-submit defense:** guard money/payment/mutation endpoints with idempotency keys or bounded duplicate checks (e.g., matching amount + entity + date window) so retries and double-clicks cannot double-charge or double-record.
+- **Idempotency & double-submit defense:** give each logical side-effecting mutation a durable operation ID or idempotency key, scoped to the appropriate caller or tenant and operation. Enforce uniqueness atomically, bind the key to the original meaningful input, and record the mutation and its outcome in the same transaction when both are local. The same key and input return the recorded result or documented in-progress status. The same key with changed input returns a conflict. Distinct operations can legitimately share amount, entity, and time window.
+- **Uncertain write outcomes:** a timeout or lost response can occur after commit, and a failed sync after file replacement can leave persistence uncertain. Retry with the same operation key or look up its status. For external effects, reuse the provider's idempotency key and reconcile uncertain results against provider state before attempting another effect. Define the replay window and the status or reconciliation path when that window ends. Follow [Caliper Data](../caliper-data/SKILL.md) for the durable acknowledgement boundary.
 - **Retries with backoff & jitter:** retry only *transient, idempotent* operations with bounded attempts and exponential backoff — never blindly retry non-idempotent writes.
 - **Cleanup in `finally`:** release locks, restore sync flags, close handles, and clear mutable sensitive buffers deterministically in `finally`.
 

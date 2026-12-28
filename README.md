@@ -188,7 +188,7 @@ All defensive security modules live inside [`skills/caliper-security/`](skills/c
 | Module | What It Enforces |
 | :--- | :--- |
 | **[`caliper-secure-code`](skills/caliper-security/caliper-secure-code/SKILL.md)** | CodeGuard, OWASP Top 10:2025 & **API Security Top 10 (2023)**, JWT/OAuth 2.1/CSRF, XSS/`postMessage`/prototype pollution, XXE/uploads/log safety, and Rust memory safety (`#![forbid(unsafe_code)]`, `// SAFETY:`, checked math, zero untrusted `.unwrap()`). |
-| **[`caliper-crypto`](skills/caliper-security/caliper-crypto/SKILL.md)** | Modern AEAD/KDF/PQC agility, UTF-8 byte `compare_digest`, mutable key zeroization, pre-validate-before-unlock + sidecar lockout, dual-copy atomic publish, anti-rollback checkpoints, and versioned envelopes. |
+| **[`caliper-crypto`](skills/caliper-security/caliper-crypto/SKILL.md)** | Modern AEAD/KDF/PQC agility, UTF-8 byte `compare_digest`, mutable key zeroization, pre-validate-before-unlock + sidecar lockout, crash-safe vault publication, anti-rollback checkpoints, and versioned envelopes. |
 | **[`caliper-threat`](skills/caliper-security/caliper-threat/SKILL.md)** | STRIDE threat modeling, attack trees, auth/RBAC/session fixation/refresh rotation, **AI/LLM & agent security (OWASP LLM / MITRE ATLAS)**, compliance pointers (SOC 2 / ISO 27001 / PCI / GDPR), and postmortem loops. |
 | **[`caliper-pentest`](skills/caliper-security/caliper-pentest/SKILL.md)** | Explicit authorization/safety gates, authorized Strix & Shannon API/web/white-box workflows, severity triage, root-cause patching, and PoC re-verification loops. |
 | **[`caliper-hardening`](skills/caliper-security/caliper-hardening/SKILL.md)** | Headers/CSP/cookies/WebView/mobile, CI SHA-pinning/OIDC/SBOM, **Kubernetes PodSecurity/NetworkPolicy & STRICT mTLS**, Counter-REA/BLA defensive weave, and Rust release hardening (`clippy`, `cargo audit`/`deny`, fuzzing). |
@@ -278,7 +278,7 @@ python3 skills/caliper-design/caliper-audit/check_hig.py batch audit.json
 
 ### `check_security.py` (Static Security & Pre-Prod Scanner)
 
-[`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py) is a zero-dependency Python 3 static scanner covering Python, JS/TS, **Rust**, SQL, YAML, Shell, Dockerfiles, and `.env` hygiene. Supports explicit `# caliper-ignore: <RULE_ID>` / `// caliper-ignore: <RULE_ID>` suppressions. Exits `0` when clean, `1` at or above `--fail-on` (default: `high`).
+[`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py) is a zero-dependency Python 3 static scanner covering Python, JS/TS, **Rust**, SQL, YAML, Shell, Dockerfiles, and `.env` hygiene. It supports explicit `# caliper-ignore: <RULE_ID>` / `// caliper-ignore: <RULE_ID>` suppressions. Exit `0` means a completed scan with no blockers, exit `1` means findings at or above `--fail-on` (default `high`), and exit `2` means invalid input or incomplete coverage without a known blocker. JSON reports include scan coverage and omit source snippets.
 
 ```bash
 # Default scan (blocks on Critical & High)
