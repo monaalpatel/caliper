@@ -46,7 +46,7 @@ Scan for `shortcut:` (and legacy `ponytail:`) comments across the repository and
 
 Make every backend session smarter than the last (mirroring `.caliper/DESIGN.md` for UI):
 - **Before work:** silently read `.caliper/RUNBOOK.md` (fallback: root `RUNBOOK.md`; copy starter from [`../templates/RUNBOOK.md`](../templates/RUNBOOK.md) into `.caliper/RUNBOOK.md` if missing) and apply its guardrails.
-- **After reviews, bugs, or verified findings:** whenever a `Must fix` review finding, root-cause bug, migration trap, or test/tooling quirk is likely to recur, immediately record it:
+- **After reviews, bugs, or verified findings:** during **read-only** reviews/audits, **propose** ready-to-paste `.caliper/RUNBOOK.md` entries for later application (do not mutate files). When edits are authorized, record recurring `Must fix` findings, root-cause bugs, migration traps, or tooling quirks directly:
   - `- **[YYYY-MM-DD] Short rule**`
   - `  Why: <concrete failure or finding>`
   - `  Do instead: <exact repeatable action>`

@@ -11,7 +11,7 @@ Stop critical security, data-loss, and outage bugs **before** anything reaches p
 
 When the user asks to `"deploy"`, `"ship it"`, `"push to production"`, or `"go live"` and no fresh Ship Gate ran in the last 24h (or code changed since):
 1. Offer/run the **automated scan + checklist** below first.
-2. **Block shipping on any Critical finding** — report exact `file:line`, impact, and smallest fix.
+2. **Apply the single verdict policy:** **`BLOCKED`** on any Critical/High finding or unresolved required blocker; **`INCOMPLETE`** when required scans/checks have coverage or evidence gaps with no blocker; **`PASS`** only when blocking findings = 0 and required evidence passes for the exact revision/artifact. Report exact `file:line`, impact, and smallest fix.
 
 ## 2. Automated First Pass (`check_security.py`)
 
@@ -38,18 +38,20 @@ Skip checks that don't apply to the detected stack (`package.json`, `pyproject.t
 | Code | Category | Critical Must-Pass Checks |
 | :--- | :--- | :--- |
 | **`SEC`** | Security | Zero committed secrets/keys; [authorization regression evidence](../caliper-threat/SKILL.md) for affected roles, objects, and tenants; parameterized SQL; explicit JWT `alg` & OAuth2.1 PKCE; CSRF, CSP/CORS/cookie, `postMessage` origin & XXE guards; path-traversal & SSRF guards; constant-time secret compare; zero `verify=False` / `danger_accept_invalid_certs` |
-| **`DB`** | Database | Migrations idempotent, reversible & tested on a disposable copy; backups verified; soft-delete filters consistent; indexes on hot predicates; single-snapshot aggregations; connection limits set |
-| **`CODE`** | Code Quality | Zero `TODO`/`FIXME`/`HACK` or mock stubs in prod paths; typecheck + lint + tests pass *after* last edit; Rust `#![forbid(unsafe_code)]` / no untrusted `.unwrap()` / checked math; no swallowed exceptions |
+| **`DB`** | Database | Migrations idempotent, verified on a disposable copy, with a stage-appropriate recovery path (rollback before cutover; restore or forward fix after — see [`caliper-data`](../../caliper-backend/caliper-data/SKILL.md)); backups verified; soft-delete filters consistent; indexes on hot predicates; single-snapshot aggregations; connection limits set |
+| **`CODE`** | Code Quality | Zero `TODO`/`FIXME`/`HACK` or mock stubs in prod paths; typecheck + lint + tests pass *after* last edit; API compatibility, migration, and durability evidence from [`caliper-verify`](../../caliper-backend/caliper-verify/SKILL.md) where applicable; Rust `#![forbid(unsafe_code)]` / no untrusted `.unwrap()` / checked math; no swallowed exceptions |
 | **`DEP`** | Dependencies | Lockfiles committed; SCA audit (`npm audit` / `pip-audit` / `cargo audit` / `cargo deny`) has zero unmitigated Critical/High CVEs |
 | **`AI`** | AI / LLM *(if used)* | Prompt-injection boundaries treat repo/web/user content as untrusted data; output validated before sink/SQL/exec; cost/rate budgets capped; API keys server-side only |
 | **`DEPLOY`** | Deployment | Env vars documented (no prod defaults); debug mode off; rollback command tested; non-root container; verify required [provenance](../caliper-hardening/SKILL.md) for the exact artifact digest before deployment |
-| **`FE`** | Frontend | `npm run build` green; `caliper-audit` + `check_hig.py` clean; zero source maps exposing private source if unwanted; error boundaries & empty/loading/error states handled |
+| **`FE`** | Frontend | `npm run build` green; [`caliper-audit`](../../caliper-design/caliper-audit/SKILL.md) (accessibility/visual checks) + `check_hig.py` clean where UI changed; zero source maps exposing private source if unwanted; error boundaries & empty/loading/error/mutation states handled |
 | **`OBS`** | Observability | Structured error/audit logging with zero secrets/PII; health/readiness endpoint; alerting for auth spikes, 5xx surges, and failed writes |
 
 ## 4. Verdict Format
 
 Report clearly:
+- **Release identity** (exact commit SHA / version / artifact digest tied to all evidence)
 - **Detected stack**
 - **`check_security.py` summary** (files scanned, skipped inputs, incomplete coverage, counts by severity, and `file:line` for Critical/High)
+- **Linked Design & Backend evidence** (`caliper-audit` accessibility/visual checks + `caliper-verify` compatibility/migration/durability checks where applicable)
 - **Manual / unverified items** (e.g., prod env vars, physical device/USB tests, `cargo audit` if `rustc` unavailable)
-- **Final verdict:** `SHIP GATE: PASS` or `SHIP GATE: BLOCKED — <numbers/items>`
+- **Final verdict:** `SHIP GATE: PASS`, `SHIP GATE: INCOMPLETE — <gaps>`, or `SHIP GATE: BLOCKED — <numbers/items>`

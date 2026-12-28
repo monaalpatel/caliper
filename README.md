@@ -303,6 +303,7 @@ Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) an
 - **Agent Skills spec:** zero BOM, valid frontmatter, `name == folder`, `[a-z0-9-]`, length caps, `<= 500` lines.
 - **Link & leak hygiene:** every relative Markdown link resolves inside the repo; zero secrets or local paths.
 - **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py` and `check_security.py` CLIs and unit tests pass.
+- **Automated releases on `main`:** [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically tags and publishes a GitHub Release when a merged PR bumps `plugin.json`, or opens a `chore(release): vX.Y.Z` PR from Conventional Commits (`feat:` / `fix:` / `BREAKING CHANGE:`) without bypassing branch protection.
 
 Run locally before opening a PR:
 

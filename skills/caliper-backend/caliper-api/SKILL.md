@@ -42,7 +42,8 @@ Return one consistent error shape everywhere:
 | `401` | Unauthenticated / expired session |
 | `403` | Authenticated but forbidden / locked session / wrong role |
 | `404` | Missing resource (avoid leaking existence across tenants/roles) |
-| `409` | Stale snapshot version, idempotency key reused with different input, invalid state transition |
+| `409` | Application/body-version conflict, idempotency key reused with different input, invalid state transition |
+| `412` | Failed HTTP conditional precondition header (`If-Match`, `If-Unmodified-Since` per RFC 9110) — preserve existing shipped client contracts during transitions |
 | `413` | Payload exceeds route byte budget |
 | `429` | Rate limit exceeded |
 | `500` | Unexpected failure — log full detail server-side, return generic safe message to client |
