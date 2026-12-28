@@ -33,8 +33,8 @@ Match ceremony to risk — never over-plan trivial edits or under-plan destructi
 Use [`../templates/SPEC.md`](../templates/SPEC.md) saved at **`.caliper/specs/<feature>.md`** (keeps the repo root clean) and lock every section:
 1. **Goal, Actors & Load, Non-Goals** — explicit out-of-scope boundaries prevent bloat.
 2. **Data & API Contracts** — exact column types, constraints (`NOT NULL`, `UNIQUE`, `CHECK`), composite indexes, idempotent migrations, HTTP verbs, status codes, Pydantic/schema models, and per-route body budgets.
-3. **Edge-Case Failure Matrix** — happy path, double-submit/idempotency, stale concurrent writes (`409 Conflict`), timeout/crash rollback, and cascade/parent recalculation.
-4. **Definition of Done** — concrete validators, boundary tests, and rollback proof (never generic "tests pass").
+3. **Edge-Case Failure Matrix** — happy path, same-key replay and changed-input conflict, stale concurrent writes (`409 Conflict`), failure before commit, lost response after commit, and cascade/parent recalculation.
+4. **Definition of Done** — concrete validators and boundary tests, plus supported consumer checks, mixed-version migration checks, and rollback or recovery proof where applicable.
 
 ## 4. API Design Fundamentals
 
