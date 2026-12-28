@@ -2,6 +2,16 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- Unified **Caliper** geometric emblem (`assets/logo.svg`) uniting all three pillars — Design caliper beam, Security shield cavity, and Backend modular stack.
+- Animated, reduced-motion-safe dark/light hero banners (`assets/banner-dark.svg`, `assets/banner-light.svg`, `assets/banner.svg`) and animated reinforcement-loop diagrams (`assets/loop-dark.svg`, `assets/loop-light.svg`).
+
+### Changed
+- Redesigned `README.md` with GitHub theme-aware `<picture>` media, compact badges, 3-pillar roadmap overview, collapsible multi-agent install tabs, and crisp developer-tool presentation.
+- Updated `plugin.json` to `1.2.0`.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

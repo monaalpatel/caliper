@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Caliper — Precision skills for AI coding agents: Design, Backend, Security">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F6F9"/>
+    </linearGradient>
+    <radialGradient id="ambient-light" cx="22%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="loader-beam-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#0284C7" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-light" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0F172A" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <!-- Emblem gradients -->
+    <linearGradient id="tile-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#232935"/>
+      <stop offset="52%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#0B0E13"/>
+    </linearGradient>
+    <radialGradient id="studio-light" cx="28%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-light" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="198">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E6EBF1"/>
+      <stop offset="100%" stop-color="#BFC8D6"/>
+    </linearGradient>
+    <linearGradient id="carriage-light" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="198">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#D7DFE9"/>
+      <stop offset="100%" stop-color="#AEB8C8"/>
+    </linearGradient>
+    <radialGradient id="pin-light" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="58%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </radialGradient>
+    <clipPath id="banner-clip-light">
+      <rect x="0" y="0" width="1200" height="320" rx="20"/>
+    </clipPath>
+    <clipPath id="track-clip-light">
+      <rect x="64" y="261" width="1072" height="3" rx="1.5"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    /* IMPORTANT: Never apply CSS transform animations directly on elements that carry
+       an SVG transform="translate(...)" attribute — animate inner wrapper groups only. */
+    .fade-in { animation: fadeIn 0.6s ease-out both; }
+    .fade-in-delay { animation: fadeIn 0.6s ease-out 0.12s both; }
+    .scan-beam { animation: scanX 4.8s cubic-bezier(0.45, 0, 0.2, 1) -1.6s infinite; }
+    .stack-breathe-top { animation: breatheTop 4.6s ease-in-out infinite; }
+    .stack-breathe-bot { animation: breatheBot 4.6s ease-in-out infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scanX {
+      0%   { transform: translateX(-340px); }
+      100% { transform: translateX(1140px); }
+    }
+    @keyframes breatheTop {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-2.5px); }
+    }
+    @keyframes breatheBot {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(1.5px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .fade-in-delay, .scan-beam, .stack-breathe-top, .stack-breathe-bot {
+        animation: none !important;
+      }
+      .scan-beam { transform: translateX(180px); }
+    }
+  </style>
+
+  <g clip-path="url(#banner-clip-light)">
+    <!-- Seamless matte backdrop -->
+    <rect x="0" y="0" width="1200" height="320" fill="url(#bg-light)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#ambient-light)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#grid-light)"/>
+
+    <!-- Subtle hairline border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="19.25" fill="none" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1.5"/>
+
+    <!-- HERO ROW: Centered horizontally, pure Apple restraint (no side container box) -->
+    <g transform="translate(232, 62)">
+      <g class="fade-in">
+        <!-- Unified Caliper Emblem (140x140 visual size) -->
+        <g transform="scale(0.547)">
+          <rect x="20" y="20" width="216" height="216" rx="50" fill="url(#tile-bg-light)"/>
+          <rect x="20" y="20" width="216" height="216" rx="50" fill="url(#studio-light)"/>
+          <rect x="21" y="21" width="214" height="214" rx="49" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="2"/>
+          <g transform="translate(0, -3)">
+            <path fill="url(#metal-light)" d="M 59 68 H 197 A 7 7 0 0 1 204 75 V 93 A 7 7 0 0 1 197 100 H 86 V 146 L 124 180 V 201 L 72 162 A 10 10 0 0 1 68 154 V 100 H 59 A 7 7 0 0 1 52 93 V 75 A 7 7 0 0 1 59 68 Z"/>
+            <g fill="#141820" fill-opacity="0.72">
+              <rect x="98" y="84" width="3.5" height="16" rx="1.75"/>
+              <rect x="112" y="80" width="3.5" height="20" rx="1.75"/>
+              <rect x="126" y="84" width="3.5" height="16" rx="1.75"/>
+            </g>
+            <path fill="url(#carriage-light)" d="M 157 65 H 184 A 7 7 0 0 1 191 72 V 154 A 10 10 0 0 1 187 162 L 132 201 V 180 L 170 146 V 100 H 157 Z"/>
+            <rect x="155" y="68" width="2" height="32" fill="#0F131A" fill-opacity="0.50"/>
+            <g class="stack-breathe-top">
+              <polygon points="128,116 153,128 128,140 103,128" fill="#F1F5F9"/>
+            </g>
+            <path d="M 103 139 L 128 151 L 153 139 L 153 146 L 128 158 L 103 146 Z" fill="#94A3B8"/>
+            <g class="stack-breathe-bot">
+              <path d="M 103 154 L 128 166 L 153 154 L 153 161 L 128 173 L 103 161 Z" fill="#38BDF8"/>
+            </g>
+            <circle cx="174" cy="84" r="9.5" fill="#0E1218" fill-opacity="0.45"/>
+            <circle cx="174" cy="84" r="7.2" fill="url(#pin-light)"/>
+            <circle cx="171.8" cy="81.8" r="2" fill="#FFFFFF" fill-opacity="0.62"/>
+          </g>
+        </g>
+
+        <!-- Wordmark & tagline -->
+        <g transform="translate(174, 0)">
+          <text x="0" y="70" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, sans-serif" font-size="66" font-weight="600" letter-spacing="-2.2">Caliper</text>
+          <text x="3" y="106" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="400" letter-spacing="-0.25">Precision skills for AI coding agents — Design, Backend, Security.</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- BOTTOM PRECISION LOADER BAR + INTEGRATED SPEC METADATA (no bulky side card) -->
+    <g class="fade-in-delay">
+      <!-- Vernier ticks directly above the loader rail -->
+      <g stroke="#64748B" stroke-width="1.25" stroke-linecap="round">
+      <line x1="64.0" y1="262" x2="64.0" y2="250" stroke-opacity="0.4"/>
+      <line x1="88.4" y1="262" x2="88.4" y2="256" stroke-opacity="0.18"/>
+      <line x1="112.7" y1="262" x2="112.7" y2="256" stroke-opacity="0.18"/>
+      <line x1="137.1" y1="262" x2="137.1" y2="256" stroke-opacity="0.18"/>
+      <line x1="161.4" y1="262" x2="161.4" y2="250" stroke-opacity="0.4"/>
+      <line x1="185.8" y1="262" x2="185.8" y2="256" stroke-opacity="0.18"/>
+      <line x1="210.2" y1="262" x2="210.2" y2="256" stroke-opacity="0.18"/>
+      <line x1="234.5" y1="262" x2="234.5" y2="256" stroke-opacity="0.18"/>
+      <line x1="258.9" y1="262" x2="258.9" y2="250" stroke-opacity="0.4"/>
+      <line x1="283.2" y1="262" x2="283.2" y2="256" stroke-opacity="0.18"/>
+      <line x1="307.6" y1="262" x2="307.6" y2="256" stroke-opacity="0.18"/>
+      <line x1="332.0" y1="262" x2="332.0" y2="256" stroke-opacity="0.18"/>
+      <line x1="356.3" y1="262" x2="356.3" y2="250" stroke-opacity="0.4"/>
+      <line x1="380.7" y1="262" x2="380.7" y2="256" stroke-opacity="0.18"/>
+      <line x1="405.0" y1="262" x2="405.0" y2="256" stroke-opacity="0.18"/>
+      <line x1="429.4" y1="262" x2="429.4" y2="256" stroke-opacity="0.18"/>
+      <line x1="453.8" y1="262" x2="453.8" y2="250" stroke-opacity="0.4"/>
+      <line x1="478.1" y1="262" x2="478.1" y2="256" stroke-opacity="0.18"/>
+      <line x1="502.5" y1="262" x2="502.5" y2="256" stroke-opacity="0.18"/>
+      <line x1="526.8" y1="262" x2="526.8" y2="256" stroke-opacity="0.18"/>
+      <line x1="551.2" y1="262" x2="551.2" y2="250" stroke-opacity="0.4"/>
+      <line x1="575.6" y1="262" x2="575.6" y2="256" stroke-opacity="0.18"/>
+      <line x1="599.9" y1="262" x2="599.9" y2="256" stroke-opacity="0.18"/>
+      <line x1="624.3" y1="262" x2="624.3" y2="256" stroke-opacity="0.18"/>
+      <line x1="648.6" y1="262" x2="648.6" y2="250" stroke-opacity="0.4"/>
+      <line x1="673.0" y1="262" x2="673.0" y2="256" stroke-opacity="0.18"/>
+      <line x1="697.4" y1="262" x2="697.4" y2="256" stroke-opacity="0.18"/>
+      <line x1="721.7" y1="262" x2="721.7" y2="256" stroke-opacity="0.18"/>
+      <line x1="746.1" y1="262" x2="746.1" y2="250" stroke-opacity="0.4"/>
+      <line x1="770.4" y1="262" x2="770.4" y2="256" stroke-opacity="0.18"/>
+      <line x1="794.8" y1="262" x2="794.8" y2="256" stroke-opacity="0.18"/>
+      <line x1="819.2" y1="262" x2="819.2" y2="256" stroke-opacity="0.18"/>
+      <line x1="843.5" y1="262" x2="843.5" y2="250" stroke-opacity="0.4"/>
+      <line x1="867.9" y1="262" x2="867.9" y2="256" stroke-opacity="0.18"/>
+      <line x1="892.2" y1="262" x2="892.2" y2="256" stroke-opacity="0.18"/>
+      <line x1="916.6" y1="262" x2="916.6" y2="256" stroke-opacity="0.18"/>
+      <line x1="941.0" y1="262" x2="941.0" y2="250" stroke-opacity="0.4"/>
+      <line x1="965.3" y1="262" x2="965.3" y2="256" stroke-opacity="0.18"/>
+      <line x1="989.7" y1="262" x2="989.7" y2="256" stroke-opacity="0.18"/>
+      <line x1="1014.0" y1="262" x2="1014.0" y2="256" stroke-opacity="0.18"/>
+      <line x1="1038.4" y1="262" x2="1038.4" y2="250" stroke-opacity="0.4"/>
+      <line x1="1062.8" y1="262" x2="1062.8" y2="256" stroke-opacity="0.18"/>
+      <line x1="1087.1" y1="262" x2="1087.1" y2="256" stroke-opacity="0.18"/>
+      <line x1="1111.5" y1="262" x2="1111.5" y2="256" stroke-opacity="0.18"/>
+      <line x1="1135.8" y1="262" x2="1135.8" y2="250" stroke-opacity="0.4"/>
+      </g>
+
+      <!-- Sleek Apple-style loader rail -->
+      <rect x="64" y="261" width="1072" height="3" rx="1.5" fill="#0F172A" fill-opacity="0.08"/>
+      <g clip-path="url(#track-clip-light)">
+        <rect class="scan-beam" x="64" y="261" width="320" height="3" rx="1.5" fill="url(#loader-beam-light)"/>
+      </g>
+
+      <!-- Inline calibrated spec labels integrated cleanly beneath the rail -->
+      <g font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="0.4">
+        <text x="64" y="287" fill="#1E293B">v1.2.0</text>
+        <circle cx="122" cy="283" r="2" fill="#CBD5E1"/>
+        <text x="134" y="287" fill="#525D6D">Contrast <tspan fill="#1E293B">4.5:1</tspan></text>
+        <circle cx="251" cy="283" r="2" fill="#CBD5E1"/>
+        <text x="263" y="287" fill="#525D6D">Target <tspan fill="#1E293B">44pt</tspan></text>
+        <circle cx="358" cy="283" r="2" fill="#CBD5E1"/>
+        <text x="370" y="287" fill="#525D6D">Grid <tspan fill="#1E293B">4px</tspan></text>
+        <circle cx="445" cy="283" r="2" fill="#CBD5E1"/>
+        <text x="457" y="287" fill="#525D6D">Motion <tspan fill="#1E293B">120fps</tspan></text>
+
+        <!-- Right-aligned status summary -->
+        <text x="1136" y="287" text-anchor="end" fill="#525D6D">
+          <tspan fill="#0284C7">●</tspan> Design live<tspan fill="#CBD5E1">  ·  </tspan>Backend &amp; Security planned<tspan fill="#CBD5E1">  ·  </tspan><tspan fill="#1E293B">0 deps · CI verified</tspan>
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>
