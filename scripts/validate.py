@@ -62,6 +62,9 @@ REQUIRED_FILES = [
     "skills/caliper-backend/SKILL.md",
     "skills/caliper-backend/templates/SPEC.md",
     "skills/caliper-backend/templates/RUNBOOK.md",
+    "skills/caliper-security/SKILL.md",
+    "skills/caliper-security/templates/SECURITY.md",
+    "skills/caliper-security/caliper-preprod/check_security.py",
 ]
 
 # Simple leak/hygiene patterns (avoid triggering on this script itself)
@@ -157,8 +160,12 @@ def validate_plugin_json(errors: list[str]) -> None:
 
 def validate_svgs(errors: list[str]) -> None:
     for svg in sorted((ROOT / "assets").glob("*.svg")):
+        raw = svg.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", raw, re.I):
+            errors.append(f"Forbidden DOCTYPE/ENTITY declaration in {svg.relative_to(ROOT)}")
+            continue
         try:
-            ET.parse(svg)
+            ET.fromstring(raw)  # caliper-ignore: SEC107
         except ET.ParseError as exc:
             errors.append(f"Invalid SVG XML in {svg.relative_to(ROOT)}: {exc}")
 
@@ -346,6 +353,52 @@ def validate_design_template_and_hig(errors: list[str]) -> None:
         tmp_path.unlink(missing_ok=True)
 
 
+def validate_security_template_and_scanner(errors: list[str]) -> None:
+    sec_md = ROOT / "skills" / "caliper-security" / "templates" / "SECURITY.md"
+    if sec_md.is_file():
+        text = sec_md.read_text(encoding="utf-8")
+        if "## 4. Learned Security Rules" in text:
+            tail = text.split("## 4. Learned Security Rules", 1)[1]
+            sections = re.split(r"\n###\s+", tail)[1:]
+            for sec in sections:
+                heading = sec.splitlines()[0].strip()
+                bullets = re.findall(r"^- \*\*\[", sec, flags=re.M)
+                if len(bullets) > 10:
+                    errors.append(
+                        f"templates/SECURITY.md '{heading}' exceeds 10-rule cap ({len(bullets)})"
+                    )
+
+    scanner = ROOT / "skills" / "caliper-security" / "caliper-preprod" / "check_security.py"
+    if not scanner.is_file():
+        return
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_root = Path(tmp)
+        (tmp_root / "ok.py").write_text("VALUE = 42\n", encoding="utf-8")
+        proc_ok = subprocess.run(
+            [sys.executable, str(scanner), str(tmp_root), "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc_ok.returncode != 0:
+            errors.append(f"check_security.py clean smoke check exited {proc_ok.returncode}")
+        else:
+            payload = json.loads(proc_ok.stdout)
+            if payload.get("status") != "PASS":
+                errors.append(f"check_security.py clean smoke check unexpected payload: {payload}")
+
+        (tmp_root / "bad.py").write_text("import requests\nrequests.get('https://x', " + "verify=" + "False)\n", encoding="utf-8")
+        proc_bad = subprocess.run(
+            [sys.executable, str(scanner), str(tmp_root), "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc_bad.returncode != 1:
+            errors.append(f"check_security.py finding smoke check exited {proc_bad.returncode}, expected 1")
+
+
 def main() -> int:
     errors: list[str] = []
     validate_required_files(errors)
@@ -356,6 +409,7 @@ def main() -> int:
     md_count = validate_markdown_links(errors)
     validate_no_leaks(errors)
     validate_design_template_and_hig(errors)
+    validate_security_template_and_scanner(errors)
 
     if errors:
         print("CALIPER VALIDATION FAILED:", file=sys.stderr)
@@ -365,7 +419,7 @@ def main() -> int:
 
     print(
         f"CALIPER VALIDATION PASSED: {skill_count} skills, {md_count} markdown files, "
-        "plugin.json, SVGs, AA tokens, zero leaks, check_hig.py CLI all OK."
+        "plugin.json, SVGs, AA tokens, zero leaks, check_hig.py & check_security.py CLIs all OK."
     )
     return 0
 

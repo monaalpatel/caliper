@@ -1,0 +1,188 @@
+"""Unit tests for skills/caliper-security/caliper-preprod/check_security.py."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHECKER = ROOT / "skills" / "caliper-security" / "caliper-preprod" / "check_security.py"
+
+
+def _run(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(CHECKER), *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+class CheckSecurityTests(unittest.TestCase):
+    def test_clean_project_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.py").write_text(
+                "import sqlite3\n"
+                "def find_user(conn, uid: int):\n"
+                "    return conn.execute('SELECT id FROM users WHERE id = ?', (uid,)).fetchone()\n",
+                encoding="utf-8",
+            )
+            (root / "main.rs").write_text(
+                "pub fn add(a: i32, b: i32) -> Option<i32> {\n"
+                "    a.checked_add(b)\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            (root / "Dockerfile").write_text(
+                "FROM python:3.12-slim\n"
+                "USER appuser\n"
+                "CMD [\"python\", \"app.py\"]\n",
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["status"], "PASS")
+            self.assertEqual(payload["summary"], {"critical": 0, "high": 0, "medium": 0})
+
+    def test_python_critical_and_high_rules(self) -> None:
+        fake_gh = "gh" + "p_" + ("A1b2C3d4" * 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "vuln.py").write_text(
+                f'token = "{fake_gh}"\n'
+                'password = "Sup3rS3cretValue!"\n'
+                'conn.' + 'execute(f"SELECT * FROM users WHERE name = \'{name}\'")\n'
+                'subprocess.' + 'run(cmd, shell=True)\n'
+                'pickle.' + 'loads(data)\n'
+                'requests.get(url, ' + 'verify=' + 'False)\n'
+                'digest = hashlib.' + 'md5(b\'abc\').hexdigest()\n'
+                'cfg = yaml.' + 'load(raw)\n',
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 1)
+            payload = json.loads(proc.stdout)
+            ids = {f["rule_id"] for f in payload["findings"]}
+            for expected in ("SEC002", "SEC003", "SEC004", "SEC005", "SEC006", "SEC008", "SEC101", "SEC102"):
+                self.assertIn(expected, ids)
+
+    def test_js_xss_and_cors_wildcard_with_credentials(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "view.tsx").write_text(
+                "export const Bad = ({ html }: { html: string }) => (\n"
+                "  <div dangerouslySetInnerHTML={{ __html: html }} />\n"
+                ");\n",
+                encoding="utf-8",
+            )
+            (root / "server.py").write_text(
+                'app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True)\n',
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 1)
+            ids = {f["rule_id"] for f in json.loads(proc.stdout)["findings"]}
+            self.assertIn("SEC007", ids)
+            self.assertIn("SEC103", ids)
+
+    def test_rust_unsafe_and_unwrap_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "lib.rs").write_text(
+                "pub fn bad(ptr: *const u8) -> u8 {\n"
+                "    unsafe { *ptr }\n"
+                "}\n"
+                "pub fn good(ptr: *const u8) -> u8 {\n"
+                "    // SAFETY: caller guarantees ptr is valid and aligned.\n"
+                "    unsafe { *ptr }\n"
+                "}\n"
+                "pub fn risky(v: Option<u8>) -> u8 {\n"
+                "    v.unwrap()\n"
+                "}\n"
+                "#[cfg(test)]\n"
+                "mod tests {\n"
+                "    #[test]\n"
+                "    fn ok() { Some(1).unwrap(); }\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json", "--fail-on", "medium")
+            self.assertEqual(proc.returncode, 1)
+            findings = json.loads(proc.stdout)["findings"]
+            unsafe_lines = [f["line"] for f in findings if f["rule_id"] == "SEC104"]
+            unwrap_lines = [f["line"] for f in findings if f["rule_id"] == "CODE201"]
+            self.assertEqual(unsafe_lines, [2])
+            self.assertEqual(unwrap_lines, [9])
+
+    def test_env_gitignore_and_dockerfile_user(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".env").write_text("DEBUG=false\n", encoding="utf-8")
+            (root / "Dockerfile").write_text("FROM python:3.12-slim\nCMD [\"python\"]\n", encoding="utf-8")
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 1)
+            ids = {f["rule_id"] for f in json.loads(proc.stdout)["findings"]}
+            self.assertIn("SEC105", ids)
+            self.assertIn("DEP101", ids)
+
+            (root / ".gitignore").write_text(".env\n", encoding="utf-8")
+            (root / "Dockerfile").write_text("FROM python:3.12-slim\nUSER nonroot\n", encoding="utf-8")
+            proc2 = _run(str(root), "--json")
+            self.assertEqual(proc2.returncode, 0)
+
+    def test_fail_on_threshold_and_inline_ignore(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "svc.py").write_text(
+                "API = 'http://api.internal.example/v1'\n"
+                "ignored = hashlib.md5(b'x')  # caliper-ignore: SEC101\n",
+                encoding="utf-8",
+            )
+            # Medium only should pass default --fail-on high
+            self.assertEqual(_run(str(root)).returncode, 0)
+            # Strict --fail-on medium catches SEC202
+            proc = _run(str(root), "--json", "--fail-on", "medium")
+            self.assertEqual(proc.returncode, 1)
+            ids = {f["rule_id"] for f in json.loads(proc.stdout)["findings"]}
+            self.assertEqual(ids, {"SEC202"})
+
+    def test_extended_api_jwt_xxe_k8s_and_rust_shell_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "auth.py").write_text(
+                'payload = jwt.decode(tok, options={"verify_' + 'signature": False})\n'
+                'tree = ET.' + 'fromstring(raw_xml)\n',
+                encoding="utf-8",
+            )
+            (root / "handler.ts").write_text(
+                'el.' + 'insertAdjacentHTML("beforeend", html);\n'
+                'window.' + 'addEventListener("message", (e) => console.log(e.data));\n',
+                encoding="utf-8",
+            )
+            (root / "exec.rs").write_text(
+                'pub fn run() { let _ = std::process::Command::' + 'new("sh").arg("-c").arg("id"); }\n',
+                encoding="utf-8",
+            )
+            (root / "pod.yaml").write_text(
+                "securityContext:\n"
+                "  privileged: true\n",
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json", "--fail-on", "medium")
+            self.assertEqual(proc.returncode, 1)
+            ids = {f["rule_id"] for f in json.loads(proc.stdout)["findings"]}
+            for expected in ("SEC009", "SEC010", "SEC106", "SEC107", "SEC108", "SEC203"):
+                self.assertIn(expected, ids)
+
+    def test_missing_path_exits_2(self) -> None:
+        proc = _run("/nonexistent/caliper/target/path")
+        self.assertEqual(proc.returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

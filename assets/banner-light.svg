@@ -79,6 +79,6 @@
     <text x="196" y="284" fill="#75726A"><tspan fill="#141413">44pt</tspan> targets</text>
     <text x="314" y="284" fill="#75726A"><tspan fill="#141413">4px</tspan> grid</text>
     <text x="404" y="284" fill="#75726A"><tspan fill="#141413">120fps</tspan> motion</text>
-    <text x="1136" y="284" text-anchor="end" fill="#75726A"><tspan fill="#0284C7">●</tspan> Design &amp; Backend live · 0 deps · CI verified</text>
+    <text x="1136" y="284" text-anchor="end" fill="#75726A"><tspan fill="#0284C7">●</tspan> Design · Backend · Security live · 0 deps · CI verified</text>
   </g>
 </svg>

@@ -1,8 +1,8 @@
 {
   "name": "caliper",
   "displayName": "Caliper",
-  "version": "1.3.0",
-  "description": "Precision design- and backend-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, 120fps motion, zero-fluff UX copy, WCAG 2.2 auditing, spec-driven backend APIs, data integrity, lean runtime, evidence-backed verification, and continuous DESIGN.md/runbook reinforcement loops.",
+  "version": "2.0.0",
+  "description": "Precision design-, backend-, and security-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, 120fps motion, WCAG 2.2 auditing, spec-driven APIs, data integrity, OWASP Top 10:2025, Rust memory safety, modern crypto, STRIDE, authorized pentest triage, Ship-Gate pre-prod scanning, and .caliper/ reinforcement loops.",
   "author": {
     "name": "monaalpatel",
     "url": "https://github.com/monaalpatel"
@@ -14,8 +14,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Design or polish this screen with caliper-design using our DESIGN.md tokens",
+    "Design or polish this screen with caliper-design using .caliper/DESIGN.md tokens",
     "Plan and implement this API or migration with caliper-backend and SPEC.md",
-    "Audit this PR for bugs, contrast, worst-case data, and lean scope with Caliper"
+    "Run caliper-preprod Ship Gate and check_security.py before deploying this repo"
   ]
 }

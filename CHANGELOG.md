@@ -2,6 +2,19 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-28
+
+### Added
+- **`caliper-security`** umbrella router + 6 original synthesized modules (`caliper-secure-code`, `caliper-crypto`, `caliper-threat`, `caliper-pentest`, `caliper-hardening`, `caliper-preprod`) uniting OWASP Top 10:2025, OWASP API Security Top 10 (2023), JWT/OAuth 2.1/CSRF, XSS/`postMessage`/prototype pollution, XXE/uploads/CRLF log safety, CodeGuard, Rust memory safety (`#![forbid(unsafe_code)]`, `clippy`/`rustfmt`/fuzzing), modern cryptography & key zeroization, dual-copy/anti-rollback state hygiene, STRIDE, AI/LLM & agent security (OWASP LLM / MITRE ATLAS), compliance pointers (SOC 2 / ISO 27001 / PCI / GDPR), authorized pentest triage/fix loops (Strix/Shannon), Kubernetes/mTLS/OIDC/SBOM/mobile hardening, Counter-REA/BLA, and the 8-category Ship Gate.
+- Zero-dependency static security & pre-production scanner (`skills/caliper-security/caliper-preprod/check_security.py`) scanning Python, JS/TS, Rust, SQL, YAML, Shell, Dockerfile, and `.env` files (secrets, SQLi, shell wrappers, XSS/`insertAdjacentHTML`/`javascript:`, `postMessage` origin, JWT `alg: none`/disabled verify, XXE, K8s privileged containers, Rust `unsafe` without `// SAFETY:` & non-test `.unwrap()`) with JSON output, `--fail-on` thresholds, and explicit `caliper-ignore:` suppressions.
+- Unit test suite (`tests/test_check_security.py`) covering clean fixtures, Python/JS/Rust rules, `.env`/`.gitignore`, Dockerfile non-root checks, inline suppressions, and CLI exit codes.
+- Starter `skills/caliper-security/templates/SECURITY.md` threat-model & Learned Security Rules template (`.caliper/SECURITY.md`, max 10 rules/category).
+- Always-on security & pre-production invariants in `rules/AGENTS.md` and `validate_security_template_and_scanner` checks in `scripts/validate.py`.
+
+### Changed
+- Bumped `plugin.json` to `2.0.0` with updated description and 3 suggested prompts spanning Design, Backend, and Security.
+- Updated animated hero banners (`Design · Backend · Security live`, version-free), `README.md`, and `THIRD_PARTY_NOTICES.md`.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added

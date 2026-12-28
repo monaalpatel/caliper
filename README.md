@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=3" />
-    <img src="assets/banner.svg?v=3" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=4" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=4" />
+    <img src="assets/banner.svg?v=4" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
   </picture>
 </p>
 
@@ -21,7 +21,7 @@
   <a href="#modules">Modules</a> ·
   <a href="#reinforcement-loop">Reinforcement Loop</a> ·
   <a href="#mcp-integration">MCP</a> ·
-  <a href="#cli-checker">CLI</a> ·
+  <a href="#cli-checkers">CLI</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -29,7 +29,7 @@
 
 **Caliper** is a lightweight, open-source **engineering plugin for AI coding agents** — built around one unified standard spanning **Design**, **Backend**, and **Security**.
 
-Instead of dumping 40+ overlapping skill folders into every repository, Caliper ships two tiny, conflict-free routers (**`caliper-design`** and **`caliper-backend`**, `< 200 KB` total), executable WCAG verification, CI validation, and continuous `DESIGN.md` / runbook reinforcement loops.
+Instead of dumping 60+ overlapping skill folders into every repository, Caliper ships three compact, conflict-free routers (**`caliper-design`**, **`caliper-backend`**, and **`caliper-security`**, 18 focused modules total), executable WCAG and security scanners, CI validation, and continuous `.caliper/` reinforcement loops.
 
 <p align="center">
   <img src="assets/logo.svg?v=2" alt="Caliper emblem — Design caliper beam, Security shield cavity, Backend modular stack" width="64" height="64" />
@@ -43,10 +43,10 @@ Instead of dumping 40+ overlapping skill folders into every repository, Caliper 
 
 | Typical Skill Pile | Caliper |
 | :--- | :--- |
-| 30–40 overlapping folders (`~8 MB`, 100k+ words) | **2 routers + 12 focused modules (`< 200 KB`)** |
-| Conflicting styling, copy, and motion advice | **Single coherent design-engineering standard** |
-| Mistakes repeated on every new chat | **`DESIGN.md` Learned Design Rules writeback loop** |
-| Eyeballed contrast & touch-target guesses | **`check_hig.py` exact WCAG math & CI exit codes** |
+| 30–60 overlapping folders (`~8 MB`, 100k+ words) | **3 routers + 18 focused modules (zero-dependency)** |
+| Conflicting styling, backend, and security advice | **Single coherent engineering standard** |
+| Mistakes repeated on every new chat | **`.caliper/` Learned Rules writeback loop** |
+| Eyeballed contrast, targets & security checks | **`check_hig.py` + `check_security.py` with CI exit codes** |
 | Broken links, BOMs, and silent truncation | **GitHub Actions validating every PR (Python 3.11 & 3.12)** |
 
 ---
@@ -117,6 +117,7 @@ your-project/
 └── .caliper/
     ├── DESIGN.md              # Visual tokens, archetype & Learned Design Rules
     ├── RUNBOOK.md             # Backend memory & Learned Engineering Rules
+    ├── SECURITY.md            # Threat model, trust boundaries & Learned Security Rules
     └── specs/                 # Per-feature contracts (e.g., billing-refunds.md)
 ```
 
@@ -125,6 +126,7 @@ your-project/
    mkdir -p .caliper/specs
    cp ~/tools/caliper/skills/caliper-design/templates/DESIGN.md .caliper/DESIGN.md
    cp ~/tools/caliper/skills/caliper-backend/templates/RUNBOOK.md .caliper/RUNBOOK.md
+   cp ~/tools/caliper/skills/caliper-security/templates/SECURITY.md .caliper/SECURITY.md
    ```
    *(Existing projects using root `DESIGN.md` or `RUNBOOK.md` continue to work automatically as fallbacks.)*
 2. **Set your direction in 6 short lines** inside `.caliper/DESIGN.md` (archetype from [`inspiration.md`](skills/caliper-design/caliper-craft/inspiration.md), character, world, moments, signature, single accent).
@@ -145,6 +147,9 @@ your-project/
 | **Plan API / migration** | `Write a compact spec for this endpoint and migration using caliper-spec.` | `spec` → `data` + `api` |
 | **Implement lean fix** | `Fix the root cause across all callers with caliper-runtime and verify it.` | `runtime` → `verify` |
 | **Review PR / repo** | `Run caliper-review on the last commit — bugs, scale, missing tests, bloat.` | `review` |
+| **Security review** | `Review this change with caliper-secure-code and caliper-crypto for OWASP & Rust traps.` | `secure-code` + `crypto` |
+| **Threat model** | `Run STRIDE threat modeling with caliper-threat and update .caliper/SECURITY.md.` | `threat` |
+| **Pre-prod Ship Gate** | `Run caliper-preprod with check_security.py before deploying this repo.` | `preprod` |
 
 ---
 
@@ -175,6 +180,19 @@ All backend modules live inside [`skills/caliper-backend/`](skills/caliper-backe
 | **[`caliper-runtime`](skills/caliper-backend/caliper-runtime/SKILL.md)** | Smallest complete diff (YAGNI ladder), `shortcut:` limit comments, double-submit idempotency, bounded retries/timeouts, non-blocking async safety, UTC/Decimal rules, and safe structured logging. |
 | **[`caliper-verify`](skills/caliper-backend/caliper-verify/SKILL.md)** | 6 reliability invariants, strongest-first verification hierarchy, root-cause debugging, boundary & disposable-migration testing, and honest reporting of unverified items. |
 | **[`caliper-review`](skills/caliper-backend/caliper-review/SKILL.md)** | Plain-English PR/diff reviews and whole-repo audits (Bug, Risk, Scale, Missing test, Speed, Lean/surgical diff), `shortcut:` debt ledger, and continuous `.caliper/RUNBOOK.md` reinforcement loop. |
+
+### `caliper-security` — Security & Pre-Production
+
+All defensive security modules live inside [`skills/caliper-security/`](skills/caliper-security/) behind one lightweight router (with starter [`templates/SECURITY.md`](skills/caliper-security/templates/SECURITY.md) and [`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py)).
+
+| Module | What It Enforces |
+| :--- | :--- |
+| **[`caliper-secure-code`](skills/caliper-security/caliper-secure-code/SKILL.md)** | CodeGuard, OWASP Top 10:2025 & **API Security Top 10 (2023)**, JWT/OAuth 2.1/CSRF, XSS/`postMessage`/prototype pollution, XXE/uploads/log safety, and Rust memory safety (`#![forbid(unsafe_code)]`, `// SAFETY:`, checked math, zero untrusted `.unwrap()`). |
+| **[`caliper-crypto`](skills/caliper-security/caliper-crypto/SKILL.md)** | Modern AEAD/KDF/PQC agility, UTF-8 byte `compare_digest`, mutable key zeroization, pre-validate-before-unlock + sidecar lockout, dual-copy atomic publish, anti-rollback checkpoints, and versioned envelopes. |
+| **[`caliper-threat`](skills/caliper-security/caliper-threat/SKILL.md)** | STRIDE threat modeling, attack trees, auth/RBAC/session fixation/refresh rotation, **AI/LLM & agent security (OWASP LLM / MITRE ATLAS)**, compliance pointers (SOC 2 / ISO 27001 / PCI / GDPR), and postmortem loops. |
+| **[`caliper-pentest`](skills/caliper-security/caliper-pentest/SKILL.md)** | Explicit authorization/safety gates, authorized Strix & Shannon API/web/white-box workflows, severity triage, root-cause patching, and PoC re-verification loops. |
+| **[`caliper-hardening`](skills/caliper-security/caliper-hardening/SKILL.md)** | Headers/CSP/cookies/WebView/mobile, CI SHA-pinning/OIDC/SBOM, **Kubernetes PodSecurity/NetworkPolicy & STRICT mTLS**, Counter-REA/BLA defensive weave, and Rust release hardening (`clippy`, `cargo audit`/`deny`, fuzzing). |
+| **[`caliper-preprod`](skills/caliper-security/caliper-preprod/SKILL.md)** | Deploy-intercepting 8-category Ship Gate (`SEC`, `DB`, `CODE`, `DEP`, `AI`, `DEPLOY`, `FE`, `OBS`) paired with the zero-dependency [`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py) scanner. |
 
 ---
 
@@ -220,7 +238,9 @@ Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/
 
 ---
 
-## CLI Checker
+## CLI Checkers
+
+### `check_hig.py` (WCAG & HIG)
 
 [`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py) is a zero-dependency Python 3 tool for measurable WCAG contrast and HIG touch-target verification. Exits `0` on pass, `1` on any failure.
 
@@ -256,16 +276,33 @@ python3 skills/caliper-design/caliper-audit/check_hig.py batch audit.json
 
 </details>
 
+### `check_security.py` (Static Security & Pre-Prod Scanner)
+
+[`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py) is a zero-dependency Python 3 static scanner covering Python, JS/TS, **Rust**, SQL, YAML, Shell, Dockerfiles, and `.env` hygiene. Supports explicit `# caliper-ignore: <RULE_ID>` / `// caliper-ignore: <RULE_ID>` suppressions. Exits `0` when clean, `1` at or above `--fail-on` (default: `high`).
+
+```bash
+# Default scan (blocks on Critical & High)
+python3 skills/caliper-security/caliper-preprod/check_security.py .
+
+# Machine-readable JSON for CI
+python3 skills/caliper-security/caliper-preprod/check_security.py . --json
+
+# Strict release mode (blocks on Medium too)
+python3 skills/caliper-security/caliper-preprod/check_security.py . --fail-on medium
+```
+
+> **Note:** Static scanning catches high-signal code traps fast, including Rust `unsafe` without `// SAFETY:` and non-test `.unwrap()`/`.expect()`. Pair it with `pip-audit` / `npm audit` / `cargo audit` (when `rustc`/`cargo` is installed), authorization review, and live staging tests.
+
 ---
 
 ## Automated Quality Gates
 
-Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and [`tests/test_check_hig.py`](tests/test_check_hig.py) across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
+Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and unit tests (`tests/test_check_hig.py`, `tests/test_check_security.py`) across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
 
 - **Manifest & assets:** strict `plugin.json` schema, extension checks, XML validation for every SVG in `assets/`.
 - **Agent Skills spec:** zero BOM, valid frontmatter, `name == folder`, `[a-z0-9-]`, length caps, `<= 500` lines.
 - **Link & leak hygiene:** every relative Markdown link resolves inside the repo; zero secrets or local paths.
-- **Design math:** `DESIGN.md` 10-rule cap enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py` CLI and unit tests pass.
+- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py` and `check_security.py` CLIs and unit tests pass.
 
 Run locally before opening a PR:
 
@@ -288,8 +325,11 @@ caliper/
 │   └── validate.py           # Spec, link, leak, SVG, token & cap validator
 ├── skills/
 │   ├── caliper-design/       # Design router, 6 modules, DESIGN.md template & check_hig.py
-│   └── caliper-backend/      # Backend router, 6 modules & SPEC.md template
-├── tests/test_check_hig.py   # Unit tests for check_hig.py
+│   ├── caliper-backend/      # Backend router, 6 modules, SPEC.md & RUNBOOK.md templates
+│   └── caliper-security/     # Security router, 6 modules, SECURITY.md template & check_security.py
+├── tests/
+│   ├── test_check_hig.py     # Unit tests for check_hig.py
+│   └── test_check_security.py # Unit tests for check_security.py
 ├── plugin.json               # Antigravity plugin manifest
 ├── LICENSE                   # MIT License
 ├── THIRD_PARTY_NOTICES.md    # CC BY 4.0 & MIT attributions
@@ -304,9 +344,9 @@ Caliper is built so sibling engineering packs drop cleanly into `skills/`:
 
 | Pack | Status | Scope |
 | :--- | :--- | :--- |
-| **`caliper-design`** | **Shipped (`v1.3.0`)** | Apple HIG, Liquid Glass, 120fps motion, UX copy, WCAG/CLS audit, React systems |
-| **`caliper-backend`** | **Shipped (`v1.3.0`)** | Spec-first planning, API contracts, data integrity, lean runtime, verification & reviews |
-| **`caliper-security`** | Planned | Secure-by-default coding, crypto/auth hygiene, triage & remediation loops |
+| **`caliper-design`** | **Shipped (`v2.0.0`)** | Apple HIG, Liquid Glass, 120fps motion, UX copy, WCAG/CLS audit, React systems |
+| **`caliper-backend`** | **Shipped (`v2.0.0`)** | Spec-first planning, API contracts, data integrity, lean runtime, verification & reviews |
+| **`caliper-security`** | **Shipped (`v2.0.0`)** | OWASP Top 10:2025, Rust safety, crypto/auth, STRIDE, pentest triage, hardening & Ship Gate |
 
 ---
 
