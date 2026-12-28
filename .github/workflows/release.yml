@@ -34,6 +34,9 @@ jobs:
         run: |
           set -euo pipefail
 
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           CURRENT=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
           TAG="v${CURRENT}"
 
@@ -66,8 +69,6 @@ jobs:
 
           BRANCH="release/v${NEXT}"
           echo "Next SemVer computed: v${NEXT} (opening/updating PR on ${BRANCH})"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git checkout -B "${BRANCH}"
           python3 scripts/release_version.py bump "${NEXT}" plugin.json CHANGELOG.md "${COMMITS_FILE}"
