@@ -305,6 +305,25 @@ Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) an
 - **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py` and `check_security.py` CLIs and unit tests pass.
 - **Automated releases on `main`:** [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically tags and publishes a GitHub Release when a merged PR bumps `plugin.json`, or opens a `chore(release): vX.Y.Z` PR from Conventional Commits (`feat:` / `fix:` / `BREAKING CHANGE:`) without bypassing branch protection.
 
+---
+
+## Updates & Notifications
+
+Caliper never silently modifies your machine. Pick whichever update path fits you:
+
+- **GitHub notifications (zero setup):** click **Watch → Custom → Releases** on [`monaalpatel/caliper`](https://github.com/monaalpatel/caliper), or subscribe to the [Releases Atom feed](https://github.com/monaalpatel/caliper/releases.atom).
+- **Opt-in update check (zero deps, 24h ETag cache, zero telemetry):**
+  ```bash
+  python3 ~/tools/caliper/scripts/check_update.py            # silent if up to date
+  python3 ~/tools/caliper/scripts/check_update.py --json     # machine-readable status
+  python3 ~/tools/caliper/scripts/check_update.py --check-exit  # exit 10 if newer release exists
+  ```
+  Disable anytime with `CALIPER_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1` (auto-skipped in `CI=true`).
+- **Pull the latest release:**
+  - Antigravity symlink: `git -C ~/tools/caliper pull`
+  - Antigravity installer: re-run `install.sh` / `install.ps1`
+  - Agent Skills CLI: `npx skills update`
+
 Run locally before opening a PR:
 
 ```bash
