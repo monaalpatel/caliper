@@ -8,17 +8,21 @@ Usage:
     check_security.py <path> [--json] [--fail-on critical|high|medium]
 
 Exit codes:
-    0  No findings at or above the --fail-on threshold (default: high)
+    0  Scan completed with no findings at or above --fail-on (default: high)
     1  One or more findings at or above the threshold
-    2  Invalid CLI arguments or target path
+    2  Invalid arguments or target, or incomplete scan coverage
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import stat
 import sys
-from dataclasses import asdict, dataclass
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 SEVERITY_RANK = {"critical": 3, "high": 2, "medium": 1}
@@ -41,6 +45,7 @@ SKIP_DIRS = {
 }
 
 MAX_FILE_BYTES = 2 * 1024 * 1024
+SCAN_ERRORS = {"unreadable_directories", "unreadable_files", "oversized_files", "binary_files", "undecodable_files"}
 
 CODE_EXTS = {
     ".py",
@@ -140,7 +145,16 @@ class Finding:
     file: str
     line: int
     message: str
-    snippet: str
+
+
+@dataclass
+class ScanCoverage:
+    files_scanned: int = 0
+    skipped: Counter[str] = field(default_factory=Counter)
+
+    @property
+    def incomplete(self) -> bool:
+        return self.files_scanned == 0 or bool(SCAN_ERRORS.intersection(self.skipped))
 
 
 def _is_test_path(rel_path: Path) -> bool:
@@ -186,35 +200,50 @@ def _should_scan_file(path: Path) -> bool:
     return path.suffix.lower() in CODE_EXTS
 
 
-def _iter_files(target: Path) -> list[Path]:
+def _iter_files(target: Path, coverage: ScanCoverage) -> Iterator[Path]:
     if target.is_file():
-        return [target]
-    files: list[Path] = []
-    for path in sorted(target.rglob("*")):
-        if not path.is_file():
-            continue
-        rel = path.relative_to(target)
-        if any(part in SKIP_DIRS for part in rel.parts[:-1]):
-            continue
-        if not _should_scan_file(path):
-            continue
-        try:
-            if path.stat().st_size > MAX_FILE_BYTES:
+        yield target
+        return
+    for directory, subdirs, filenames in os.walk(
+        target, onerror=lambda _error: coverage.skipped.update(["unreadable_directories"])
+    ):
+        excluded = SKIP_DIRS.intersection(subdirs)
+        if excluded:
+            coverage.skipped["excluded_directories"] += len(excluded)
+        subdirs[:] = sorted(name for name in subdirs if name not in excluded)
+        for name in sorted(filenames):
+            path = Path(directory) / name
+            if not _should_scan_file(path):
+                coverage.skipped["unsupported_files"] += 1
                 continue
-        except OSError:
-            continue
-        files.append(path)
-    return files
+            try:
+                if not stat.S_ISREG(path.stat().st_mode):
+                    coverage.skipped["unsupported_files"] += 1
+                    continue
+            except OSError:
+                coverage.skipped["unreadable_files"] += 1
+                continue
+            yield path
 
 
-def _read_text(path: Path) -> str | None:
+def _read_text(path: Path, coverage: ScanCoverage) -> str | None:
     try:
-        raw = path.read_bytes()
+        with path.open("rb") as source:
+            raw = source.read(MAX_FILE_BYTES + 1)
     except OSError:
+        coverage.skipped["unreadable_files"] += 1
         return None
-    if b"\x00" in raw[:4096]:
+    if len(raw) > MAX_FILE_BYTES:
+        coverage.skipped["oversized_files"] += 1
         return None
-    return raw.decode("utf-8", errors="ignore")
+    if b"\x00" in raw:
+        coverage.skipped["binary_files"] += 1
+        return None
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        coverage.skipped["undecodable_files"] += 1
+        return None
 
 
 def _scan_dockerfile(rel_str: str, text: str, findings: list[Finding]) -> None:
@@ -229,27 +258,26 @@ def _scan_dockerfile(rel_str: str, text: str, findings: list[Finding]) -> None:
             last_user_line = lineno
     if last_user is None and not _line_ignored(text, "DEP101"):
         findings.append(
-            Finding("DEP101", "high", "DEPLOY", rel_str, 1, "Dockerfile has no non-root USER instruction", "")
+            Finding("DEP101", "high", "DEPLOY", rel_str, 1, "Dockerfile has no non-root USER instruction")
         )
     elif last_user and last_user.split(":", 1)[0].lower() in {"root", "0"}:
         findings.append(
-            Finding("DEP101", "high", "DEPLOY", rel_str, last_user_line, "Dockerfile final USER runs as root", f"USER {last_user}")
+            Finding("DEP101", "high", "DEPLOY", rel_str, last_user_line, "Dockerfile final USER runs as root")
         )
 
 
-def _check_env_gitignore(target: Path, findings: list[Finding]) -> None:
+def _check_env_gitignore(target: Path, findings: list[Finding], coverage: ScanCoverage) -> None:
     if not target.is_dir():
         return
-    env_files = [
-        p for p in target.iterdir()
-        if p.is_file() and p.name == ".env"
-    ]
-    if not env_files:
+    if not (target / ".env").is_file():
         return
     gitignore = target / ".gitignore"
     ignored = False
     if gitignore.is_file():
-        for raw_line in gitignore.read_text(encoding="utf-8", errors="ignore").splitlines():
+        text = _read_text(gitignore, coverage)
+        if text is None:
+            return
+        for raw_line in text.splitlines():
             entry = raw_line.strip()
             if entry in {".env", ".env*", "*.env", "/.env"}:
                 ignored = True
@@ -263,7 +291,6 @@ def _check_env_gitignore(target: Path, findings: list[Finding]) -> None:
                 ".env",
                 1,
                 ".env file exists in root without a matching .gitignore rule",
-                "",
             )
         )
 
@@ -280,21 +307,26 @@ def _add(
 ) -> None:
     if _line_ignored(line, rule_id):
         return
-    snippet = line.strip()[:120]
-    findings.append(Finding(rule_id, severity, category, rel_str, lineno, message, snippet))
+    findings.append(Finding(rule_id, severity, category, rel_str, lineno, message))
 
 
-def scan_path(target: Path) -> list[Finding]:
+def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Finding]:
+    if coverage is None:
+        coverage = ScanCoverage()
     findings: list[Finding] = []
     base = target if target.is_dir() else target.parent
-    _check_env_gitignore(target, findings)
+    _check_env_gitignore(target, findings, coverage)
 
-    for path in _iter_files(target):
+    for path in _iter_files(target, coverage):
         rel = path.relative_to(base)
         rel_str = rel.as_posix()
-        text = _read_text(path)
+        text = _read_text(path, coverage)
         if text is None:
             continue
+        if not text.strip():
+            coverage.skipped["empty_files"] += 1
+            continue
+        coverage.files_scanned += 1
 
         if _is_dockerfile(path):
             _scan_dockerfile(rel_str, text, findings)
@@ -445,12 +477,21 @@ def main(argv: list[str] | None = None) -> int:
     if not target.exists():
         print(f"ERROR: path does not exist: {target}", file=sys.stderr)
         return 2
+    if not (target.is_file() or target.is_dir()):
+        print("ERROR: target must be a regular file or directory", file=sys.stderr)
+        return 2
 
-    findings = scan_path(target)
+    coverage = ScanCoverage()
+    findings = scan_path(target, coverage)
     counts = _summarize(findings)
     threshold = SEVERITY_RANK[args.fail_on]
     blocking = [f for f in findings if SEVERITY_RANK[f.severity] >= threshold]
-    exit_code = 1 if blocking else 0
+    if blocking:
+        status, exit_code = "BLOCKED", 1
+    elif coverage.incomplete:
+        status, exit_code = "INCOMPLETE", 2
+    else:
+        status, exit_code = "PASS", 0
 
     if args.json:
         payload = {
@@ -458,7 +499,10 @@ def main(argv: list[str] | None = None) -> int:
             "fail_on": args.fail_on,
             "summary": counts,
             "blocking": len(blocking),
-            "status": "BLOCKED" if blocking else "PASS",
+            "status": status,
+            "files_scanned": coverage.files_scanned,
+            "skipped": dict(coverage.skipped),
+            "coverage_incomplete": coverage.incomplete,
             "findings": [asdict(f) for f in findings],
         }
         print(json.dumps(payload, indent=2))
@@ -467,12 +511,16 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Caliper Security Scan: {target.name} | "
         f"critical={counts['critical']} high={counts['high']} medium={counts['medium']} | "
-        f"fail-on={args.fail_on}"
+        f"fail-on={args.fail_on} | files_scanned={coverage.files_scanned}"
     )
+    if coverage.skipped:
+        print("Skipped: " + ", ".join(f"{reason}={count}" for reason, count in sorted(coverage.skipped.items())))
+    if coverage.incomplete:
+        print("Coverage incomplete: no nonempty source files scanned or some selected inputs could not be scanned.")
     if findings:
         for f in findings:
             print(f"  [{f.severity.upper():8s}] {f.rule_id} {f.file}:{f.line} — {f.message}")
-    print(f"RESULT: {'BLOCKED' if blocking else 'PASS'}")
+    print(f"RESULT: {status}")
     return exit_code
 
 

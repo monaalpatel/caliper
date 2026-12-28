@@ -1,6 +1,6 @@
 ---
 name: caliper-crypto
-description: Design and audit modern cryptography, password hashing, key derivation, envelope encryption, PQC hybrid agility, key zeroization, anti-rollback checkpoints, and atomic dual-copy secret/vault updates. Use whenever code encrypts data, manages keys, hashes passwords, signs releases, or performs crypto migrations.
+description: Design and audit modern cryptography, password hashing, key derivation, envelope encryption, PQC hybrid agility, key zeroization, anti-rollback checkpoints, and crash-safe vault updates. Use whenever code encrypts data, manages keys, hashes passwords, signs releases, or performs crypto migrations.
 ---
 
 # Caliper Crypto
@@ -28,8 +28,8 @@ Never invent custom ciphers, modes, or padding. Compose proven, audited primitiv
   - Tag every envelope with an explicit strict integer version (`strict=True`, reject booleans!) and domain-separated AAD (`app:purpose:v2`).
   - Dispatch KDF/wrap algorithms by the envelope's stored version so mixed-version vaults open cleanly during upgrades.
   - Reject **conflicting coexistence** (`v1` + `v2` mismatch) and **downgrades** (`v2 → v1`).
-- **Dual-copy atomic publication:** when rotating credentials or vault keys, publish primary + backup atomically (`write temp → fsync → rename → fsync`) and **verify both copies** before acknowledging success.
-- **Anti-rollback checkpoints:** maintain monotonic generation checkpoints on a separate trust domain/location when protecting offline files from replay/rollback.
+- **Crash-safe vault publication:** a durable rename publishes one file. For a primary and backup that must change together, use an existing transactional store or an explicit recovery protocol with one authoritative commit record. Stage and durably persist both authenticated copies before advancing the commit record. Bind the record to the same generation and expected copies, keep the previous committed generation available until the new one is committed, and acknowledge success only after the commit record is durable and both copies verify. Follow [Caliper Data](../../caliper-backend/caliper-data/SKILL.md) for the file and directory sync boundary.
+- **Anti-rollback checkpoints:** maintain monotonic generation checkpoints on a separate trust domain/location when protecting offline files from replay/rollback. Define recovery if the checkpoint and commit record disagree. Recover a valid committed generation allowed by the checkpoint or fail closed with a repair path.
 - **Public-key-only release configs:** keep private/escrow keys strictly **off** app hosts and out of Git; validate build inputs to reject private keys and partial keysets before packaging.
 - **Native desktop credential boundaries:** in packaged desktop builds, hold sensitive tokens inside the native process boundary (Python/Rust) — never `sessionStorage` / `localStorage`.
 
@@ -37,4 +37,5 @@ Never invent custom ciphers, modes, or padding. Compose proven, audited primitiv
 
 - Never test migrations or rotations on live user data — use **disposable synthetic vaults/keys**.
 - Verify round-trips across **old → new**, **tampered tag/header rejection**, **wrong key rejection**, **downgrade rejection**, and **zero plaintext leakage** in logs, temp files, or crash dumps.
+- On a disposable vault, interrupt between copies and on both sides of commit publication, then reopen. Verify recovery selects the authenticated committed generation allowed by the checkpoint. Treat a failed sync after publication as an uncertain outcome and reconcile it before retrying.
 - Wipe temporary plaintext files securely when operating in high-privacy environments.

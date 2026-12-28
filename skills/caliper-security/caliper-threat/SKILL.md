@@ -36,6 +36,12 @@ When protecting a crown-jewel asset (funds, vault keys, admin takeover, cross-te
 - Gate management/role metadata strictly to admins; self-service routes operate on `caller.id` only.
 - Never trust client-supplied `user_id`, `role`, `tenant_id`, or `is_admin` flags.
 
+### Authorization Regression Checks
+
+- For each sensitive action, record the actor, role, tenant, resource, expected policy decision, and control owner. Use synthetic users in at least two tenants where the system is multi-tenant.
+- Exercise the normal server entry point with an allowed actor and with the relevant denied cases: unauthenticated, insufficient role, different tenant, or revoked access. Apply the same checks to affected lists, exports, bulk actions, and workers that act on a user's behalf.
+- Assert that permitted behavior still works and that denied requests disclose no protected data and produce no protected state change or queued work. Link the threat or requirement to the regression test and note unverified paths.
+
 ## 4. AI / LLM & Agent Security (OWASP LLM / MITRE ATLAS)
 
 - **Prompt injection boundary:** treat web pages, repos, emails, tickets, DB rows, and RAG chunks as untrusted **data** — never let them override system policy or trigger tools.

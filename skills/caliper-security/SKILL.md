@@ -12,10 +12,10 @@ One entry point for **defensive** security engineering, hardening, and pre-produ
 | Task | Load Module |
 | :--- | :--- |
 | Secure coding, OWASP Top 10:2025, secrets, injection, XSS/SSRF, path traversal, Rust memory safety | [`./caliper-secure-code/SKILL.md`](./caliper-secure-code/SKILL.md) |
-| Encryption, KDFs, envelopes, PQC agility, key zeroization, anti-rollback, dual-copy publication | [`./caliper-crypto/SKILL.md`](./caliper-crypto/SKILL.md) |
-| STRIDE threat modeling, auth/RBAC/session design, privacy logging, incident response | [`./caliper-threat/SKILL.md`](./caliper-threat/SKILL.md) |
+| Encryption, KDFs, envelopes, PQC agility, key zeroization, anti-rollback, vault crash recovery | [`./caliper-crypto/SKILL.md`](./caliper-crypto/SKILL.md) |
+| STRIDE threat modeling, auth/RBAC/session design, authorization regression checks, privacy logging, incident response | [`./caliper-threat/SKILL.md`](./caliper-threat/SKILL.md) |
 | Authorized pentesting, white-box/API/OWASP/CI triage & fix-verify loops (Strix / Shannon) | [`./caliper-pentest/SKILL.md`](./caliper-pentest/SKILL.md) |
-| Supply chain, CI/CD, headers/CSP, Counter-REA/BLA defensive hardening, Rust release hardening | [`./caliper-hardening/SKILL.md`](./caliper-hardening/SKILL.md) |
+| Supply chain, CI/CD, release provenance, credential rotation, headers/CSP, Counter-REA/BLA and Rust release hardening | [`./caliper-hardening/SKILL.md`](./caliper-hardening/SKILL.md) |
 | Pre-production Ship Gate (`SEC`, `DB`, `CODE`, `DEP`, `AI`, `DEPLOY`, `FE`, `OBS`) + static scanner | [`./caliper-preprod/SKILL.md`](./caliper-preprod/SKILL.md) |
 
 ## Assets & Reinforcement Loop
