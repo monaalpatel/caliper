@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img src="assets/banner.svg" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=2" />
+    <img src="assets/banner.svg?v=2" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/monall-patel/caliper/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/monall-patel/caliper/ci.yml?branch=main&style=flat-square&label=CI&color=0D6E67" alt="CI" /></a>
-  <a href="https://github.com/monall-patel/caliper/releases/latest"><img src="https://img.shields.io/github/v/release/monall-patel/caliper?style=flat-square&color=1E293B" alt="Latest release" /></a>
+  <a href="https://github.com/monaalpatel/caliper/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/monaalpatel/caliper/ci.yml?branch=main&style=flat-square&label=CI&color=0D6E67" alt="CI" /></a>
+  <a href="https://github.com/monaalpatel/caliper/releases/latest"><img src="https://img.shields.io/github/v/release/monaalpatel/caliper?style=flat-square&color=1E293B" alt="Latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1E293B?style=flat-square" alt="MIT License" /></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/spec-Agent%20Skills-38BDF8?style=flat-square&labelColor=1E293B" alt="Agent Skills Spec" /></a>
   <img src="https://img.shields.io/badge/deps-0-1E293B?style=flat-square" alt="Zero Dependencies" />
@@ -20,9 +20,9 @@
   <a href="#quick-start">Quick Start</a> ·
   <a href="#modules">Modules</a> ·
   <a href="#reinforcement-loop">Reinforcement Loop</a> ·
+  <a href="#mcp-integration">MCP</a> ·
   <a href="#cli-checker">CLI</a> ·
-  <a href="#roadmap">Roadmap</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#roadmap">Roadmap</a>
 </p>
 
 ---
@@ -32,7 +32,7 @@
 Instead of dumping 40 overlapping skill folders into every repository, Caliper ships a tiny, conflict-free router (`< 200 KB`), executable WCAG verification, CI validation, and a `DESIGN.md` reinforcement loop that learns from every correction.
 
 <p align="center">
-  <img src="assets/logo.svg" alt="Caliper emblem — Design caliper beam, Security shield cavity, Backend modular stack" width="64" height="64" />
+  <img src="assets/logo.svg?v=2" alt="Caliper emblem — Design caliper beam, Security shield cavity, Backend modular stack" width="64" height="64" />
   <br />
   <sub><strong>Design</strong> (calibrated caliper beam) &nbsp;·&nbsp; <strong>Security</strong> (negative-space shield) &nbsp;·&nbsp; <strong>Backend</strong> (3-layer modular stack)</sub>
 </p>
@@ -53,64 +53,56 @@ Instead of dumping 40 overlapping skill folders into every repository, Caliper s
 
 ## Install
 
-<details open>
-<summary><strong>Antigravity — Global Plugin (macOS / Linux, recommended)</strong></summary>
+### One-Command Cross-Agent Install *(Claude Code · Cursor · Codex · Copilot · OpenCode)*
 
-Active across every repository you open:
+Works on **macOS, Linux, and Windows** via the open Agent Skills CLI:
 
 ```bash
-git clone https://github.com/monall-patel/caliper.git ~/tools/caliper
-mkdir -p ~/.gemini/config/plugins
-ln -s ~/tools/caliper ~/.gemini/config/plugins/caliper
+# Global (all projects)
+npx skills add monaalpatel/caliper --global
+
+# Single project
+npx skills add monaalpatel/caliper
+
+# Or with GitHub CLI
+gh skill install monaalpatel/caliper
 ```
 
-Open **Customizations → Plugins** in Antigravity and enable **Caliper**.
+### One-Command Antigravity Global Plugin *(All OSes)*
+
+<details open>
+<summary><strong>macOS / Linux</strong></summary>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/monaalpatel/caliper/main/scripts/install.sh | sh
+```
+
+Symlinks `~/tools/caliper` into `~/.gemini/config/plugins/caliper`. Re-run the same command anytime to update, then enable **Caliper** in **Customizations → Plugins**.
 
 </details>
 
 <details>
-<summary><strong>Antigravity — Global Plugin (Windows PowerShell)</strong></summary>
+<summary><strong>Windows (PowerShell)</strong></summary>
 
 ```powershell
-git clone https://github.com/monall-patel/caliper.git "$HOME\tools\caliper"
-New-Item -ItemType Directory -Force "$HOME\.gemini\config\plugins" | Out-Null
-Copy-Item -Recurse "$HOME\tools\caliper" "$HOME\.gemini\config\plugins\caliper"
+irm https://raw.githubusercontent.com/monaalpatel/caliper/main/scripts/install.ps1 | iex
 ```
+
+Clones into `$HOME\tools\caliper` and copies into `$HOME\.gemini\config\plugins\caliper`. Re-run anytime to update, then enable **Caliper** in **Customizations → Plugins**.
 
 </details>
 
 <details>
-<summary><strong>Antigravity — Single Repository</strong></summary>
+<summary><strong>Manual / Single Repository</strong></summary>
 
 ```bash
-mkdir -p .agents/plugins
-cp -r ~/tools/caliper .agents/plugins/caliper
+# Antigravity project plugin
+git clone https://github.com/monaalpatel/caliper.git .agents/plugins/caliper
+
+# Or copy only the skill pack into any Agent Skills folder
+git clone --depth 1 https://github.com/monaalpatel/caliper.git /tmp/caliper
+mkdir -p .agents/skills && cp -r /tmp/caliper/skills/caliper-design .agents/skills/caliper-design
 ```
-
-</details>
-
-<details>
-<summary><strong>Claude Code · Codex · Cursor · Gemini CLI</strong></summary>
-
-Every `SKILL.md` obeys the open [Agent Skills](https://agentskills.io) format (clean YAML frontmatter, zero BOM, `<= 500` lines):
-
-```bash
-mkdir -p .agents/skills
-cp -r ~/tools/caliper/skills/caliper-design .agents/skills/caliper-design
-```
-
-Reference `skills/caliper-design/SKILL.md` (and optionally `rules/AGENTS.md`) from `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/`.
-
-</details>
-
-<details>
-<summary><strong>Updating</strong></summary>
-
-```bash
-cd ~/tools/caliper && git pull
-```
-
-If you copied instead of symlinking, re-copy into your plugin or `.agents/skills/` folder.
 
 </details>
 
@@ -161,13 +153,26 @@ Every project gets sharper over time instead of repeating the same design mistak
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg" />
-    <img src="assets/loop-dark.svg" alt="Caliper reinforcement loop: Read DESIGN.md, Build with caliper-design, Audit + check_hig.py, Write back rule" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg?v=2" />
+    <img src="assets/loop-dark.svg?v=2" alt="Caliper reinforcement loop: Read DESIGN.md, Build with caliper-design, Audit + check_hig.py, Write back rule" width="100%" />
   </picture>
 </p>
 
 Rules in `DESIGN.md` stay sharp by policy: **max 10 priority-sorted rules per category**, superseded items pruned, repeated mechanical rules promoted into lint checks or shared tokens.
+
+---
+
+## MCP Integration
+
+**Skills vs. MCP:** Caliper intentionally ships as **Skills** (progressive disclosure, zero background processes, zero startup latency) rather than forcing an unnecessary MCP server. Pair Caliper with live MCP servers when you want real external data:
+
+| MCP Server | Why Pair With Caliper |
+| :--- | :--- |
+| **Mantine MCP** | Live component docs, prop types, and theming APIs for `caliper-systems` (useful even in non-Mantine Tailwind/Radix projects). |
+| **Chrome DevTools / Playwright MCP** | Lets your agent capture real rendered screenshots, inspect computed contrast/CLS, and verify `caliper-audit` fixes visually. |
+
+Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`).
 
 ---
 
@@ -231,9 +236,12 @@ python3 scripts/validate.py && python3 -m unittest discover -s tests -v
 ```text
 caliper/
 ├── .github/                  # CI workflow, Dependabot, Issue & PR templates
-├── assets/                   # Unified logo + animated dark/light banner & loop SVGs
+├── assets/                   # Unified logo + minimal editorial dark/light banner & loop SVGs
 ├── rules/AGENTS.md           # Always-on invariants while plugin is enabled
-├── scripts/validate.py       # Spec, link, leak, SVG, token & cap validator
+├── scripts/
+│   ├── install.sh            # One-command macOS/Linux Antigravity installer
+│   ├── install.ps1           # One-command Windows PowerShell Antigravity installer
+│   └── validate.py           # Spec, link, leak, SVG, token & cap validator
 ├── skills/caliper-design/    # Router, 6 modules, DESIGN.md template & check_hig.py
 ├── tests/test_check_hig.py   # Unit tests for check_hig.py
 ├── plugin.json               # Antigravity plugin manifest

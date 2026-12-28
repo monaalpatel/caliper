@@ -228,7 +228,7 @@ def validate_markdown_links(errors: list[str]) -> int:
         for target in link_re.findall(stripped):
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
-            target_path = target.split("#", 1)[0]
+            target_path = target.split("#", 1)[0].split("?", 1)[0]
             if not target_path:
                 continue
             resolved = (md.parent / target_path).resolve()

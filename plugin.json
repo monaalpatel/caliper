@@ -4,13 +4,13 @@
   "version": "1.2.0",
   "description": "Precision design-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, fluid 120fps motion, zero-fluff UX copy, WCAG 2.2 and CLS auditing, reusable React component patterns, and a DESIGN.md reinforcement loop.",
   "author": {
-    "name": "monall-patel",
-    "url": "https://github.com/monall-patel"
+    "name": "monaalpatel",
+    "url": "https://github.com/monaalpatel"
   },
-  "homepage": "https://github.com/monall-patel/caliper",
+  "homepage": "https://github.com/monaalpatel/caliper",
   "repository": {
     "type": "git",
-    "url": "https://github.com/monall-patel/caliper.git"
+    "url": "https://github.com/monaalpatel/caliper.git"
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
