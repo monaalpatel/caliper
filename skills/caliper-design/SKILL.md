@@ -1,0 +1,33 @@
+---
+name: caliper-design
+description: Unified design-engineering router covering Apple HIG, Liquid Glass, anti-slop visual craft, fluid 120fps motion, zero-fluff UX copy, HIG/CLS/mobile auditing, reusable React component systems (with Mantine MCP), and UI prototyping. Start here and load the matching focused module below.
+---
+
+# Caliper Design
+
+One entry point for all design-engineering work. Load **only the module(s)** the task actually needs.
+
+## Routing Table
+
+| Task | Load Module |
+| :--- | :--- |
+| New screen, redesign, spacing/color/type/icons, Liquid Glass, bento cards, removing AI slop | [`./caliper-craft/SKILL.md`](./caliper-craft/SKILL.md) |
+| Building, choreographing, optimizing, auditing, or cutting animations and gestures | [`./caliper-motion/SKILL.md`](./caliper-motion/SKILL.md) |
+| Buttons, empty states, errors, destructive dialogs, permissions, trimming explanatory copy | [`./caliper-copy/SKILL.md`](./caliper-copy/SKILL.md) |
+| Contrast/tap-target scorecard, worst-case data stress test, CLS fixes, mobile-native feel, taste rules | [`./caliper-audit/SKILL.md`](./caliper-audit/SKILL.md) |
+| Forms, comboboxes, data grids, calendars, toasts, theming tokens, library picks, Mantine MCP patterns | [`./caliper-systems/SKILL.md`](./caliper-systems/SKILL.md) |
+| Pre-build UI research, 2–3 live design variants behind a switcher, optional Expo/Swift notes | [`./caliper-prototype/SKILL.md`](./caliper-prototype/SKILL.md) |
+
+## Assets & Reinforcement Loop
+
+- **Visual archetypes & palettes:** [`./caliper-craft/inspiration.md`](./caliper-craft/inspiration.md)
+- **Executable WCAG contrast & tap-target checker:** [`./caliper-audit/check_hig.py`](./caliper-audit/check_hig.py)
+- **Starter project contract & Learned Design Rules log:** [`./templates/DESIGN.md`](./templates/DESIGN.md)
+
+**Reinforcement cycle:** Read project `DESIGN.md` → apply the module(s) → run `caliper-audit` (plus `check_hig.py` on changed colors/targets) → record any new recurring lesson or user correction back into `DESIGN.md` (max 10 rules per category, with `Why:` and `Do instead:`).
+
+## Default Workflow
+
+- **Building a screen from scratch:** `caliper-craft` → `caliper-copy` → `caliper-systems` (if complex widgets) → `caliper-motion` (only where earned) → `caliper-audit`.
+- **Polishing an existing screen:** `caliper-audit` (find real issues) → `caliper-craft` + `caliper-copy` → `caliper-motion` (audit/cut first, then tune).
+- **Exploring an open-ended UI:** `caliper-prototype` first, then lock in the winning variant with `caliper-craft`.

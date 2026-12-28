@@ -1,0 +1,12 @@
+{
+  "name": "caliper",
+  "displayName": "Caliper",
+  "version": "1.0.0",
+  "description": "Precision design-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, fluid 120fps motion, zero-fluff UX copy, WCAG/CLS auditing, reusable React component patterns, and a DESIGN.md reinforcement loop.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design or polish this screen with caliper-design using our DESIGN.md tokens",
+    "Audit this UI for contrast, tap targets, worst-case data, CLS, and mobile feel",
+    "Review and optimize this view's motion, copy, and component architecture"
+  ]
+}

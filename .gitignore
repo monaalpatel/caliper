@@ -1,0 +1,17 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Runtime / Temp
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+tmp/
+.env
+.env.*
+

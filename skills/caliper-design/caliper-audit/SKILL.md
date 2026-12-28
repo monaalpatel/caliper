@@ -1,0 +1,90 @@
+---
+name: caliper-audit
+description: Stress-test and audit UI for resilience, accessibility, layout stability, mobile-native polish, and design consistency. Use when checking worst-case data, fixing CLS/jumping layouts, scoring HIG contrast and tap targets, polishing mobile web feel, or converting design corrections into persistent project rules.
+---
+
+# Caliper Audit
+
+Catch the bugs demos and fast laptops hide — before users hit them.
+
+## 1. HIG Contrast, Target & Accessibility Scorecard
+
+Run exact checks whenever auditing a screen (or compute programmatically):
+- **Normal text contrast:** `>= 4.5:1` (WCAG AA). **Large text** (>= 24px or bold >= 19px) & essential UI icons/borders: `>= 3:1`.
+  - Classic trap: `#8E8E93` on `#FFFFFF` is only `3.26:1` (fails normal text — use `#6E6E73` or darker).
+- **Touch / hit targets:** `>= 44×44 pt/px` minimum on interactive controls. Keep glyphs compact if desired, and expand the hit area with padding.
+- **Dynamic backgrounds:** Re-test contrast over translucent chrome against the **busiest** region beneath it and with `prefers-reduced-transparency: reduce`.
+- **Keyboard & screen readers (WCAG 2.2 A/AA — Scan → Fix → Verify):** Never use clickable `<div onClick>` — use native `<button>`/`<a>`. Every `<img>` needs meaningful `alt` (or `alt=""` if decorative). Every icon-only control has an accessible name, focus order matches visual order, `focus-visible` ring is clear, dialogs trap and restore focus on Escape, and real forms link `<label htmlFor>` to inputs. Classify findings as **Critical** (blocks access / ship-blocker), **Major** (significant barrier), or **Minor** (friction).
+- **Visual-proof posture:** Assume a UI fix has **not** succeeded until confirmed on rendered pixels (screenshots across desktop/mobile, light/dark, and empty/loading/error/focus/disabled states) — code review alone misses clipped labels, broken contrast over glass, and awkward alignment.
+- **Scorecard rubric:** Start at `100`, subtract `10` per measurable failure (`90–100` ship, `70–80` fix before release, `< 70` rework). Tag each finding as **verified in code/tool** vs **needs device test**. Run [`./check_hig.py`](./check_hig.py) (`contrast`, `target`, or `batch audit.json`) instead of eyeballing hex pairs.
+
+### Dieter Rams Holistic Design Review (0–3 Per Principle)
+
+When asked for a deep design critique leading to a plan, score each principle **0–3** with concrete evidence (`file:line`, measured value, or screenshot region) and emit one verdict — **`NEW`**, **`REFINE`**, or **`REDESIGN`**:
+1. **Innovative** · 2. **Useful** · 3. **Aesthetic** · 4. **Understandable** · 5. **Unobtrusive** · 6. **Honest** (no dark patterns / inflated claims) · 7. **Long-lasting** · 8. **Thorough down to the last detail** (all states + focus + motion) · 9. **Resource-light** (bundle weight, cognitive load, idle animations) · 10. **As little design as possible**.
+
+## 2. Worst-Case Data Stress Test
+
+Never trust demo data (`Jane Doe`, `jane@acme.com`, `12 members`). Build a realistic, schema-backed worst-case fixture (never random `"aaaa..."` junk) and test through the **same data boundary**:
+
+| Category | Realistic Worst Cases |
+| :--- | :--- |
+| **Text** | Long hyphenated name (`Aleksandra Wiśniewska-Kowalczyk`), 1-letter name (`Jo`), non-Latin/CJK/RTL, emoji |
+| **Identifiers** | Unbreakable long email (`bartholomew.fitzgerald@northwind-industries-holdings.example.com`), long SKU/URL |
+| **Optionality** | Missing avatar, null subtitle/role, blank phone/address (watch for orphaned dashes/commas) |
+| **Numbers** | `0`, `1` (pluralization: `"1 item"` not `"1 items"`), `9 → 10` width shift, `1,284,992.50`, negative currency |
+| **Collections** | Empty (`0` rows), single (`1` row), realistic upper bound (`1,000+` rows for unpaginated perf) |
+| **Viewports** | Actual container width, `320–390px` narrow, widest desktop, `200%` browser zoom, dark mode, RTL if supported |
+
+Mix failures across the first visible rows. Put any `Demo / Worst case` toggle strictly behind a dev-only flag/route — **never** hand-edit markup or CSS to fake a break. **Report before editing** when truncation vs wrapping vs hiding is a design decision.
+
+## 3. Layout Shift (CLS) Hunting & Fixes
+
+Test cold (cache disabled), throttled (Slow 4G + 4x CPU on mobile), at **390×844** and **1440×900** — and check **post-interaction** shifts, not just initial load:
+- **Fix the cause, never hide the jump.** Never mask shifts with delayed fades or `min-height: 100vh`.
+- Reserve explicit dimensions (`aspect-ratio`, `width`/`height`, skeleton matching final row height).
+- Apply `font-variant-numeric: tabular-nums` on dynamic counters, timers, and numeric columns.
+- Give swapping button labels (`Copy` → `Copied`) a stable width or overlay so neighboring controls don't shift.
+- Reserve inline validation message space or render non-shifting feedback so submit buttons don't jump away mid-click.
+- Match fallback font metrics (`size-adjust` / `ascent-override`) to avoid font-swap reflow.
+- Measure CLS via `PerformanceObserver({ type: "layout-shift", buffered: true })` (largest session window of non-input shifts < 1s apart, max 5s window). Record before/after evidence when a browser is available.
+
+## 4. Mobile-Native Web Checklist
+
+Use CSS platform capabilities and media queries — **never** user-agent sniffing or `useIsTouchDevice()`:
+
+| Symptom | Fix |
+| :--- | :--- |
+| Hover sticks after tap | `@media (hover: hover) and (pointer: fine) { ... }` |
+| Gray/blue flash on tap | `html { -webkit-tap-highlight-color: transparent; }` + explicit `:active` feedback |
+| Wrong full-screen height | `100dvh` (app shell) or `100svh` (hero) instead of `100vh` |
+| iOS zooms on input focus | Minimum `font-size: 16px` on inputs (**never** disable pinch zoom!) |
+| Laggy tap response | `:active` feedback on press + `touch-action: manipulation` |
+| Pull-to-refresh hijacks scroll | `overscroll-behavior: none` on shell/scroll container (where appropriate) |
+| Notch/home-bar clipping | `viewport-fit=cover` + `env(safe-area-inset-*)` |
+| Long-press selects button text | `user-select: none` on buttons/chrome only (never body text) |
+| Horizontal carousel scrolls vertically | `touch-action: pan-y` on the track |
+| Status bar mismatch | `<meta name="theme-color" media="(prefers-color-scheme: ...)">` |
+
+Always state what still requires **real phone hardware** verification (sticky hover, safe areas, virtual keyboard, rubber-banding).
+
+## 5. Field-Tested Production UI Lessons
+
+Real regressions caught in production apps — check these automatically on complex screens:
+- **Rich-text editor ↔ Print/PDF parity:** CSS resets (e.g., Tailwind v4 Preflight) strip `ul`/`ol`/`h1–h4`/`blockquote`/`b`/`i`/`u`/`s`/`sup`/`sub`/`hr`, and `:root { font-synthesis: none }` disables bold/italic on faces lacking explicit weights. Restore WYSIWYG defaults and `font-synthesis: weight style` inside the editor, flush editor values before export, and embed local print fonts conditionally (only when referenced) so bulk exports stay fast.
+- **Document & preview chrome:** Keep review/action toolbars **outside** the scrollable paper/canvas pane so controls stay reachable while scrolling long drafts or panning narrow screens. If previews render in Shadow DOM, inspect and assert through `.shadowRoot`.
+- **120fps split-pane scroll sync:** Never call `getBoundingClientRect()` on every scroll tick. Debounce per page, force `scroll-behavior: auto !important` inside synced panes, and guard against feedback loops with an `ignoreUntil` timestamp lock.
+- **Keyboard-handler collisions:** Global Enter-to-next-field handlers hijack custom `[role="dialog"]` pickers and filters. Give those dialogs an explicit opt-out attribute (e.g., `data-native-submit="true"`).
+- **StrictMode & no-op saves:** Defer effect-started fetches until cleanup can mark the first mount inactive, abort stale requests on selection change, and compare normalized form drafts to an immutable baseline so opening/reverting/re-saving sends zero API requests.
+- **Role-scoped chrome:** Reserve internal role labels and administrative metadata for admin views — keep standard users' sidebar and personal profile focused on identity and day-to-day actions.
+- **Muted-text & weight traps:** Soft warm grays (e.g., `#A8A199` on `#FAF8F5`) look refined but fail `4.5:1` contrast — always run `check_hig.py` on muted/caption tokens in **both** light and dark themes. Avoid compensating for weak spacing with heavy `700–900` weights, and avoid hardcoding `100vh` on app shells (`100dvh` avoids mobile chrome clipping).
+
+## 6. Continuous Reinforcement Loop (Taste & Mistake Memory)
+
+Make every session smarter than the last — never leave a recurring correction in chat history only:
+1. **Before editing:** Read the project's `DESIGN.md` (copy starter from [`../templates/DESIGN.md`](../templates/DESIGN.md) if missing).
+2. **After any correction or caught bug:** Generalize it beyond the single screen, identify the *why*, and immediately add one concise entry under `Learned Design Rules` in `DESIGN.md`:
+   - `[YYYY-MM-DD] Short rule`
+   - `Why: <what broke or user taste preference>`
+   - `Do instead: <exact repeatable action>`
+3. **Stay lean:** Priority-sort, cap at **10 rules per category**, prune superseded rules, and promote repeated mechanical rules into a lint check or shared component token.
