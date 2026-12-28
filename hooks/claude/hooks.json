@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/tools/caliper/scripts/session_update_hook.py --host claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

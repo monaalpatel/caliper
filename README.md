@@ -22,6 +22,7 @@
   <a href="#reinforcement-loop">Reinforcement Loop</a> ·
   <a href="#mcp-integration">MCP</a> ·
   <a href="#cli-checkers">CLI</a> ·
+  <a href="#updates--notifications">Updates</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -161,10 +162,10 @@ All design modules live inside [`skills/caliper-design/`](skills/caliper-design/
 
 | Module | What It Enforces |
 | :--- | :--- |
-| **[`caliper-craft`](skills/caliper-design/caliper-craft/SKILL.md)** | Direction setting, 4px grid, quiet tinted neutrals, 3 text roles, chrome-only Liquid Glass (+ reduced-transparency fallback), optical typography, RTL logical properties, anti-slop ban list, and **7 AA-verified aesthetic archetypes** in [`inspiration.md`](skills/caliper-design/caliper-craft/inspiration.md). |
+| **[`caliper-craft`](skills/caliper-design/caliper-craft/SKILL.md)** | Direction setting, 4px grid, quiet tinted neutrals, 3 text roles, chrome-only Liquid Glass (+ reduced-transparency fallback), optical typography, imagery & art direction, RTL logical properties, anti-slop ban list, and **7 AA-verified aesthetic archetypes** in [`inspiration.md`](skills/caliper-design/caliper-craft/inspiration.md). |
 | **[`caliper-motion`](skills/caliper-design/caliper-motion/SKILL.md)** | Usage-frequency gate (zero animation on 100+/day keyboard actions), compositor-only properties (`transform`, `opacity`), damped springs, velocity handoff, 1:1 gestures, interruptibility, choreography, frame-budget diagnostics, and subtraction audits. |
-| **[`caliper-copy`](skills/caliper-design/caliper-copy/SKILL.md)** | Strip explanatory sentences, specific verb + object actions, empty/error/destructive/permission formulas, 8–12 word scannability, quantified Before → After audits, and live hook/token guardrails (`placeholder=" "`, `{tokens}`). |
-| **[`caliper-audit`](skills/caliper-design/caliper-audit/SKILL.md)** | WCAG 2.2 Level A/AA `Scan → Fix → Verify`, severity tiers, Dieter Rams 0–3 critique, visual-proof posture, realistic worst-case data stress testing, CLS prevention, mobile-native capability queries, field-tested production lessons, and [`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py). |
+| **[`caliper-copy`](skills/caliper-design/caliper-copy/SKILL.md)** | Strip explanatory sentences, specific verb + object actions, empty/error/destructive/permission formulas, mutation-state (`pending`/`durable`/`uncertain`) & retention-policy copy, 8–12 word scannability, quantified Before → After audits, and live hook/token guardrails (`placeholder=" "`, `{tokens}`). |
+| **[`caliper-audit`](skills/caliper-design/caliper-audit/SKILL.md)** | WCAG 2.2 Level A/AA (`44×44` target vs `2.5.8` `24×24`), structured accessibility verification & visual regression, Dieter Rams 0–3 critique, visual-proof posture, worst-case data stress testing, CLS prevention, mobile-native capability queries, and [`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py). |
 | **[`caliper-systems`](skills/caliper-design/caliper-systems/SKILL.md)** | Cross-project Mantine MCP reference workflow, `project > global > defaults` token precedence, explicit `z-index` ladder (`1` → `1200`), compound components, forms, comboboxes, virtualized grids, calendars, toasts, and RTL testing. |
 | **[`caliper-prototype`](skills/caliper-design/caliper-prototype/SKILL.md)** | Pre-build UI research, 2–3 genuinely distinct live variants behind a dev-only switcher, plus optional React Native/Expo and Swift 6 platform rules. |
 
@@ -175,11 +176,11 @@ All backend modules live inside [`skills/caliper-backend/`](skills/caliper-backe
 | Module | What It Enforces |
 | :--- | :--- |
 | **[`caliper-spec`](skills/caliper-backend/caliper-spec/SKILL.md)** | Grounded codebase mapping (`[KNOWN]`/`[INFERRED]`/`[UNKNOWN]`), adaptive planning (`direct`/`compact`/`deep`/`replan`), data/API contracts, failure matrix, and Definition of Done. |
-| **[`caliper-api`](skills/caliper-backend/caliper-api/SKILL.md)** | Thin routers / focused services, strict Pydantic v2 validation (incl. `bool`-is-`int` traps), scoped partial updates, UTF-8 byte batching, per-route body budgets, and structured `{"detail","code"}` errors. |
-| **[`caliper-data`](skills/caliper-backend/caliper-data/SKILL.md)** | Single-snapshot consistent reads, atomic transactions, `409 Conflict` stale-write preconditions, soft-delete lifecycles + composite indexes, expand-contract idempotent migrations, and N+1 / `EXPLAIN` discipline. |
-| **[`caliper-runtime`](skills/caliper-backend/caliper-runtime/SKILL.md)** | Smallest complete diff (YAGNI ladder), `shortcut:` limit comments, double-submit idempotency, bounded retries/timeouts, non-blocking async safety, UTC/Decimal rules, and safe structured logging. |
-| **[`caliper-verify`](skills/caliper-backend/caliper-verify/SKILL.md)** | 6 reliability invariants, strongest-first verification hierarchy, root-cause debugging, boundary & disposable-migration testing, and honest reporting of unverified items. |
-| **[`caliper-review`](skills/caliper-backend/caliper-review/SKILL.md)** | Plain-English PR/diff reviews and whole-repo audits (Bug, Risk, Scale, Missing test, Speed, Lean/surgical diff), `shortcut:` debt ledger, and continuous `.caliper/RUNBOOK.md` reinforcement loop. |
+| **[`caliper-api`](skills/caliper-backend/caliper-api/SKILL.md)** | Thin routers / focused services, strict Pydantic v2 validation (`bool`-is-`int` traps), API compatibility checks, `409` vs `412` preconditions (RFC 9110), scoped partial updates, UTF-8 byte batching, per-route body budgets, and recovery-aware `{"detail","code"}` errors. |
+| **[`caliper-data`](skills/caliper-backend/caliper-data/SKILL.md)** | Stable snapshot isolation (`READ COMMITTED` vs `REPEATABLE READ`), durable commits & single-file replacement crash boundaries, soft-delete lifecycles, rolling `Expand → Backfill → Cut over → Contract` migrations, composite indexes, and N+1 / `EXPLAIN` discipline. |
+| **[`caliper-runtime`](skills/caliper-backend/caliper-runtime/SKILL.md)** | Smallest complete diff (YAGNI ladder), `shortcut:` limit comments, durable scoped idempotency keys & uncertain-commit reconciliation, bounded retries/timeouts, non-blocking async safety, UTC/Decimal rules, and safe structured logging. |
+| **[`caliper-verify`](skills/caliper-backend/caliper-verify/SKILL.md)** | 6 reliability invariants, strongest-first verification hierarchy, two-connection snapshot & fault-injected crash proofs, rolling migration/API checks, and honest reporting of unverified items. |
+| **[`caliper-review`](skills/caliper-backend/caliper-review/SKILL.md)** | Plain-English PR/diff reviews and whole-repo audits (Bug, Risk, Scale, Missing test, Speed, Lean/surgical diff), `shortcut:` debt ledger, and `.caliper/RUNBOOK.md` proposals during read-only reviews. |
 
 ### `caliper-security` — Security & Pre-Production
 
@@ -189,10 +190,10 @@ All defensive security modules live inside [`skills/caliper-security/`](skills/c
 | :--- | :--- |
 | **[`caliper-secure-code`](skills/caliper-security/caliper-secure-code/SKILL.md)** | CodeGuard, OWASP Top 10:2025 & **API Security Top 10 (2023)**, JWT/OAuth 2.1/CSRF, XSS/`postMessage`/prototype pollution, XXE/uploads/log safety, and Rust memory safety (`#![forbid(unsafe_code)]`, `// SAFETY:`, checked math, zero untrusted `.unwrap()`). |
 | **[`caliper-crypto`](skills/caliper-security/caliper-crypto/SKILL.md)** | Modern AEAD/KDF/PQC agility, UTF-8 byte `compare_digest`, mutable key zeroization, pre-validate-before-unlock + sidecar lockout, crash-safe vault publication, anti-rollback checkpoints, and versioned envelopes. |
-| **[`caliper-threat`](skills/caliper-security/caliper-threat/SKILL.md)** | STRIDE threat modeling, attack trees, auth/RBAC/session fixation/refresh rotation, **AI/LLM & agent security (OWASP LLM / MITRE ATLAS)**, compliance pointers (SOC 2 / ISO 27001 / PCI / GDPR), and postmortem loops. |
+| **[`caliper-threat`](skills/caliper-security/caliper-threat/SKILL.md)** | STRIDE, attack trees, allowlisted privacy-safe audit logs, auth/RBAC/session fixation/refresh rotation, multi-tenant authorization regression checks (incl. status/replay routes), **AI/LLM & agent security (OWASP LLM / MITRE ATLAS)**, compliance pointers (`SOC 2`/`ISO 27001`/`PCI`/`GDPR`), and postmortem loops. |
 | **[`caliper-pentest`](skills/caliper-security/caliper-pentest/SKILL.md)** | Explicit authorization/safety gates, authorized Strix & Shannon API/web/white-box workflows, severity triage, root-cause patching, and PoC re-verification loops. |
-| **[`caliper-hardening`](skills/caliper-security/caliper-hardening/SKILL.md)** | Headers/CSP/cookies/WebView/mobile, CI SHA-pinning/OIDC/SBOM, **Kubernetes PodSecurity/NetworkPolicy & STRICT mTLS**, Counter-REA/BLA defensive weave, and Rust release hardening (`clippy`, `cargo audit`/`deny`, fuzzing). |
-| **[`caliper-preprod`](skills/caliper-security/caliper-preprod/SKILL.md)** | Deploy-intercepting 8-category Ship Gate (`SEC`, `DB`, `CODE`, `DEP`, `AI`, `DEPLOY`, `FE`, `OBS`) paired with the zero-dependency [`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py) scanner. |
+| **[`caliper-hardening`](skills/caliper-security/caliper-hardening/SKILL.md)** | Headers/CSP/cookies/WebView/mobile, CI SHA-pinning/OIDC/SBOM, **SLSA v1.2 provenance**, credential rotation, **Kubernetes PodSecurity/NetworkPolicy & STRICT mTLS**, Counter-REA/BLA defensive weave, and Rust release hardening (`clippy`, `cargo audit`/`deny`, fuzzing). |
+| **[`caliper-preprod`](skills/caliper-security/caliper-preprod/SKILL.md)** | Deploy-intercepting 8-category Ship Gate (`SEC`, `DB`, `CODE`, `DEP`, `AI`, `DEPLOY`, `FE`, `OBS`) with single verdict policy (`PASS` / `INCOMPLETE` / `BLOCKED`), linked `caliper-audit`/`caliper-verify` evidence, and [`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py). |
 
 ---
 
@@ -208,7 +209,7 @@ Every project gets sharper over time instead of repeating the same design mistak
   </picture>
 </p>
 
-Rules in `DESIGN.md` stay sharp by policy: **max 10 priority-sorted rules per category**, superseded items pruned, repeated mechanical rules promoted into lint checks or shared tokens.
+Rules in `.caliper/` (`DESIGN.md`, `RUNBOOK.md`, `SECURITY.md`) stay sharp by policy: **max 10 priority-sorted rules per category**, superseded items pruned, repeated mechanical rules promoted into lint checks or shared tokens.
 
 ---
 
@@ -297,32 +298,13 @@ python3 skills/caliper-security/caliper-preprod/check_security.py . --fail-on me
 
 ## Automated Quality Gates
 
-Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and unit tests (`tests/test_check_hig.py`, `tests/test_check_security.py`) across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
+Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and **all 6 unit test suites (`40` tests)** across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
 
-- **Manifest & assets:** strict `plugin.json` schema, extension checks, XML validation for every SVG in `assets/`.
+- **Manifest, hooks & assets:** strict `plugin.json` schema, all 6 agent hook JSON configs + `--host` smoke tests, XML validation (with `DOCTYPE`/`ENTITY` rejection) for every SVG in `assets/`.
 - **Agent Skills spec:** zero BOM, valid frontmatter, `name == folder`, `[a-z0-9-]`, length caps, `<= 500` lines.
 - **Link & leak hygiene:** every relative Markdown link resolves inside the repo; zero secrets or local paths.
-- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py` and `check_security.py` CLIs and unit tests pass.
+- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py`, `check_security.py`, update/release helpers, and all 40 unit tests pass.
 - **Automated releases on `main`:** [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically tags and publishes a GitHub Release when a merged PR bumps `plugin.json`, or opens a `chore(release): vX.Y.Z` PR from Conventional Commits (`feat:` / `fix:` / `BREAKING CHANGE:`) without bypassing branch protection.
-
----
-
-## Updates & Notifications
-
-Caliper never silently modifies your machine. Pick whichever update path fits you:
-
-- **GitHub notifications (zero setup):** click **Watch → Custom → Releases** on [`monaalpatel/caliper`](https://github.com/monaalpatel/caliper), or subscribe to the [Releases Atom feed](https://github.com/monaalpatel/caliper/releases.atom).
-- **Opt-in update check (zero deps, 24h ETag cache, zero telemetry):**
-  ```bash
-  python3 ~/tools/caliper/scripts/check_update.py            # silent if up to date
-  python3 ~/tools/caliper/scripts/check_update.py --json     # machine-readable status
-  python3 ~/tools/caliper/scripts/check_update.py --check-exit  # exit 10 if newer release exists
-  ```
-  Disable anytime with `CALIPER_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1` (auto-skipped in `CI=true`).
-- **Pull the latest release:**
-  - Antigravity symlink: `git -C ~/tools/caliper pull`
-  - Antigravity installer: re-run `install.sh` / `install.ps1`
-  - Agent Skills CLI: `npx skills update`
 
 Run locally before opening a PR:
 
@@ -332,27 +314,83 @@ python3 scripts/validate.py && python3 -m unittest discover -s tests -v
 
 ---
 
+## Updates & Notifications
+
+Caliper never silently modifies your machine. Pick whichever update path fits you:
+
+- **Automatic `SessionStart` Yes / No prompts (one shared engine, per-host configs):**
+  Checks GitHub Releases at most once every 24h (5s cap, silent when up to date or offline). Replying **Yes** runs `scripts/update.py --yes` (safe `git pull --ff-only origin main` on clean `main` checkouts only); replying **No** snoozes that version for 24h. Disable anytime with `CALIPER_NO_UPDATE_CHECK=1`.
+
+  | Host | Config File | Setup |
+  | :--- | :--- | :--- |
+  | **Antigravity** | [`hooks.json`](hooks.json) | **Auto-active** when plugin is enabled (`"enabled": false` to disable) |
+  | **Claude Code** | [`hooks/claude/hooks.json`](hooks/claude/hooks.json) | Merge into `~/.claude/settings.json` |
+  | **VS Code / GitHub Copilot** | [`hooks/vscode/caliper-update.json`](hooks/vscode/caliper-update.json) | Copy into `.github/hooks/caliper-update.json` *(includes Windows `python` command)* |
+  | **Devin AI** | [`hooks/devin/hooks.v1.json`](hooks/devin/hooks.v1.json) | Copy into `.devin/hooks.v1.json` *(or run `devin plugins update`)* |
+  | **Cursor** | [`hooks/cursor/hooks.json`](hooks/cursor/hooks.json) | Copy to `~/.cursor/hooks.json` *(or project `.cursor/hooks.json`)* |
+  | **OpenAI Codex CLI** | [`hooks/codex/hooks.json`](hooks/codex/hooks.json) | Copy to `~/.codex/hooks.json`, set `[features] hooks = true` in `~/.codex/config.toml`, and trust via `/hooks` |
+  | **Windsurf / OpenCode / others** | *(no standard `SessionStart` hook yet)* | Use the **universal daily OS notifier** below, `npx skills update`, or GitHub Releases Watch |
+
+- **Universal daily + login/boot OS notifier (works with *every* IDE — Linux `cron`, macOS `launchd`, Windows Task Scheduler):**
+  ```bash
+  # Daily 10:00 + on PC login/boot — clickable Yes / No popup (falls back to notify-only)
+  python3 ~/tools/caliper/scripts/notify_update.py --install-schedule --interactive
+
+  # Notify-only (shows version + update command, never modifies files)
+  python3 ~/tools/caliper/scripts/notify_update.py --install-schedule
+
+  # Optional: auto-update clean main checkouts + notify when updated
+  python3 ~/tools/caliper/scripts/notify_update.py --install-schedule --auto-update --hour 10 --minute 0
+
+  # Daily schedule only (skip login/boot trigger), inspect, or remove anytime
+  python3 ~/tools/caliper/scripts/notify_update.py --install-schedule --interactive --no-on-login
+  python3 ~/tools/caliper/scripts/notify_update.py --status
+  python3 ~/tools/caliper/scripts/notify_update.py --uninstall-schedule
+  ```
+- **GitHub notifications (zero setup):** click **Watch → Custom → Releases** on [`monaalpatel/caliper`](https://github.com/monaalpatel/caliper), or subscribe to the [Releases Atom feed](https://github.com/monaalpatel/caliper/releases.atom).
+- **Opt-in update check (other agents / CLI, zero deps, 24h ETag cache, zero telemetry):**
+  ```bash
+  python3 ~/tools/caliper/scripts/check_update.py            # silent if up to date
+  python3 ~/tools/caliper/scripts/check_update.py --json     # machine-readable status
+  python3 ~/tools/caliper/scripts/check_update.py --check-exit  # exit 10 if newer release exists
+  ```
+  Disable anytime with `CALIPER_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1` (auto-skipped in `CI=true`).
+- **Pull the latest release:**
+  - Safe Git updater: `python3 ~/tools/caliper/scripts/update.py --yes` *(or `--dry-run`)*
+  - Antigravity symlink: `git -C ~/tools/caliper pull`
+  - Antigravity installer: re-run `install.sh` / `install.ps1`
+  - Agent Skills CLI: `npx skills update`
+
+> **Windows note:** Hook configs default to `python3`. If Windows only has `python` on `PATH`, update the hook command to `python` (the VS Code / Copilot config already includes a `"windows"` override).
+
+---
+
 ## Repository Structure
 
 ```text
 caliper/
-├── .github/                  # CI workflow, Dependabot, Issue & PR templates
+├── .github/                  # CI & release workflows, Dependabot, Issue & PR templates
 ├── assets/                   # Unified logo + minimal editorial dark/light banner & loop SVGs
+├── hooks/                    # Optional SessionStart configs (claude, vscode, devin, cursor, codex)
 ├── rules/AGENTS.md           # Always-on invariants while plugin is enabled
 ├── scripts/
 │   ├── install.sh            # One-command macOS/Linux Antigravity installer
 │   ├── install.ps1           # One-command Windows PowerShell Antigravity installer
-│   └── validate.py           # Spec, link, leak, SVG, token & cap validator
+│   ├── check_update.py       # Zero-dep, 24h ETag-cached GitHub Release checker
+│   ├── session_update_hook.py # Shared SessionStart adapter for all 6 agent hosts
+│   ├── notify_update.py      # Cross-OS daily desktop notifier (cron / launchd / schtasks)
+│   ├── update.py             # Safe --ff-only Git updater & 24h snooze helper
+│   ├── release_version.py    # Conventional Commits SemVer helper for CI releases
+│   └── validate.py           # Spec, hook, link, leak, SVG, token & cap validator
 ├── skills/
 │   ├── caliper-design/       # Design router, 6 modules, DESIGN.md template & check_hig.py
 │   ├── caliper-backend/      # Backend router, 6 modules, SPEC.md & RUNBOOK.md templates
 │   └── caliper-security/     # Security router, 6 modules, SECURITY.md template & check_security.py
-├── tests/
-│   ├── test_check_hig.py     # Unit tests for check_hig.py
-│   └── test_check_security.py # Unit tests for check_security.py
+├── tests/                    # 6 offline unit test suites (40 tests)
+├── hooks.json                # Antigravity SessionStart update hook (auto-active)
 ├── plugin.json               # Antigravity plugin manifest
 ├── LICENSE                   # MIT License
-├── THIRD_PARTY_NOTICES.md    # CC BY 4.0 & MIT attributions
+├── THIRD_PARTY_NOTICES.md    # CC BY 4.0, MIT & security/backend attributions
 ├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · CHANGELOG.md
 ```
 
@@ -364,9 +402,10 @@ Caliper is built so sibling engineering packs drop cleanly into `skills/`:
 
 | Pack | Status | Scope |
 | :--- | :--- | :--- |
-| **`caliper-design`** | **Shipped (`v2.0.0`)** | Apple HIG, Liquid Glass, 120fps motion, UX copy, WCAG/CLS audit, React systems |
-| **`caliper-backend`** | **Shipped (`v2.0.0`)** | Spec-first planning, API contracts, data integrity, lean runtime, verification & reviews |
-| **`caliper-security`** | **Shipped (`v2.0.0`)** | OWASP Top 10:2025, Rust safety, crypto/auth, STRIDE, pentest triage, hardening & Ship Gate |
+| **`caliper-design`** | **Shipped** | Apple HIG, Liquid Glass, 120fps motion, imagery, UX copy, WCAG/a11y/visual audits, React systems |
+| **`caliper-backend`** | **Shipped** | Spec-first planning, API compatibility, durable writes, rolling migrations, verification & reviews |
+| **`caliper-security`** | **Shipped** | OWASP/API Top 10, Rust safety, crypto/SLSA, STRIDE, AI/LLM, K8s/mTLS, hardening & Ship Gate |
+| **Updates & Releases** | **Shipped** | Automated SemVer GitHub Releases, 6-host `SessionStart` hooks & universal OS daily notifier |
 
 ---
 
@@ -375,4 +414,4 @@ Caliper is built so sibling engineering packs drop cleanly into `skills/`:
 Contributions are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Report security or prompt-injection issues privately via [`SECURITY.md`](SECURITY.md).
 
 - Code, scripts, manifests, and original structure: **[MIT License](LICENSE)**.
-- Third-party design-engineering influences (including `unslop` under **CC BY 4.0** and `apple-hig-expert` under **MIT**, plus Apple HIG, Dieter Rams, W3C WCAG 2.2, Emil Kowalski, and Mantine): **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)**.
+- Third-party design, backend, and security influences (including `unslop` under **CC BY 4.0** and `apple-hig-expert` under **MIT**, plus Apple HIG, Dieter Rams, W3C WCAG 2.2, Emil Kowalski, Mantine, OWASP Top 10:2025 / API / LLM, SLSA, STRIDE, and Rust safety idioms): **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)**.
