@@ -1,6 +1,6 @@
 ---
 name: caliper-audit
-description: Stress-test and audit UI for resilience, accessibility, layout stability, mobile-native polish, and design consistency. Use when checking worst-case data, fixing CLS/jumping layouts, scoring HIG contrast and tap targets, polishing mobile web feel, or converting design corrections into persistent project rules.
+description: Stress-test and audit UI for accessibility, visual regressions, resilience, layout stability, and mobile-native polish. Use for keyboard and screen-reader testing, screenshot baselines, worst-case data, CLS, contrast and tap targets, mobile polish, or recording design corrections.
 ---
 
 # Caliper Audit
@@ -12,11 +12,24 @@ Catch the bugs demos and fast laptops hide — before users hit them.
 Run exact checks whenever auditing a screen (or compute programmatically):
 - **Normal text contrast:** `>= 4.5:1` (WCAG AA). **Large text** (>= 24px or bold >= 19px) & essential UI icons/borders: `>= 3:1`.
   - Classic trap: `#8E8E93` on `#FFFFFF` is only `3.26:1` (fails normal text — use `#6E6E73` or darker).
-- **Touch / hit targets:** `>= 44×44 pt/px` minimum on interactive controls. Keep glyphs compact if desired, and expand the hit area with padding.
+- **Touch / hit targets:** Use Caliper's `44×44` target for interactive controls (points on Apple platforms, CSS pixels on the web). Expand the hit area with padding when needed. For a web WCAG 2.2 AA audit, assess [2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) separately. Its `24×24` CSS pixel criterion includes exceptions such as sufficient spacing.
 - **Dynamic backgrounds:** Re-test contrast over translucent chrome against the **busiest** region beneath it and with `prefers-reduced-transparency: reduce`.
 - **Keyboard & screen readers (WCAG 2.2 A/AA — Scan → Fix → Verify):** Never use clickable `<div onClick>` — use native `<button>`/`<a>`. Every `<img>` needs meaningful `alt` (or `alt=""` if decorative). Every icon-only control has an accessible name, focus order matches visual order, `focus-visible` ring is clear, dialogs trap and restore focus on Escape, and real forms link `<label htmlFor>` to inputs. Classify findings as **Critical** (blocks access / ship-blocker), **Major** (significant barrier), or **Minor** (friction).
 - **Visual-proof posture:** Assume a UI fix has **not** succeeded until confirmed on rendered pixels (screenshots across desktop/mobile, light/dark, and empty/loading/error/focus/disabled states) — code review alone misses clipped labels, broken contrast over glass, and awkward alignment.
-- **Scorecard rubric:** Start at `100`, subtract `10` per measurable failure (`90–100` ship, `70–80` fix before release, `< 70` rework). Tag each finding as **verified in code/tool** vs **needs device test**. Run [`./check_hig.py`](./check_hig.py) (`contrast`, `target`, or `batch audit.json`) instead of eyeballing hex pairs.
+- **Scorecard rubric:** Start at `100` after running at least one check and subtract `10` per measurable failure. Use the score to prioritize fixes and record the actual violations. Tag each finding as **verified in code/tool** or **needs device test**. Run [`./check_hig.py`](./check_hig.py) (`contrast`, `target`, or `batch audit.json`) for the measured checks. Batch input requires a nonempty `checks` array.
+
+### Accessibility Verification
+
+1. **Scan the rendered flow.** Use the project's accessibility scanner, such as axe, wherever available. Check each changed critical flow in its relevant states, including open overlays and form errors.
+2. **Complete the flow with a keyboard.** Try Tab and Shift+Tab, activation, Escape and focus return where relevant. Confirm sticky headers and overlays leave the focused control visible. For drag interactions, try a single-pointer alternative such as move buttons.
+3. **Repeat with a supported screen reader.** Use an available pairing such as VoiceOver with Safari or NVDA with Firefox. Verify meaningful names, roles and states, field errors, and announcements for dynamic results or status. Record the pairing and flows tested. Mark any unavailable manual checks as unverified.
+4. **Fix and retest.** Record the affected flow, steps, expected and observed behavior, severity, and the WCAG criterion where applicable. Retest the original steps and report coverage for each method. A contrast score or automated scan covers only the checks it ran.
+
+### Visual Regression
+
+1. **Use the project's screenshot tooling** for changed shared components and critical flows. Reuse its comparison workflow when available. Otherwise capture before-and-after screenshots for manual review.
+2. **Make captures reproducible.** Match the browser, viewport, device scale, theme, locale, and realistic fixtures. Freeze changing timestamps and data where possible, wait for fonts and assets to load, and capture a stable state. Inspect motion separately when motion is the behavior under review.
+3. **Review the relevant state matrix.** Pick the smallest set that covers changed states, such as narrow and wide layouts, light and dark, empty/error, or focus. Inspect the expected image, actual image, and diff. Update baselines only after reviewing the intentional changes. Record evidence and any untested browser or state.
 
 ### Dieter Rams Holistic Design Review (0–3 Per Principle)
 

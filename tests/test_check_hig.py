@@ -51,6 +51,22 @@ class TestCheckHig(unittest.TestCase):
         self.assertFalse(check_hig.check_target(43.9, 44))
         self.assertFalse(check_hig.check_target(44, 32))
 
+    def test_batch_requires_a_nonempty_checks_array(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            batch_path = Path(directory) / "audit.json"
+            for payload in ({}, {"checks": []}, {"checks": None}, {"checks": {}}, []):
+                with self.subTest(payload=payload):
+                    batch_path.write_text(json.dumps(payload), encoding="utf-8")
+                    proc = subprocess.run(
+                        [sys.executable, str(CHECKER), "batch", str(batch_path)],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertEqual(proc.stdout, "")
+                    self.assertIn("nonempty 'checks' array", proc.stderr)
+
     def test_batch_scorecard_cli(self) -> None:
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp:
             json.dump(
