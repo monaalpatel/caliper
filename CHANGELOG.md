@@ -2,6 +2,12 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-28
+
+### Added
+- **Opt-in update checker** (`scripts/check_update.py`, `tests/test_check_update.py`): zero-dependency stdlib checker comparing `plugin.json` against GitHub's latest stable release with strict HTTPS/TLS, redirect host allowlisting (`api.github.com`), 256 KiB cap, 3s timeout, atomic 24h OS cache + `ETag` (`304 Not Modified`), `CALIPER_NO_UPDATE_CHECK=1` / `NO_UPDATE_NOTIFIER=1` / `CI=true` opt-outs, and clean offline fallbacks.
+- **Updates & Notifications** section in `README.md` covering GitHub Releases Watch + Atom feed, `check_update.py`, and upgrade commands for every install method.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

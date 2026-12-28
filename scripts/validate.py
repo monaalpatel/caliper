@@ -56,6 +56,8 @@ REQUIRED_FILES = [
     "assets/logo.svg",
     "assets/banner.svg",
     "rules/AGENTS.md",
+    "scripts/check_update.py",
+    "scripts/release_version.py",
     "skills/caliper-design/SKILL.md",
     "skills/caliper-design/templates/DESIGN.md",
     "skills/caliper-design/caliper-audit/check_hig.py",
