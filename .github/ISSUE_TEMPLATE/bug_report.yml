@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a broken rule, bad contrast value, validator bug, or misleading instruction.
+labels: ["bug"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Affected file or module
+      placeholder: skills/caliper-design/caliper-audit/check_hig.py
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What went wrong?
+      description: Include expected vs actual behavior (and contrast ratios or agent output if relevant).
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent / Environment
+      placeholder: Antigravity / Claude Code / Cursor / Python 3.12

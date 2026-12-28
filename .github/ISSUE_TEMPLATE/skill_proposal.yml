@@ -1,0 +1,30 @@
+name: Skill or Rule Proposal
+description: Propose a focused improvement to an existing module or a new sibling pack.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Target module
+      options:
+        - caliper-craft
+        - caliper-motion
+        - caliper-copy
+        - caliper-audit
+        - caliper-systems
+        - caliper-prototype
+        - New sibling pack (e.g. caliper-security / caliper-build / caliper-plan)
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Proposed rule & why it matters
+      description: Keep it concise and actionable — explain the real mistake it prevents.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How to verify
+      description: Contrast check, tool check, or concrete before/after UI example.

@@ -1,0 +1,29 @@
+# Third-Party Notices & Attribution
+
+Caliper's **code, scripts, plugin manifest, and structure** are licensed under the [MIT License](LICENSE).
+
+Its **design-engineering principles and synthesized documentation** build on publicly shared ideas from the authors and standards below. Material was substantially rewritten, synthesized, and reorganized into original modules; no verbatim upstream skill bundles are redistributed.
+
+---
+
+## Creative Commons Attribution 4.0 (CC BY 4.0)
+
+- **`unslop`** — Created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir), [heydamir.design/unslop](https://heydamir.design/unslop))
+  - License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)
+  - Influence / changes made: Direction-setting structure, 9-pass redline order, neutral ramp guidance, and anti-slop ban list were adapted and condensed into `skills/caliper-design/caliper-craft/SKILL.md`.
+
+## MIT-Licensed Influences
+
+- **`apple-hig-expert`** — Created by Alireza Rezvani
+  - License: MIT
+  - Influence / changes made: Measurable contrast/tap-target audit methodology and 100-point scorecard rubric inspired `skills/caliper-design/caliper-audit/check_hig.py` (clean-room stdlib implementation) and `skills/caliper-design/caliper-audit/SKILL.md`.
+
+## Standards & Public Design References
+
+- **Apple Human Interface Guidelines** & WWDC *Designing Fluid Interfaces* — Apple Inc. (Liquid Glass material hierarchy, spring damping/response, accessibility targets, optical typography).
+- **Dieter Rams** — *Ten Principles for Good Design* (critique framework adapted in `skills/caliper-design/caliper-audit/SKILL.md`).
+- **W3C WCAG 2.2** Level A & AA — W3C Web Accessibility Initiative (contrast luminance formula, semantic HTML, keyboard focus, ARIA rules).
+- **Emil Kowalski** — Public web animation, gesture, and design-engineering writings (frequency gates, compositor-only properties, interruptibility, mobile-native CSS).
+- **Mantine** — Component API, theming, and accessibility documentation patterns (`skills/caliper-design/caliper-systems/SKILL.md`).
+
+If you believe an attribution is missing or inaccurate, please open an issue or pull request.
