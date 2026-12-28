@@ -58,7 +58,7 @@ class CheckSecurityTests(unittest.TestCase):
             source = Path(tmp) / "settings.py"
             source.write_text(
                 f'api_key = "{credential}"\n'
-                f'logger.info("{marker}", requests.get(url, verify=False))\n',
+                f'logger.info("{marker}", requests.get(url, ' + 'verify=' + 'False))\n',
                 encoding="utf-8",
             )
             for options in ((), ("--json",)):

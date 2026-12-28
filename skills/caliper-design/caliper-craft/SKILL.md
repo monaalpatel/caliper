@@ -1,6 +1,6 @@
 ---
 name: caliper-craft
-description: Design, restyle, and polish interfaces with Apple HIG rigor, Liquid Glass material discipline, quiet tinted-neutral palettes, optical typography,Responsive Images and product-specific imagery. Use when building new screens, redesigning UI, tuning spacing/color/icons/type, choosing imagery, implementing frosted chrome or bento cards, or removing generic vibecoded aesthetics.
+description: Design, restyle, and polish interfaces with Apple HIG rigor, Liquid Glass material discipline, quiet tinted-neutral palettes, optical typography, responsive images, and product-specific imagery. Use when building new screens, redesigning UI, tuning spacing/color/icons/type, choosing imagery, implementing frosted chrome or bento cards, or removing generic vibecoded aesthetics.
 ---
 
 # Caliper Craft
