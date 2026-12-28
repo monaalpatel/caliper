@@ -56,8 +56,17 @@ REQUIRED_FILES = [
     "assets/logo.svg",
     "assets/banner.svg",
     "rules/AGENTS.md",
+    "hooks.json",
+    "hooks/claude/hooks.json",
+    "hooks/vscode/caliper-update.json",
+    "hooks/devin/hooks.v1.json",
+    "hooks/cursor/hooks.json",
+    "hooks/codex/hooks.json",
     "scripts/check_update.py",
+    "scripts/notify_update.py",
     "scripts/release_version.py",
+    "scripts/session_update_hook.py",
+    "scripts/update.py",
     "skills/caliper-design/SKILL.md",
     "skills/caliper-design/templates/DESIGN.md",
     "skills/caliper-design/caliper-audit/check_hig.py",
@@ -401,12 +410,95 @@ def validate_security_template_and_scanner(errors: list[str]) -> None:
             errors.append(f"check_security.py finding smoke check exited {proc_bad.returncode}, expected 1")
 
 
+def validate_hooks(errors: list[str]) -> None:
+    hooks_path = ROOT / "hooks.json"
+    if not hooks_path.is_file():
+        return
+    raw = hooks_path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        errors.append("hooks.json contains a UTF-8 BOM")
+        return
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"hooks.json invalid JSON: {exc}")
+        return
+    if not isinstance(data, dict) or not data:
+        errors.append("hooks.json must be a non-empty JSON object")
+        return
+    for name, spec in data.items():
+        if not isinstance(spec, dict):
+            errors.append(f"hooks.json entry '{name}' must be an object")
+            continue
+        for event, handlers in spec.items():
+            if event == "enabled":
+                continue
+            if not isinstance(handlers, list):
+                errors.append(f"hooks.json '{name}.{event}' must be a list")
+                continue
+            for handler in handlers:
+                if not isinstance(handler, dict) or not isinstance(handler.get("command"), str):
+                    errors.append(f"hooks.json '{name}.{event}' handler missing string 'command'")
+                timeout = handler.get("timeout") if isinstance(handler, dict) else None
+                if timeout is not None and (not isinstance(timeout, int) or timeout <= 0 or timeout > 60):
+                    errors.append(f"hooks.json '{name}.{event}' timeout must be 1..60s")
+
+    # Validate optional host hook adapters (valid JSON, no BOM)
+    for rel in (
+        "hooks/claude/hooks.json",
+        "hooks/vscode/caliper-update.json",
+        "hooks/devin/hooks.v1.json",
+        "hooks/cursor/hooks.json",
+        "hooks/codex/hooks.json",
+    ):
+        hp = ROOT / rel
+        if not hp.is_file():
+            continue
+        raw_h = hp.read_bytes()
+        if raw_h.startswith(b"\xef\xbb\xbf"):
+            errors.append(f"{rel} contains a UTF-8 BOM")
+            continue
+        try:
+            obj = json.loads(raw_h.decode("utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{rel} invalid JSON: {exc}")
+            continue
+        if rel == "hooks/devin/hooks.v1.json":
+            if not isinstance(obj, dict) or not isinstance(obj.get("SessionStart"), list):
+                errors.append(f"{rel} missing top-level 'SessionStart' list")
+        elif not isinstance(obj, dict) or not isinstance(obj.get("hooks"), dict):
+            errors.append(f"{rel} missing top-level 'hooks' object")
+
+    hook_script = ROOT / "scripts" / "session_update_hook.py"
+    if hook_script.is_file():
+        env = {"PATH": "", "CALIPER_NO_UPDATE_CHECK": "1"}
+        for host in ("antigravity", "claude", "vscode", "devin", "cursor", "codex"):
+            proc = subprocess.run(
+                [sys.executable, str(hook_script), "--host", host],
+                input="{}",
+                capture_output=True,
+                text=True,
+                env=env,
+                check=False,
+            )
+            if proc.returncode != 0:
+                errors.append(f"session_update_hook.py --host {host} exited {proc.returncode}: {proc.stderr}")
+            elif host != "codex":
+                try:
+                    payload = json.loads(proc.stdout)
+                    if not isinstance(payload, dict):
+                        errors.append(f"session_update_hook.py --host {host} stdout must be a JSON object")
+                except json.JSONDecodeError as exc:
+                    errors.append(f"session_update_hook.py --host {host} emitted invalid JSON: {exc}")
+
+
 def main() -> int:
     errors: list[str] = []
     validate_required_files(errors)
     validate_plugin_json(errors)
     validate_svgs(errors)
     validate_rules(errors)
+    validate_hooks(errors)
     skill_count = validate_skills(errors)
     md_count = validate_markdown_links(errors)
     validate_no_leaks(errors)

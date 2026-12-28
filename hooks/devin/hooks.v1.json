@@ -1,0 +1,13 @@
+{
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 ~/tools/caliper/scripts/session_update_hook.py --host devin",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}

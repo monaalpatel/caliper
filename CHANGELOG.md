@@ -2,6 +2,22 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-28
+
+### Added
+- **6-host `SessionStart` update hooks** powered by one shared zero-dep engine (`scripts/session_update_hook.py --host antigravity|claude|vscode|devin|cursor|codex`):
+  - Auto-active Antigravity root `hooks.json` with inline `metadata.user_markdown` **Yes / No** prompt.
+  - Ready-to-drop host adapters under `hooks/claude/hooks.json`, `hooks/vscode/caliper-update.json` (incl. Windows `python` override), `hooks/devin/hooks.v1.json`, `hooks/cursor/hooks.json`, and `hooks/codex/hooks.json`.
+- **Safe explicit-consent updater & 24h snooze** (`scripts/update.py`): `--yes` (`git pull --ff-only origin main` on clean `main` checkouts matching `plugin.json` repo only), `--dry-run`, and `--snooze --version X.Y.Z` (newer releases still break through).
+- **Universal cross-OS daily + login/boot notifier** (`scripts/notify_update.py`): Linux `cron` (`0 10 * * *` + `@reboot`), macOS `launchd` (`RunAtLoad`), and Windows Task Scheduler (`DAILY` + `ONLOGON`), with notify-only default, `--interactive` clickable Yes/No desktop prompt (injection-safe arg lists / `on run argv` / env vars), and opt-in `--auto-update`.
+- **Offline unit tests** (`tests/test_session_update_hook.py`, `tests/test_update.py`, `tests/test_notify_update.py` — suite now **40/40 tests**) and `hooks.json` / all-host validation in `scripts/validate.py`.
+
+### Fixed
+- `scripts/check_update.py`: preserve existing `snoozed_version` and `snoozed_until_ts` cache keys when refreshing release metadata for the same repository.
+
+### Changed
+- Polished `README.md` with updated module tables, 6-host hook matrix, universal OS notifier docs, complete repository tree, and accurate CI/test counts.
+
 ## [2.2.0] - 2026-12-28
 
 ### Added

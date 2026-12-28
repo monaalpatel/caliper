@@ -1,7 +1,7 @@
 {
   "name": "caliper",
   "displayName": "Caliper",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Precision design-, backend-, and security-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, 120fps motion, WCAG 2.2 auditing, spec-driven APIs, data integrity, OWASP Top 10:2025, Rust memory safety, modern crypto, STRIDE, authorized pentest triage, Ship-Gate pre-prod scanning, and .caliper/ reinforcement loops.",
   "author": {
     "name": "monaalpatel",

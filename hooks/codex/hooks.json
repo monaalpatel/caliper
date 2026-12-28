@@ -1,0 +1,17 @@
+{
+  "description": "Caliper SessionStart update reminder (run /hooks in Codex CLI to trust)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/tools/caliper/scripts/session_update_hook.py --host codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

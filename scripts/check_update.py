@@ -364,8 +364,12 @@ def check_for_update(
 
     latest_version = raw_tag.lstrip("v")
     release_url = _safe_release_url(payload.get("html_url"), slug, raw_tag)
-    _write_cache(
-        cache_file,
+    new_cache: dict[str, object] = {}
+    if cached_data and cached_data.get("repo") == slug:
+        for keep_key in ("snoozed_version", "snoozed_until_ts"):
+            if keep_key in cached_data:
+                new_cache[keep_key] = cached_data[keep_key]
+    new_cache.update(
         {
             "repo": slug,
             "latest_version": latest_version,
@@ -373,8 +377,9 @@ def check_for_update(
             "etag": resp.etag,
             "checked_ts": ts,
             "checked_at": checked_at,
-        },
+        }
     )
+    _write_cache(cache_file, new_cache)
     return _build_result(
         current_version=current_version,
         latest_version=latest_version,

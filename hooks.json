@@ -1,0 +1,12 @@
+{
+  "caliper-update-check": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 scripts/session_update_hook.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

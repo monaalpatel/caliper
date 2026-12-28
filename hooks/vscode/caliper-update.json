@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ~/tools/caliper/scripts/session_update_hook.py --host vscode",
+        "windows": "python %USERPROFILE%\\tools\\caliper\\scripts\\session_update_hook.py --host vscode",
+        "timeout": 5
+      }
+    ]
+  }
+}
