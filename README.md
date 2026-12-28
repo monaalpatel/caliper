@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=2" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=2" />
-    <img src="assets/banner.svg?v=2" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=3" />
+    <img src="assets/banner.svg?v=3" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
   </picture>
 </p>
 
@@ -29,7 +29,7 @@
 
 **Caliper** is a lightweight, open-source **engineering plugin for AI coding agents** — built around one unified standard spanning **Design**, **Backend**, and **Security**.
 
-Instead of dumping 40 overlapping skill folders into every repository, Caliper ships a tiny, conflict-free router (`< 200 KB`), executable WCAG verification, CI validation, and a `DESIGN.md` reinforcement loop that learns from every correction.
+Instead of dumping 40+ overlapping skill folders into every repository, Caliper ships two tiny, conflict-free routers (**`caliper-design`** and **`caliper-backend`**, `< 200 KB` total), executable WCAG verification, CI validation, and continuous `DESIGN.md` / runbook reinforcement loops.
 
 <p align="center">
   <img src="assets/logo.svg?v=2" alt="Caliper emblem — Design caliper beam, Security shield cavity, Backend modular stack" width="64" height="64" />
@@ -43,7 +43,7 @@ Instead of dumping 40 overlapping skill folders into every repository, Caliper s
 
 | Typical Skill Pile | Caliper |
 | :--- | :--- |
-| 30–40 overlapping folders (`~8 MB`, 100k+ words) | **1 router + 6 focused modules (`< 200 KB`)** |
+| 30–40 overlapping folders (`~8 MB`, 100k+ words) | **2 routers + 12 focused modules (`< 200 KB`)** |
 | Conflicting styling, copy, and motion advice | **Single coherent design-engineering standard** |
 | Mistakes repeated on every new chat | **`DESIGN.md` Learned Design Rules writeback loop** |
 | Eyeballed contrast & touch-target guesses | **`check_hig.py` exact WCAG math & CI exit codes** |
@@ -108,14 +108,27 @@ mkdir -p .agents/skills && cp -r /tmp/caliper/skills/caliper-design .agents/skil
 
 ---
 
-## Quick Start
+## Quick Start (Clean `.caliper/` Layout)
 
-1. **Drop the 1-page design contract** into your project root:
+Keep your project root clean — Caliper stores all evolving memory and feature specs inside a single `.caliper/` folder (just like `.github/` or `.vscode/`):
+
+```text
+your-project/
+└── .caliper/
+    ├── DESIGN.md              # Visual tokens, archetype & Learned Design Rules
+    ├── RUNBOOK.md             # Backend memory & Learned Engineering Rules
+    └── specs/                 # Per-feature contracts (e.g., billing-refunds.md)
+```
+
+1. **Initialize `.caliper/`** in your project:
    ```bash
-   cp ~/tools/caliper/skills/caliper-design/templates/DESIGN.md ./DESIGN.md
+   mkdir -p .caliper/specs
+   cp ~/tools/caliper/skills/caliper-design/templates/DESIGN.md .caliper/DESIGN.md
+   cp ~/tools/caliper/skills/caliper-backend/templates/RUNBOOK.md .caliper/RUNBOOK.md
    ```
-2. **Set your direction in 6 short lines** — product, archetype (from [`inspiration.md`](skills/caliper-design/caliper-craft/inspiration.md)), character, world, moments, signature, and single accent color.
-3. **Prompt your agent** using one of the recipes below. It reads `DESIGN.md`, loads only the narrow module needed, verifies contrast and layout, and writes new lessons back.
+   *(Existing projects using root `DESIGN.md` or `RUNBOOK.md` continue to work automatically as fallbacks.)*
+2. **Set your direction in 6 short lines** inside `.caliper/DESIGN.md` (archetype from [`inspiration.md`](skills/caliper-design/caliper-craft/inspiration.md), character, world, moments, signature, single accent).
+3. **Prompt your agent** using one of the recipes below. It reads `.caliper/`, loads only the narrow module needed, verifies contrast/tests, and writes recurring lessons back.
 
 ### Prompt Recipes
 
@@ -129,10 +142,15 @@ mkdir -p .agents/skills && cp -r /tmp/caliper/skills/caliper-design .agents/skil
 | **Rams critique** | `Score this UI against Dieter Rams (0-3 each) with a NEW/REFINE/REDESIGN verdict.` | `audit` |
 | **Complex React UI** | `Design this searchable data grid and form with caliper-systems and Mantine MCP.` | `systems` |
 | **Explore options** | `Use caliper-prototype to build 3 distinct layouts behind a dev-only switcher.` | `prototype` |
+| **Plan API / migration** | `Write a compact spec for this endpoint and migration using caliper-spec.` | `spec` → `data` + `api` |
+| **Implement lean fix** | `Fix the root cause across all callers with caliper-runtime and verify it.` | `runtime` → `verify` |
+| **Review PR / repo** | `Run caliper-review on the last commit — bugs, scale, missing tests, bloat.` | `review` |
 
 ---
 
 ## Modules
+
+### `caliper-design` — Design Engineering
 
 All design modules live inside [`skills/caliper-design/`](skills/caliper-design/) behind one lightweight router so your agent reads only what the task requires.
 
@@ -144,6 +162,19 @@ All design modules live inside [`skills/caliper-design/`](skills/caliper-design/
 | **[`caliper-audit`](skills/caliper-design/caliper-audit/SKILL.md)** | WCAG 2.2 Level A/AA `Scan → Fix → Verify`, severity tiers, Dieter Rams 0–3 critique, visual-proof posture, realistic worst-case data stress testing, CLS prevention, mobile-native capability queries, field-tested production lessons, and [`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py). |
 | **[`caliper-systems`](skills/caliper-design/caliper-systems/SKILL.md)** | Cross-project Mantine MCP reference workflow, `project > global > defaults` token precedence, explicit `z-index` ladder (`1` → `1200`), compound components, forms, comboboxes, virtualized grids, calendars, toasts, and RTL testing. |
 | **[`caliper-prototype`](skills/caliper-design/caliper-prototype/SKILL.md)** | Pre-build UI research, 2–3 genuinely distinct live variants behind a dev-only switcher, plus optional React Native/Expo and Swift 6 platform rules. |
+
+### `caliper-backend` — Backend Engineering
+
+All backend modules live inside [`skills/caliper-backend/`](skills/caliper-backend/) behind one lightweight router (with starter [`templates/SPEC.md`](skills/caliper-backend/templates/SPEC.md)).
+
+| Module | What It Enforces |
+| :--- | :--- |
+| **[`caliper-spec`](skills/caliper-backend/caliper-spec/SKILL.md)** | Grounded codebase mapping (`[KNOWN]`/`[INFERRED]`/`[UNKNOWN]`), adaptive planning (`direct`/`compact`/`deep`/`replan`), data/API contracts, failure matrix, and Definition of Done. |
+| **[`caliper-api`](skills/caliper-backend/caliper-api/SKILL.md)** | Thin routers / focused services, strict Pydantic v2 validation (incl. `bool`-is-`int` traps), scoped partial updates, UTF-8 byte batching, per-route body budgets, and structured `{"detail","code"}` errors. |
+| **[`caliper-data`](skills/caliper-backend/caliper-data/SKILL.md)** | Single-snapshot consistent reads, atomic transactions, `409 Conflict` stale-write preconditions, soft-delete lifecycles + composite indexes, expand-contract idempotent migrations, and N+1 / `EXPLAIN` discipline. |
+| **[`caliper-runtime`](skills/caliper-backend/caliper-runtime/SKILL.md)** | Smallest complete diff (YAGNI ladder), `shortcut:` limit comments, double-submit idempotency, bounded retries/timeouts, non-blocking async safety, UTC/Decimal rules, and safe structured logging. |
+| **[`caliper-verify`](skills/caliper-backend/caliper-verify/SKILL.md)** | 6 reliability invariants, strongest-first verification hierarchy, root-cause debugging, boundary & disposable-migration testing, and honest reporting of unverified items. |
+| **[`caliper-review`](skills/caliper-backend/caliper-review/SKILL.md)** | Plain-English PR/diff reviews and whole-repo audits (Bug, Risk, Scale, Missing test, Speed, Lean/surgical diff), `shortcut:` debt ledger, and continuous `.caliper/RUNBOOK.md` reinforcement loop. |
 
 ---
 
@@ -172,7 +203,20 @@ Rules in `DESIGN.md` stay sharp by policy: **max 10 priority-sorted rules per ca
 | **Mantine MCP** | Live component docs, prop types, and theming APIs for `caliper-systems` (useful even in non-Mantine Tailwind/Radix projects). |
 | **Chrome DevTools / Playwright MCP** | Lets your agent capture real rendered screenshots, inspect computed contrast/CLS, and verify `caliper-audit` fixes visually. |
 
-Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`).
+Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "mantine": {
+      "command": "npx",
+      "args": ["-y", "@mantine/mcp-server"]
+    }
+  }
+}
+```
+
+> **Why opt-in?** Caliper stays **zero-dependency** and offline-friendly (no forced Node.js process or duplicate MCP collisions). Add the snippet only on machines or React repos that want live Mantine component docs.
 
 ---
 
@@ -242,7 +286,9 @@ caliper/
 │   ├── install.sh            # One-command macOS/Linux Antigravity installer
 │   ├── install.ps1           # One-command Windows PowerShell Antigravity installer
 │   └── validate.py           # Spec, link, leak, SVG, token & cap validator
-├── skills/caliper-design/    # Router, 6 modules, DESIGN.md template & check_hig.py
+├── skills/
+│   ├── caliper-design/       # Design router, 6 modules, DESIGN.md template & check_hig.py
+│   └── caliper-backend/      # Backend router, 6 modules & SPEC.md template
 ├── tests/test_check_hig.py   # Unit tests for check_hig.py
 ├── plugin.json               # Antigravity plugin manifest
 ├── LICENSE                   # MIT License
@@ -258,8 +304,8 @@ Caliper is built so sibling engineering packs drop cleanly into `skills/`:
 
 | Pack | Status | Scope |
 | :--- | :--- | :--- |
-| **`caliper-design`** | **Shipped (`v1.2.0`)** | Apple HIG, Liquid Glass, 120fps motion, UX copy, WCAG/CLS audit, React systems |
-| **`caliper-backend`** | Planned | API contracts, migrations, RBAC boundaries, idempotency, verification workflows |
+| **`caliper-design`** | **Shipped (`v1.3.0`)** | Apple HIG, Liquid Glass, 120fps motion, UX copy, WCAG/CLS audit, React systems |
+| **`caliper-backend`** | **Shipped (`v1.3.0`)** | Spec-first planning, API contracts, data integrity, lean runtime, verification & reviews |
 | **`caliper-security`** | Planned | Secure-by-default coding, crypto/auth hygiene, triage & remediation loops |
 
 ---

@@ -2,6 +2,18 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- **`caliper-backend`** umbrella router + 6 original synthesized modules (`caliper-spec`, `caliper-api`, `caliper-data`, `caliper-runtime`, `caliper-verify`, `caliper-review`) covering spec-driven planning, REST/FastAPI/Pydantic v2 contracts, SQL/ORM/soft-delete/single-snapshot/migration hygiene, lean YAGNI runtime & async safety, evidence-backed verification, and senior code/repo review with the runbook reinforcement loop.
+- Starter `skills/caliper-backend/templates/SPEC.md` feature/API/migration contract and `templates/RUNBOOK.md` backend memory template.
+- Standardized per-project `.caliper/` folder layout (`.caliper/DESIGN.md`, `.caliper/RUNBOOK.md`, `.caliper/specs/`) to keep repository roots clean.
+- Always-on backend invariants in `rules/AGENTS.md` and validation entries in `scripts/validate.py`.
+- Opt-in `mantine` MCP copy-paste config snippet in `README.md` (keeps Caliper zero-dependency).
+
+### Changed
+- Updated `plugin.json` to `1.3.0`, hero banners (`Design & Backend live`, version number removed), `README.md`, and `THIRD_PARTY_NOTICES.md`.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

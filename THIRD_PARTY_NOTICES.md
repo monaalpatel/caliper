@@ -25,5 +25,6 @@ Its **design-engineering principles and synthesized documentation** build on pub
 - **W3C WCAG 2.2** Level A & AA — W3C Web Accessibility Initiative (contrast luminance formula, semantic HTML, keyboard focus, ARIA rules).
 - **Emil Kowalski** — Public web animation, gesture, and design-engineering writings (frequency gates, compositor-only properties, interruptibility, mobile-native CSS).
 - **Mantine** — Component API, theming, and accessibility documentation patterns (`skills/caliper-design/caliper-systems/SKILL.md`).
+- **Engineering Workflow & Backend Influences** — Ideas synthesized into `skills/caliper-backend/` from public engineering standards including Ponytail (`MIT`, lean diffs & review), Gravitas (`MIT`, evidence-backed verification), Spec-Kit / Specification-Driven Development, SaaS soft-delete/idempotency patterns, FastAPI/Pydantic v2, and SQL expand-contract migrations.
 
 If you believe an attribution is missing or inaccurate, please open an issue or pull request.

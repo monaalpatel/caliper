@@ -1,6 +1,6 @@
 # DESIGN.md — Project Design Contract & Learned Rules
 
-> Keep this file short (1 page) at the root of each project. Agents read it **before** editing UI and update **Learned Design Rules** immediately whenever a real design correction, visual bug, or user preference surfaces.
+> Store this 1-page contract at **`.caliper/DESIGN.md`** (keeps the repository root clean). Agents read it **before** editing UI and update **Learned Design Rules** immediately whenever a real design correction, visual bug, or user preference surfaces.
 
 ## 1. Product Direction
 

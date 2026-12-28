@@ -82,8 +82,8 @@ Real regressions caught in production apps — check these automatically on comp
 ## 6. Continuous Reinforcement Loop (Taste & Mistake Memory)
 
 Make every session smarter than the last — never leave a recurring correction in chat history only:
-1. **Before editing:** Read the project's `DESIGN.md` (copy starter from [`../templates/DESIGN.md`](../templates/DESIGN.md) if missing).
-2. **After any correction or caught bug:** Generalize it beyond the single screen, identify the *why*, and immediately add one concise entry under `Learned Design Rules` in `DESIGN.md`:
+1. **Before editing:** Read `.caliper/DESIGN.md` (fallback: root `DESIGN.md`; copy starter from [`../templates/DESIGN.md`](../templates/DESIGN.md) into `.caliper/DESIGN.md` if missing).
+2. **After any correction or caught bug:** Generalize it beyond the single screen, identify the *why*, and immediately add one concise entry under `Learned Design Rules` in `.caliper/DESIGN.md`:
    - `[YYYY-MM-DD] Short rule`
    - `Why: <what broke or user taste preference>`
    - `Do instead: <exact repeatable action>`

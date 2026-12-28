@@ -59,6 +59,9 @@ REQUIRED_FILES = [
     "skills/caliper-design/SKILL.md",
     "skills/caliper-design/templates/DESIGN.md",
     "skills/caliper-design/caliper-audit/check_hig.py",
+    "skills/caliper-backend/SKILL.md",
+    "skills/caliper-backend/templates/SPEC.md",
+    "skills/caliper-backend/templates/RUNBOOK.md",
 ]
 
 # Simple leak/hygiene patterns (avoid triggering on this script itself)

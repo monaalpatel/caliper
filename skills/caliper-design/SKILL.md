@@ -24,7 +24,7 @@ One entry point for all design-engineering work. Load **only the module(s)** the
 - **Executable WCAG contrast & tap-target checker:** [`./caliper-audit/check_hig.py`](./caliper-audit/check_hig.py)
 - **Starter project contract & Learned Design Rules log:** [`./templates/DESIGN.md`](./templates/DESIGN.md)
 
-**Reinforcement cycle:** Read project `DESIGN.md` → apply the module(s) → run `caliper-audit` (plus `check_hig.py` on changed colors/targets) → record any new recurring lesson or user correction back into `DESIGN.md` (max 10 rules per category, with `Why:` and `Do instead:`).
+**Reinforcement cycle:** Read `.caliper/DESIGN.md` (fallback: root `DESIGN.md`) → apply the module(s) → run `caliper-audit` (plus `check_hig.py` on changed colors/targets) → record any new recurring lesson or user correction back into `.caliper/DESIGN.md` (max 10 rules per category, with `Why:` and `Do instead:`).
 
 ## Default Workflow
 

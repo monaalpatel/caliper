@@ -1,8 +1,8 @@
 {
   "name": "caliper",
   "displayName": "Caliper",
-  "version": "1.2.0",
-  "description": "Precision design-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, fluid 120fps motion, zero-fluff UX copy, WCAG 2.2 and CLS auditing, reusable React component patterns, and a DESIGN.md reinforcement loop.",
+  "version": "1.3.0",
+  "description": "Precision design- and backend-engineering plugin for AI coding agents: Apple HIG, Liquid Glass, 120fps motion, zero-fluff UX copy, WCAG 2.2 auditing, spec-driven backend APIs, data integrity, lean runtime, evidence-backed verification, and continuous DESIGN.md/runbook reinforcement loops.",
   "author": {
     "name": "monaalpatel",
     "url": "https://github.com/monaalpatel"
@@ -15,7 +15,7 @@
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Design or polish this screen with caliper-design using our DESIGN.md tokens",
-    "Audit this UI for contrast, tap targets, worst-case data, CLS, and mobile feel",
-    "Review and optimize this view's motion, copy, and component architecture"
+    "Plan and implement this API or migration with caliper-backend and SPEC.md",
+    "Audit this PR for bugs, contrast, worst-case data, and lean scope with Caliper"
   ]
 }

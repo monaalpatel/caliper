@@ -1,0 +1,57 @@
+---
+name: caliper-api
+description: Design and implement robust REST/FastAPI/Pydantic v2 APIs with strict validation, minimal mutation contracts, consistent structured errors, per-route body budgets, safe partial updates, and clean router/service separation. Use when adding, modifying, or reviewing HTTP endpoints, request/response models, or middleware.
+---
+
+# Caliper API
+
+Keep APIs boring, strict, predictable, and hard to misuse.
+
+## 1. Layering & Dependencies
+
+- **Thin routers, focused services:** keep HTTP parsing, status codes, and dependency guards (`Depends(get_current_user)` / role checks) in routers; put domain logic, invariants, and transactions in `services/`.
+- **Trace consumers before trimming responses:** never drop fields from an existing success payload until every frontend/CLI/test caller is traced. Prefer minimal `{ "status": "ok", "id": ... }` acknowledgements for *new* writes and let callers reload through canonical read endpoints.
+- **Keep route dependencies import-clean:** avoid circular imports between CLI/root utilities and backend packages; check both `PYTHONPATH=backend` and root imports when a package hosts CLI tools.
+
+## 2. Strict Request & Response Validation
+
+- **Explicit typed models on every boundary:** Pydantic v2 (or strict schema validator) for request bodies, query params (`min_length`, `max_length`, bounds), and response models.
+- **Pydantic v2 `bool`-is-`int` trap:** `Literal[1, 2]` and plain `int` can accept `True`/`False` in non-strict contexts. Use **`Annotated[int, Field(ge=1, le=2, strict=True)]`** for version numbers, enums, and numeric flags.
+- **Partial update contract (`PATCH` / scoped edits):**
+  - Distinguish **omitted** (preserve existing value) from **explicit `null` or `0`** (intentional edit where accepted).
+  - Use **narrow route contracts** for narrow editors (e.g., updating contact info must never overwrite pricing, inventory, or unrelated configuration).
+  - Reject or no-op unchanged drafts cleanly *after* checking snapshot version and ownership.
+- **Repeated assignments with side effects:** before skipping an "unchanged" write, check whether downstream overrides or dependent rows must still be cleared or recalculated.
+
+## 3. Body Budgets & Batching
+
+- **Endpoint-specific body limits:** never give credential or single-record routes the same body limit as bulk imports (e.g., `4 KiB` for credential/auth routes vs `256 KiB` for bounded record-migration batches).
+- **Batch by serialized UTF-8 bytes**, not just row count — multi-byte Unicode strings blow past row-based size assumptions silently.
+
+## 4. Structured Errors & Status Codes
+
+Return one consistent error shape everywhere:
+
+```json
+{ "detail": "Plain-language user-safe message", "code": "MACHINE_READABLE_CODE" }
+```
+
+| Status | Use For |
+| :--- | :--- |
+| `400` / `422` | Invalid payload, constraint violation, bad query parameter |
+| `401` | Unauthenticated / expired session |
+| `403` | Authenticated but forbidden / locked session / wrong role |
+| `404` | Missing resource (avoid leaking existence across tenants/roles) |
+| `409` | Stale snapshot version, duplicate idempotency/conflict, invalid state transition |
+| `413` | Payload exceeds route byte budget |
+| `429` | Rate limit exceeded |
+| `500` | Unexpected failure — log full detail server-side, return generic safe message to client |
+
+- **Preserve recovery metadata** on recoverable errors (e.g., committed-in-memory / retry-pending status codes) so clients can guide safe retries instead of losing committed work.
+- **Never leak** stack traces, SQL errors, file paths, or secrets in HTTP responses.
+
+## 5. FastAPI & Middleware Essentials
+
+- Keep middleware lean and non-blocking; avoid constant disk flushes on rolling session timestamps (`last_active`).
+- Align CORS origins and cookie `SameSite` policy with exact hostnames (`localhost` vs `127.0.0.1` drop `SameSite=Strict` cookies across each other).
+- Document breaking API changes via versioned routes/schemas rather than silently mutating existing contracts.
