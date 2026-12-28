@@ -2,6 +2,18 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-28
+
+### Added
+- **Automated SemVer release workflow** (`.github/workflows/release.yml`, `scripts/release_version.py`, `tests/test_release_version.py`): on merges to `main`, automatically tags and publishes a GitHub Release when `plugin.json` is bumped — or opens/updates a `chore(release): vX.Y.Z` PR from Conventional Commits without bypassing `main` branch protection.
+- **Cross-pillar handoffs:** connected `caliper-copy` to Backend mutation states (`pending` / `durable` / `uncertain`) and restore/retention policies; extended `caliper-threat` authorization regression checks to operation-status and replay endpoints; linked `caliper-preprod` Ship Gate to `caliper-audit` (accessibility/visual) and `caliper-verify` (compatibility/migration/durability) evidence tied to the exact release revision/digest.
+
+### Changed
+- **Unified Ship Gate verdict policy** across `rules/AGENTS.md` and `caliper-preprod` (`PASS` / `INCOMPLETE` / `BLOCKED` on Critical/High or unresolved blockers) with stage-appropriate migration recovery paths (rollback before cutover; restore/forward fix after).
+- **Privacy-aligned audit logging** in `caliper-threat`: allowlisted structured fields by default; sensitive metadata (IP, before/after diffs) only under explicit purpose, access control, and retention policy.
+- **HTTP precondition accuracy** in `caliper-api` and `templates/SPEC.md`: distinguished `409 Conflict` (body/app version) from `412 Precondition Failed` (`If-Match`, RFC 9110).
+- **Read-only review clarity** in `caliper-review`: read-only audits propose `.caliper/RUNBOOK.md` entries rather than modifying files.
+
 ## [2.0.0] - 2026-12-28
 
 ### Added

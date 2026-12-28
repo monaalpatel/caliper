@@ -1,0 +1,89 @@
+name: Release on Main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag Release or Open SemVer Bump PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Tag and release or propose version bump PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          CURRENT=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          TAG="v${CURRENT}"
+
+          # Case A: PR already bumped plugin.json to an untagged version -> tag & publish immediately.
+          if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "Publishing release ${TAG} for ${GITHUB_SHA}"
+            git tag -a "${TAG}" -m "Caliper ${TAG}"
+            git push origin "${TAG}"
+            gh release create "${TAG}" \
+              --title "Caliper ${TAG}" \
+              --generate-notes
+            exit 0
+          fi
+
+          # Case B: plugin.json matches latest tag -> compute next SemVer from Conventional Commits.
+          LAST_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || echo "")
+          COMMITS_FILE=$(mktemp)
+          trap 'rm -f "$COMMITS_FILE"' EXIT
+          if [ -n "${LAST_TAG}" ]; then
+            git log "${LAST_TAG}..HEAD" --format='%B%x1e' > "${COMMITS_FILE}"
+          else
+            git log --format='%B%x1e' > "${COMMITS_FILE}"
+          fi
+
+          NEXT=$(python3 scripts/release_version.py compute "${CURRENT}" "${COMMITS_FILE}")
+          if [ -z "${NEXT}" ]; then
+            echo "No release-worthy Conventional Commits since ${LAST_TAG:-start}; skipping."
+            exit 0
+          fi
+
+          BRANCH="release/v${NEXT}"
+          echo "Next SemVer computed: v${NEXT} (opening/updating PR on ${BRANCH})"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "${BRANCH}"
+          python3 scripts/release_version.py bump "${NEXT}" plugin.json CHANGELOG.md "${COMMITS_FILE}"
+          git add plugin.json CHANGELOG.md
+          git commit -m "chore(release): v${NEXT}"
+          git push -f origin "${BRANCH}"
+
+          if gh pr view "${BRANCH}" >/dev/null 2>&1; then
+            gh pr edit "${BRANCH}" --title "chore(release): v${NEXT}"
+          else
+            if ! gh pr create \
+              --base main \
+              --head "${BRANCH}" \
+              --title "chore(release): v${NEXT}" \
+              --body "Automated SemVer bump generated from Conventional Commits merged into \`main\`. Merging this PR automatically tags \`v${NEXT}\` and publishes the GitHub Release."; then
+              echo "::warning::Could not open release PR automatically. Enable 'Allow GitHub Actions to create and approve pull requests' in repository Actions settings."
+              exit 0
+            fi
+          fi

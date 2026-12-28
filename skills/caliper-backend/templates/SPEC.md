@@ -30,7 +30,7 @@
 | Happy path | Success acknowledged after the promised storage guarantee is met | N/A | `{status, id}` |
 | Same operation retried | Same key and input produce one effect | Retrieve recorded outcome or durable status | Prior result or documented in-progress status |
 | Key reused with different input | Reject without a second effect | Use a new key for a distinct operation | `409 Conflict` |
-| Stale concurrent write | Version/ETag precondition check | Reject before overwrite | `409 Conflict` + reload |
+| Stale concurrent write | Body/app-version check or HTTP `If-Match` precondition | Reject before overwrite | `409 Conflict` (body/app version) or `412 Precondition Failed` (`If-Match`) + reload |
 | Confirmed failure before commit | Local transaction rolls back | Retry only under the operation's retry contract | Structured `{"detail", "code"}` |
 | Lost response / uncertain commit | Operation may have committed | Look up or retry with the same key. Reconcile external outcomes. | Prior result or documented operation status |
 | Sync fails after file replacement | New file may be visible with crash persistence uncertain | Reconcile before retrying | Uncertain outcome with a recovery path |

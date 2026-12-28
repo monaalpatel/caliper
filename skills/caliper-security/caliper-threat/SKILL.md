@@ -15,7 +15,7 @@ Walk all 6 letters across each trust boundary from [`.caliper/SECURITY.md`](../t
 | :--- | :--- | :--- |
 | **S — Spoofing** | Can a caller fake identity or session? | Strong auth, MFA, signed/opaque server-verified tokens, mTLS for internal services |
 | **T — Tampering** | Can input, state, headers, or files be altered? | Strict validation, AEAD/HMAC integrity, parameterized SQL, version preconditions (`409`) |
-| **R — Repudiation** | Can an actor deny a sensitive action? | Append-only structured audit log (actor, IP, action, resource ID, before/after diff, UTC time) |
+| **R — Repudiation** | Can an actor deny a sensitive action? | Append-only structured audit log with allowlisted fields (`actor_id`, `action`, `resource_id`, `outcome`, UTC time); collect sensitive metadata (e.g., IP address, before/after diffs) only under an explicit purpose, access control, and retention policy (see [`caliper-secure-code`](../caliper-secure-code/SKILL.md)) |
 | **I — Information Disclosure** | Can data leak via responses, logs, errors, or caches? | Least-privilege projections, admin-scoped labels, sanitized errors/logs, `no-store` on sensitive endpoints |
 | **D — Denial of Service** | Can an attacker exhaust CPU, memory, disk, or quota? | Rate limits, body budgets, query pagination, timeouts, bounded queues, streaming uploads |
 | **E — Elevation of Privilege** | Can a low-role user trigger admin/other-tenant actions? | Server-side RBAC + object/tenant checks, deny-by-default routes, immutable role claims |
@@ -39,7 +39,7 @@ When protecting a crown-jewel asset (funds, vault keys, admin takeover, cross-te
 ### Authorization Regression Checks
 
 - For each sensitive action, record the actor, role, tenant, resource, expected policy decision, and control owner. Use synthetic users in at least two tenants where the system is multi-tenant.
-- Exercise the normal server entry point with an allowed actor and with the relevant denied cases: unauthenticated, insufficient role, different tenant, or revoked access. Apply the same checks to affected lists, exports, bulk actions, and workers that act on a user's behalf.
+- Exercise the normal server entry point with an allowed actor and with the relevant denied cases: unauthenticated, insufficient role, different tenant, or revoked access. Apply the same checks to affected lists, exports, bulk actions, **operation-status/replay endpoints**, and workers that act on a user's behalf.
 - Assert that permitted behavior still works and that denied requests disclose no protected data and produce no protected state change or queued work. Link the threat or requirement to the regression test and note unverified paths.
 
 ## 4. AI / LLM & Agent Security (OWASP LLM / MITRE ATLAS)

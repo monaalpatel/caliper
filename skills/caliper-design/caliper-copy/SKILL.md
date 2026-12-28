@@ -48,6 +48,7 @@ When auditing existing UI strings, **quantify defects before rewriting** (counts
 - Preserve dynamic template tokens (`{unit_no}`, `{customer_name}`, etc.) verbatim.
 - Never delete `placeholder=" "` (single space) when floating labels depend on `:not(:placeholder-shown) ~ .floating-label` CSS selectors.
 - Keep high-stakes financial/destructive confirmation dialogs minimal (entity, amount, mode, date + explicit verb buttons — no fluff paragraphs).
+- **Match Backend mutation states & retention policies:** map [`caliper-api`](../../caliper-backend/caliper-api/SKILL.md) outcomes directly to UI copy — **pending/accepted** (`"Saving…"` / `"Check status"`), **durably completed** (`"Saved"` only after the promised storage guarantee is met), and **uncertain** (`"Status unknown. Check status before trying again."`, never imply safe blind resubmission). Match **Delete** (permanent) vs **Archive / Remove** (recoverable) wording strictly to the real restore and retention policy.
 
 Before finalizing any string:
 1. Understood in **< 2 seconds**?
