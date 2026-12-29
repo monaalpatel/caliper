@@ -78,3 +78,10 @@ The [delayed-result fixture](../../../evals/caliper-verify/delayed-results.md) r
 ## 9. Skill Evaluation
 
 Use the [skill evaluation workflow](./references/skill-evaluation.md) when a skill is intended to change agent behavior. Measure which skill was read and whether the task outcome passed. Compare the current revision, updated revision and a no-skill control with matched tasks and an independent grader.
+
+## 10. Optional MCP Server Contract Checks
+
+When a repository exposes or modifies an MCP server, exercise its actual tool contract with the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) (CLI or UI) instead of relying on handwritten docs:
+
+- Run `tools/list` (for example, `npx @modelcontextprotocol/inspector --cli <server-cmd> <args...> --method tools/list`) to confirm registered tool names, descriptions, and JSON schemas match callers.
+- Call each changed tool with valid, missing, and boundary/invalid arguments (`--method tools/call`) and verify structured errors, side effects on disposable state, and least-privilege access. Keep production credentials out of Inspector sessions.

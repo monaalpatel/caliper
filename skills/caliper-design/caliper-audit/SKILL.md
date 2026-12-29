@@ -25,7 +25,7 @@ Run exact checks whenever auditing a screen (or compute programmatically):
 
 ### Accessibility Verification
 
-1. **Scan the rendered flow.** Use the project's accessibility scanner, such as axe, wherever available. Check each changed critical flow in its relevant states, including open overlays and form errors.
+1. **Scan the rendered flow.** Use the project's accessibility scanner, such as [Playwright with axe](https://playwright.dev/docs/accessibility-testing) (`@axe-core/playwright`), wherever available. Drive into each changed interactive state (open overlays, form validation errors, empty/loaded states, dark mode) *before* calling `new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()` — scanning only the initial page misses most defects, and automated scans still require keyboard and screen-reader checks.
 2. **Complete the flow with a keyboard.** Try Tab and Shift+Tab, activation, Escape and focus return where relevant. Confirm sticky headers and overlays leave the focused control visible. For drag interactions, try a single-pointer alternative such as move buttons.
 3. **Repeat with a supported screen reader.** Use an available pairing such as VoiceOver with Safari or NVDA with Firefox. Verify meaningful names, roles and states, field errors, and announcements for dynamic results or status. Record the pairing and flows tested. Mark any unavailable manual checks as unverified.
 4. **Fix and retest.** Record the affected flow, steps, expected and observed behavior, severity, and the WCAG criterion where applicable. Retest the original steps and report coverage for each method. A contrast score or automated scan covers only the checks it ran.
