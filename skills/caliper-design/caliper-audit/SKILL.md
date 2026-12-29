@@ -1,6 +1,6 @@
 ---
 name: caliper-audit
-description: Audit interfaces for Apple HIG guidance, accessibility, visual regression, and layout resilience. Use for keyboard and screen-reader checks, contrast and target measurements, and diagnosing unexpected shifts or calculating CLS from live pages or layout-shift traces.
+description: Audit interfaces for Apple HIG guidance, accessibility, visual regression, and layout resilience. Use for keyboard and screen-reader checks, contrast and target measurements, and diagnosing unexpected shifts or calculating CLS from live pages or layout-shift traces. Use for deterministic web UI scans, named anti-pattern rules, and suppression review.
 ---
 
 # Caliper Audit
@@ -8,6 +8,8 @@ description: Audit interfaces for Apple HIG guidance, accessibility, visual regr
 Catch the bugs demos and fast laptops hide — before users hit them.
 
 For an Apple-platform or cross-platform review, load the [platform audit and evidence workflow](./references/platform-audit.md). Select the intended OS, UI framework and input modes before applying checks. On the web, use CSS measurements and the relevant web criteria. Record where Apple guidance informs a design judgment.
+
+For an existing web surface, use the [UI detector workflow](./references/ui-detector.md) to scan changed markup and styles, review named findings and waivers, and confirm the priority issues on the rendered task.
 
 ## 1. HIG Contrast, Target & Accessibility Scorecard
 

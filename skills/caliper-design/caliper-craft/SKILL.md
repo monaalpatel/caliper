@@ -18,6 +18,8 @@ When creating or significantly redesigning a screen, write 5 short lines grounde
 
 Keep existing real brand assets (logo, brand color, intentional typeface). Purple-to-blue gradients, sparkles, and neon glows do not count as brand unless explicitly requested. Anchor every choice to Apple's four human needs: **safety/predictability, understanding, achievement, and joy**. If you need a starting neutral ramp, radius, density, or font character, pick one archetype from [`./inspiration.md`](./inspiration.md).
 
+When refining an existing interface, use [Product-led critique and refinement](./refinement.md) to select the smallest intervention that resolves the user-facing issue.
+
 ## 2. The Redline Pass Order
 
 Apply passes in order — spacing changes how everything else reads, and copy length sets type size and layout:

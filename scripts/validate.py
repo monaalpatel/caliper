@@ -70,6 +70,7 @@ REQUIRED_FILES = [
     "skills/caliper-design/SKILL.md",
     "skills/caliper-design/templates/DESIGN.md",
     "skills/caliper-design/caliper-audit/check_hig.py",
+    "skills/caliper-design/caliper-audit/check_ui.py",
     "skills/caliper-backend/SKILL.md",
     "skills/caliper-backend/templates/SPEC.md",
     "skills/caliper-backend/templates/RUNBOOK.md",

@@ -289,6 +289,10 @@ python3 skills/caliper-design/caliper-audit/check_hig.py batch audit.json --deta
 
 </details>
 
+### `check_ui.py` (Web UI Detector)
+
+List named rules, scan selected or Git-changed web files, and inspect active and stale inline waivers with the optional Impeccable CLI. See the [Caliper Audit detector workflow](skills/caliper-design/caliper-audit/references/ui-detector.md).
+
 ### `check_security.py` (Static Security & Pre-Prod Scanner)
 
 [`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py) is a zero-dependency Python 3 static scanner covering Python, JS/TS, **Rust**, SQL, YAML, Shell, Dockerfiles, and `.env` hygiene. It supports explicit `# caliper-ignore: <RULE_ID>` / `// caliper-ignore: <RULE_ID>` suppressions. Exit `0` means a completed scan with no blockers, exit `1` means findings at or above `--fail-on` (default `high`), and exit `2` means invalid input or incomplete coverage without a known blocker. JSON reports include scan coverage and omit source snippets.

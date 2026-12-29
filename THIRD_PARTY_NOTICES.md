@@ -38,6 +38,10 @@ Its **design-engineering principles and synthesized documentation** build on pub
 
 ## Apache-2.0-Licensed Influences
 
+- **`impeccable`** — Copyright 2025 Paul Bakaus
+  - License: [Apache-2.0](https://github.com/pbakaus/impeccable/blob/main/LICENSE)
+  - Influence / changes made: The [upstream repository](https://github.com/pbakaus/impeccable) informed Caliper's optional `check_ui.py` detector adapter (named rules, inline waiver review, `--show-suppressed`), craft-floor checks, and original critique/refinement workflows.
+
 - **`design.md`** (Google Labs)
   - License: [Apache-2.0](https://github.com/google-labs-code/design.md/blob/main/LICENSE)
   - Influence / changes made: The [alpha token format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) informed Caliper's token layer. Caliper's optional adapter delegates lint and export to the separately installed [Google DESIGN.md CLI](https://github.com/google-labs-code/design.md) and adds `--require` export verification.
