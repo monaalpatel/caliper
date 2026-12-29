@@ -2,6 +2,11 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-29
+
+### Added
+- feat(backend): adapt pstack verification, blast-radius, routing, and model-checking workflows (#8)
+
 ## [2.3.0] - 2026-12-28
 
 ### Added
