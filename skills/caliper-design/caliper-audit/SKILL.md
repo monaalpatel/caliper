@@ -64,6 +64,8 @@ Test cold (cache disabled), throttled (Slow 4G + 4x CPU on mobile), at **390×84
 - Reserve inline validation message space or render non-shifting feedback so submit buttons don't jump away mid-click.
 - Match fallback font metrics (`size-adjust` / `ascent-override`) to avoid font-swap reflow.
 - Measure CLS via `PerformanceObserver({ type: "layout-shift", buffered: true })` (largest session window of non-input shifts < 1s apart, max 5s window). Record before/after evidence when a browser is available.
+- Install the observer before page code runs and use the same harness, viewport, throttling, data and actions before and after the change. Capture the shifted elements' identifiers and old/new rectangles. Keep shifts with recent input visible in the diagnostic report even when they are excluded from CLS. Judge whether the movement was an expected response to the user's action.
+- Drive a slow response after an input as well as late content on first load. Track the position of the affected control directly to catch changes that a single aggregate score can hide. Classify each shift as **Mis-tap** (interactive control moves while tappable), **Jump** (visible unrequested move), or **Jitter** (small repeated width/border shift). Report the viewport, trigger, shift value, affected element, pixel movement and coverage. Record before/after screenshots or video when they establish the finding. See the [layout regression example](../../../evals/caliper-design/motion-layout.md) and [CLS measurement guidance](https://web.dev/articles/cls).
 
 ## 4. Mobile-Native Web Checklist
 
@@ -97,10 +99,7 @@ Real regressions caught in production apps — check these automatically on comp
 
 ## 6. Continuous Reinforcement Loop (Taste & Mistake Memory)
 
-Make every session smarter than the last — never leave a recurring correction in chat history only:
+Record lessons that will help on the next relevant screen:
 1. **Before editing:** Read `.caliper/DESIGN.md` (fallback: root `DESIGN.md`; copy starter from [`../templates/DESIGN.md`](../templates/DESIGN.md) into `.caliper/DESIGN.md` if missing).
-2. **After any correction or caught bug:** Generalize it beyond the single screen, identify the *why*, and immediately add one concise entry under `Learned Design Rules` in `.caliper/DESIGN.md`:
-   - `[YYYY-MM-DD] Short rule`
-   - `Why: <what broke or user taste preference>`
-   - `Do instead: <exact repeatable action>`
-3. **Stay lean:** Priority-sort, cap at **10 rules per category**, prune superseded rules, and promote repeated mechanical rules into a lint check or shared component token.
+2. **After a design correction or verified regression:** Use [Design corrections](./references/design-corrections.md) to decide whether to narrow an existing rule, add a project rule, propose a check, or leave the correction scoped to one screen. Distinguish verified behavior from a user preference.
+3. **Stay lean:** Priority-sort, cap at **10 rules per category**, and prune superseded rules. Preserve the evidence and reason with each retained rule.

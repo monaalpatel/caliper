@@ -246,6 +246,8 @@ Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/
 
 ## CLI Checkers
 
+The [Notes browser evaluation](evals/caliper-design/motion-layout.md) exercises Caliper's motion interruption and layout-shift checks. Its [design contract](evals/caliper-design/DESIGN.md) shows how to keep a measured correction as a project rule with a rerunnable check.
+
 ### `check_hig.py` (WCAG & HIG)
 
 [`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py) checks WCAG text contrast and platform target measurements with Python 3. Use the [platform audit guide](skills/caliper-design/caliper-audit/references/platform-audit.md) for scope and source-backed findings. Exit `0` means the measured checks passed, `1` flags a missed threshold, and `2` indicates invalid input.

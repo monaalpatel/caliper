@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes workspace</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 24px; font: 1rem/1.5 system-ui; background: Canvas; color: CanvasText; }
+  main { max-inline-size: 34rem; margin: 0 auto; }
+  label, textarea { display: block; }
+  textarea { box-sizing: border-box; inline-size: 100%; font: inherit; }
+  button { min-block-size: 44px; font: inherit; }
+  .toolbar { position: relative; }
+  .status { margin: 8px 0; }
+  [data-variant="updated"] .status { min-block-size: 1.5em; }
+  #shortcuts {
+    position: absolute;
+    inset: calc(100% + 4px) auto auto 0;
+    z-index: 1;
+    padding: 16px;
+    border: 1px solid GrayText;
+    background: Canvas;
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+  }
+  #shortcuts[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  [data-variant="updated"] #shortcuts { transition: opacity 240ms, transform 240ms; }
+  [data-variant="baseline"] #shortcuts[data-open="true"] { animation: enter 240ms both; }
+  [data-variant="baseline"] #shortcuts[data-open="false"] { animation: exit 240ms both; }
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes exit {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-16px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-variant] #shortcuts[data-open] { transition: none; animation: none; }
+  }
+</style>
+<main data-variant="__VARIANT__">
+  <h1>Notes</h1>
+  <p id="workspace-status" class="status" role="status"></p>
+  <div class="toolbar">
+    <button id="toggle-shortcuts" aria-expanded="false" aria-controls="shortcuts">Keyboard shortcuts</button>
+    <aside id="shortcuts" aria-label="Keyboard shortcuts" inert>
+      <p>Press Escape to close this panel.</p>
+      <button id="close-shortcuts">Close shortcuts</button>
+    </aside>
+  </div>
+  <form>
+    <label for="note">Note</label>
+    <textarea id="note" rows="3" required></textarea>
+    <button type="submit">Save note</button>
+  </form>
+  <p id="save-status" class="status" role="status"></p>
+  <button id="recent-notes">Show recent notes</button>
+  <ul id="recent" hidden></ul>
+</main>
+<script>
+  const panel = document.querySelector('#shortcuts');
+  const trigger = document.querySelector('#toggle-shortcuts');
+  const saveStatus = document.querySelector('#save-status');
+  const recent = document.querySelector('#recent');
+  let savedNotes = [];
+
+  function setOpen(open) {
+    if (!open && panel.contains(document.activeElement)) trigger.focus();
+    panel.inert = !open;
+    panel.dataset.open = String(open);
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+
+  trigger.addEventListener('click', () => setOpen(panel.inert));
+  document.querySelector('#close-shortcuts').addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.inert) setOpen(false);
+  });
+
+  fetch('/workspace').then(response => response.json()).then(data => {
+    document.querySelector('#workspace-status').textContent = data.status;
+  });
+  document.querySelector('form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const response = await fetch('/notes', { method: 'POST', body: document.querySelector('#note').value });
+    savedNotes = await response.json();
+    saveStatus.textContent = response.ok ? 'Note saved' : 'Save failed';
+  });
+  document.querySelector('#recent-notes').addEventListener('click', () => {
+    recent.replaceChildren(...savedNotes.map(note => {
+      const item = document.createElement('li');
+      item.textContent = note;
+      return item;
+    }));
+    recent.hidden = !recent.hidden;
+  });
+</script>

@@ -32,6 +32,10 @@ Its **design-engineering principles and synthesized documentation** build on pub
   - License: [MIT](https://github.com/dickwu/apple-design-skill/blob/1a49b22/LICENSE)
   - Influence / changes made: The [review workflow, 5-lens severity order, code-audit checks, and cross-platform mapping](https://github.com/dickwu/apple-design-skill/tree/1a49b22) informed Caliper's original platform audit process and finding format. The [upstream notice](https://github.com/dickwu/apple-design-skill/blob/1a49b22/NOTICE.md) distinguishes original MIT material from Apple's HIG text; Caliper links directly to Apple's guidance and uses original summaries.
 
+- **`emilkowalski/skills`** — Copyright (c) 2026 Emil Kowalski
+  - License: [MIT](https://github.com/emilkowalski/skills/blob/3ee2f06/LICENSE)
+  - Influence / changes made: The [skills snapshot](https://github.com/emilkowalski/skills/tree/3ee2f06) (`improve-animations`, `fix-layout-shift`, `learn-taste`) informed Caliper's original motion-reversal checks, before/after layout-shift measurement, and 5-signal design correction workflow.
+
 ## Apache-2.0-Licensed Influences
 
 - **`goose`** — Copyright 2024 Block, Inc.

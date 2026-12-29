@@ -1,0 +1,10 @@
+# Design Corrections
+
+Use this review after a UI audit, a design decision or a user correction. Work from the correction, the diff, or a reproducible finding available in the task.
+
+1. **Capture the evidence across all five signals.** Look for explicit corrections, silent user edits (e.g. changing `duration: 400` to `200`), repeated nudges, reverts/rejections, and confirmed non-obvious choices. Note what changed, the affected component or state, and the user's exact words or diff. Mark the reason as observed, user-confirmed, or *inferred* — **never invent a `Why:`**; keep inferred reasons as proposals until the user confirms them.
+2. **Choose the scope.** Ask whether a fresh agent building a *different* component in this repo would make the same mistake. Keep one-off copy and page direction with that page. If an existing rule says the same thing, tighten it with a concrete value/token or make it executable instead of duplicating it. If a candidate conflicts with existing guidance, cite both and let the user resolve it before writing.
+3. **Choose the enforcement.** For a recurring mechanical failure, make the shared component, token, lint, or regression test enforce the invariant when practical. Keep a short reason and link in the design contract. For judgment-dependent lessons, name the class of component, condition, and concrete value/behavior in plain language — self-test that a fresh agent who wasn't in this chat produces the right result from the rule alone.
+4. **Record the accepted rule.** Use the **Learned Design Rules** section of the project's design contract. Follow project write permissions. Store the date, reason and action with a concise evidence pointer (or user quote). Keep project preferences project-scoped. In a read-only review, return proposed edits and checks in the report.
+
+A useful rule lets someone reproduce the decision without the conversation. A regression needs a test that detects the original failure and accepts the correction. For a worked example of both, see the [Notes fixture contract](../../../../evals/caliper-design/DESIGN.md).

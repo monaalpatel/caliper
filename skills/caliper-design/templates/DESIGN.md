@@ -1,6 +1,6 @@
 # DESIGN.md — Project Design Contract & Learned Rules
 
-> Store this 1-page contract at **`.caliper/DESIGN.md`** (keeps the repository root clean). Agents read it **before** editing UI and update **Learned Design Rules** immediately whenever a real design correction, visual bug, or user preference surfaces.
+> Store this short contract at **`.caliper/DESIGN.md`**. Read it before editing UI and use **Learned Design Rules** for verified, reusable lessons and confirmed project preferences.
 
 ## 1. Product Direction
 
@@ -46,7 +46,7 @@ Keep this section brief. If the product already has a voice guide or term base, 
 
 ## 4. Learned Design Rules (Reinforcement Loop)
 
-> **Curation rules:** Max **10** active rules per category, priority-sorted (highest impact first). Never log one-off typos. Every rule records **Date**, **Why**, and **Do instead**. Prune superseded rules when updating.
+> **Curation rules:** Max **10** active rules per category, highest impact first. Record the date, why, and repeatable action, with an evidence or regression link where available. Merge duplicate rules and leave unconfirmed preferences as proposals.
 
 ### Visual & Layout
 - **[YYYY-MM-DD] Short rule**
