@@ -153,6 +153,7 @@ your-project/
 | **Check an invariant** | `Model-check whether a retry can create a duplicate, then replay any counterexample.` | `verify` → `spec` for a chart |
 | **Security review** | `Review this change with caliper-secure-code and caliper-crypto for OWASP & Rust traps.` | `secure-code` + `crypto` |
 | **Threat model** | `Run STRIDE threat modeling with caliper-threat and update .caliper/SECURITY.md.` | `threat` |
+| **Pre-push guard** | `Run caliper-overwatch with check_prepush.py before pushing or opening a PR.` | `overwatch` |
 | **Pre-prod Ship Gate** | `Run caliper-preprod with check_security.py before deploying this repo.` | `preprod` |
 
 For repeatable release reviews, use the [release review recipe](skills/caliper-security/caliper-preprod/recipes/RELEASE-REVIEW.md). It evaluates a release evidence ledger locally and includes an optional Goose adapter for structured summaries.
@@ -198,6 +199,7 @@ All defensive security modules live inside [`skills/caliper-security/`](skills/c
 | **[`caliper-threat`](skills/caliper-security/caliper-threat/SKILL.md)** | STRIDE, attack trees, allowlisted privacy-safe audit logs, auth/RBAC/session fixation/refresh rotation, multi-tenant authorization regression checks (incl. status/replay routes), **AI/LLM & agent security (OWASP LLM / MITRE ATLAS)**, compliance pointers (`SOC 2`/`ISO 27001`/`PCI`/`GDPR`), and postmortem loops. |
 | **[`caliper-pentest`](skills/caliper-security/caliper-pentest/SKILL.md)** | Explicit authorization/safety gates, authorized Strix & Shannon API/web/white-box workflows, severity triage, root-cause patching, and PoC re-verification loops. |
 | **[`caliper-hardening`](skills/caliper-security/caliper-hardening/SKILL.md)** | Headers/CSP/cookies/WebView/mobile, CI SHA-pinning/OIDC/SBOM, **SLSA v1.2 provenance**, credential rotation, **Kubernetes PodSecurity/NetworkPolicy & STRICT mTLS**, Counter-REA/BLA defensive weave, and Rust release hardening (`clippy`, `cargo audit`/`deny`, fuzzing). |
+| **[`caliper-overwatch`](skills/caliper-security/caliper-overwatch/SKILL.md)** | Full-stack pre-push guard intercepting `git push`/PR/merge across outgoing diffs and full repo (`--all`): blocked secret/key/DB files, conflict markers, large binaries, debug breakpoints, `check_security.py`, missing-test warnings, and [`check_prepush.py`](skills/caliper-security/caliper-overwatch/check_prepush.py). |
 | **[`caliper-preprod`](skills/caliper-security/caliper-preprod/SKILL.md)** | Deploy-intercepting 8-category Ship Gate (`SEC`, `DB`, `CODE`, `DEP`, `AI`, `DEPLOY`, `FE`, `OBS`) with single verdict policy (`PASS` / `INCOMPLETE` / `BLOCKED`), linked `caliper-audit`/`caliper-verify` evidence, and [`check_security.py`](skills/caliper-security/caliper-preprod/check_security.py). |
 
 ---

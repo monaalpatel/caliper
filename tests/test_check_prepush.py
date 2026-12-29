@@ -1,0 +1,123 @@
+"""Unit tests for the zero-dependency caliper-overwatch pre-push guard."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "skills" / "caliper-security" / "caliper-overwatch" / "check_prepush.py"
+
+
+def _git(repo: Path, *args: str) -> None:
+    proc = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr or proc.stdout}")
+
+
+def _init_repo(repo: Path) -> None:
+    _git(repo, "init", "-b", "main")
+    _git(repo, "config", "user.name", "Test User")
+    _git(repo, "config", "user.email", "test@example.com")
+    (repo / "README.md").write_text("# Demo\n", encoding="utf-8")
+    _git(repo, "add", "README.md")
+    _git(repo, "commit", "-m", "initial")
+
+
+def _run_overwatch(repo: Path, *args: str) -> tuple[int, dict]:
+    proc = subprocess.run(
+        [sys.executable, str(SCRIPT), str(repo), *args, "--json"],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    payload = json.loads(proc.stdout) if proc.stdout.strip() else {}
+    return proc.returncode, payload
+
+
+class CheckPrepushTests(unittest.TestCase):
+    def test_clean_docs_change_passes_without_test_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "NOTES.md").write_text("Updated documentation.\n", encoding="utf-8")
+            code, report = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code, 0)
+            self.assertEqual(report["verdict"], "PASS")
+            self.assertEqual(report["blocking_count"], 0)
+            self.assertEqual(report["notes"], [])
+
+    def test_sensitive_env_file_blocks_push(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / ".env").write_text("SECRET_TOKEN=example\n", encoding="utf-8")
+            code, report = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code, 1)
+            self.assertEqual(report["verdict"], "BLOCKED")
+            rules = {f["rule"] for f in report["findings"]}
+            self.assertIn("OW-SECRET-FILE", rules)
+
+    def test_conflict_marker_blocks_push(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "app.py").write_text("<<<<<<< HEAD\nx = 1\n=======\nx = 2\n>>>>>>> feat\n", encoding="utf-8")
+            code, report = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code, 1)
+            self.assertEqual(report["verdict"], "BLOCKED")
+            rules = {f["rule"] for f in report["findings"]}
+            self.assertIn("OW-CONFLICT-MARKER", rules)
+
+    def test_debug_breakpoint_caught_in_strict_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "app.py").write_text("def run():\n    breakpoint()\n", encoding="utf-8")
+            code_default, report_default = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code_default, 0)
+            self.assertTrue(any(f["rule"] == "OW-DEBUG-BREAKPOINT" for f in report_default["findings"]))
+            self.assertTrue(any("no matching test updates" in n for n in report_default["notes"]))
+
+            code_strict, report_strict = _run_overwatch(repo, "--base", "main", "--fail-on", "medium")
+            self.assertEqual(code_strict, 1)
+            self.assertEqual(report_strict["verdict"], "BLOCKED")
+
+    def test_all_scope_catches_committed_sensitive_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "id_rsa").write_text("placeholder\n", encoding="utf-8")
+            _git(repo, "add", "id_rsa")
+            _git(repo, "commit", "-m", "oops key")
+            code, report = _run_overwatch(repo, "--all")
+            self.assertEqual(code, 1)
+            self.assertEqual(report["scope"], "all")
+            self.assertTrue(any(f["rule"] == "OW-KEY-FILE" for f in report["findings"]))
+
+    def test_invalid_flag_like_base_ref_exits_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(repo), "--base=-not-a-ref", "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("Invalid base ref", proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
