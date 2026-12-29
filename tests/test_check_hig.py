@@ -51,6 +51,59 @@ class TestCheckHig(unittest.TestCase):
         self.assertFalse(check_hig.check_target(43.9, 44))
         self.assertFalse(check_hig.check_target(44, 32))
 
+    def test_apple_profiles_distinguish_default_and_minimum_sizes(self) -> None:
+        for platform, target, minimum in (
+            ("ios", 44, 28), ("ipados", 44, 28), ("macos", 28, 20),
+            ("watchos", 44, 28), ("tvos", 66, 56), ("visionos", 60, 28),
+        ):
+            with self.subTest(platform=platform):
+                measured = check_hig.measure_target(target, target, platform)
+                self.assertEqual((measured["target"], measured["minimum"]), (target, minimum))
+                self.assertEqual(measured["unit"], "pt")
+                self.assertTrue(measured["pass"])
+                self.assertEqual(check_hig.measure_target(target, minimum, platform)["classification"],
+                                 "below-target")
+                self.assertEqual(check_hig.measure_target(minimum - 0.1, target, platform)["classification"],
+                                 "below-minimum")
+
+    def test_explicit_platform_cli_uses_the_selected_source_and_units(self) -> None:
+        for platform, code, unit in (("macos", 0, "pt"), ("ios", 1, "pt"), ("web", 1, "CSS px")):
+            with self.subTest(platform=platform):
+                result = subprocess.run(
+                    [sys.executable, str(CHECKER), "target", "32", "32", "--platform", platform],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode, code)
+                row = json.loads(result.stdout)
+                self.assertEqual(row["classification"], "meets-target" if code == 0 else "below-target")
+                self.assertEqual(row["unit"], unit)
+                self.assertIn("w3.org" if platform == "web" else "developer.apple.com", row["source"])
+                if platform == "web":
+                    self.assertIsNone(row["minimum"])
+
+    def test_details_keep_passes_and_failures_and_reject_unknown_platform(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            batch = Path(directory) / "platforms.json"
+            checks = [
+                {"type": "target", "name": "Save", "w": 32, "h": 32, "platform": "macos"},
+                {"type": "target", "name": "Save", "w": 32, "h": 32, "platform": "ios"},
+                {"type": "contrast", "name": "Label", "fg": "#000", "bg": "#fff"},
+            ]
+            command = [sys.executable, str(CHECKER), "batch", str(batch), "--details"]
+            batch.write_text(json.dumps({"checks": checks}), encoding="utf-8")
+            report = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(report.returncode, 1)
+            rows = json.loads(report.stdout)["results"]
+            self.assertEqual([row["pass"] for row in rows], [True, False, True])
+            self.assertTrue(all(row["source"].startswith("https://") for row in rows))
+
+            checks[0]["platform"] = "unknown"
+            batch.write_text(json.dumps({"checks": checks}), encoding="utf-8")
+            report = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(report.returncode, 2)
+            self.assertEqual(report.stdout, "")
+            self.assertIn("Unknown target platform", report.stderr)
+
     def test_batch_requires_a_nonempty_checks_array(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             batch_path = Path(directory) / "audit.json"

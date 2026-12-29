@@ -28,6 +28,10 @@ Its **design-engineering principles and synthesized documentation** build on pub
   - License: [MIT](https://github.com/content-designer/ux-writing-skill/blob/4fe50e7/LICENSE)
   - Influence / changes made: The [UX writing references](https://github.com/content-designer/ux-writing-skill/tree/4fe50e7/references) informed Caliper's original product voice chart, four-pass editing order, situation-based tone guidance, accessibility/localization copy checks, and review of copy across a full flow.
 
+- **`apple-design-skill`** — Copyright (c) 2026 Peilin Wu
+  - License: [MIT](https://github.com/dickwu/apple-design-skill/blob/1a49b22/LICENSE)
+  - Influence / changes made: The [review workflow, 5-lens severity order, code-audit checks, and cross-platform mapping](https://github.com/dickwu/apple-design-skill/tree/1a49b22) informed Caliper's original platform audit process and finding format. The [upstream notice](https://github.com/dickwu/apple-design-skill/blob/1a49b22/NOTICE.md) distinguishes original MIT material from Apple's HIG text; Caliper links directly to Apple's guidance and uses original summaries.
+
 ## Apache-2.0-Licensed Influences
 
 - **`goose`** — Copyright 2024 Block, Inc.

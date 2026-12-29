@@ -1,6 +1,6 @@
 # Caliper Verify Evaluation
 
-See also the [save flow copy evaluation](save-copy.md), the [backend routing cases](routing.md), the [checked save and retry model](model/README.md), and the [delayed AI result evaluation](delayed-results.md).
+See also the [save flow copy evaluation](save-copy.md), the [rendered platform audit](save-hig.md), the [backend routing cases](routing.md), the [checked save and retry model](model/README.md), and the [delayed AI result evaluation](delayed-results.md).
 
 Use the same fixture and tasks for each skill revision. The browser runner checks what the fixture actually did. It records the skill file hash for provenance. A separate skill comparison requires someone to follow each version's guidance and submit the resulting evidence. Passing the fixture alone gives no evidence about skill triggering or model quality.
 

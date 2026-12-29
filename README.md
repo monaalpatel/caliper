@@ -248,23 +248,22 @@ Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/
 
 ### `check_hig.py` (WCAG & HIG)
 
-[`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py) is a zero-dependency Python 3 tool for measurable WCAG contrast and HIG touch-target verification. Exits `0` on pass, `1` on any failure.
+[`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py) checks WCAG text contrast and platform target measurements with Python 3. Use the [platform audit guide](skills/caliper-design/caliper-audit/references/platform-audit.md) for scope and source-backed findings. Exit `0` means the measured checks passed, `1` flags a missed threshold, and `2` indicates invalid input.
 
 ```bash
 # Normal text contrast (WCAG AA >= 4.5:1)
 python3 skills/caliper-design/caliper-audit/check_hig.py contrast "#0D6E67" "#FAF8F5"
 # Contrast Ratio: 5.75:1 (min 4.5:1) [PASS]
 
-# Large text / UI icons (>= 3.0:1)
+# Large text (>= 3.0:1)
 python3 skills/caliper-design/caliper-audit/check_hig.py contrast "#D4534A" "#FAF8F5" --large
 # Contrast Ratio: 3.86:1 (min 3.0:1) [PASS]
 
-# Touch target (HIG >= 44x44)
-python3 skills/caliper-design/caliper-audit/check_hig.py target 32 32
-# Tap Target: 32x32 (min 44x44) [FAIL]
+# Native macOS target, measured in points
+python3 skills/caliper-design/caliper-audit/check_hig.py target 32 32 --platform macos
 
 # Batch scorecard (starts at 100, -10 per violation)
-python3 skills/caliper-design/caliper-audit/check_hig.py batch audit.json
+python3 skills/caliper-design/caliper-audit/check_hig.py batch audit.json --details
 ```
 
 <details>
@@ -275,7 +274,7 @@ python3 skills/caliper-design/caliper-audit/check_hig.py batch audit.json
   "checks": [
     { "type": "contrast", "name": "body-light", "fg": "#111318", "bg": "#FFFFFF" },
     { "type": "contrast", "name": "heading-large", "fg": "#4B5563", "bg": "#FFFFFF", "large": true },
-    { "type": "target", "name": "primary-cta", "w": 160, "h": 44 }
+    { "type": "target", "name": "primary-cta", "w": 160, "h": 44, "platform": "web" }
   ]
 }
 ```

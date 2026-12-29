@@ -1,22 +1,25 @@
 ---
 name: caliper-audit
-description: Stress-test and audit UI for accessibility, visual regressions, resilience, layout stability, and mobile-native polish. Use for keyboard and screen-reader testing, screenshot baselines, worst-case data, CLS, contrast and tap targets, mobile polish, or recording design corrections.
+description: Audit interfaces for platform-specific Apple HIG guidance, accessibility, visual regression, and layout resilience. Use for iOS, iPadOS, macOS or other Apple-platform reviews, source-backed findings, contrast and target measurements, keyboard and screen-reader checks, and layout shift.
 ---
 
 # Caliper Audit
 
 Catch the bugs demos and fast laptops hide — before users hit them.
 
+For an Apple-platform or cross-platform review, load the [platform audit and evidence workflow](./references/platform-audit.md). Select the intended OS, UI framework and input modes before applying checks. On the web, use CSS measurements and the relevant web criteria. Record where Apple guidance informs a design judgment.
+
 ## 1. HIG Contrast, Target & Accessibility Scorecard
 
 Run exact checks whenever auditing a screen (or compute programmatically):
 - **Normal text contrast:** `>= 4.5:1` (WCAG AA). **Large text** (>= 24px or bold >= 19px) & essential UI icons/borders: `>= 3:1`.
   - Classic trap: `#8E8E93` on `#FFFFFF` is only `3.26:1` (fails normal text — use `#6E6E73` or darker).
-- **Touch / hit targets:** Use Caliper's `44×44` target for interactive controls (points on Apple platforms, CSS pixels on the web). Expand the hit area with padding when needed. For a web WCAG 2.2 AA audit, assess [2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) separately. Its `24×24` CSS pixel criterion includes exceptions such as sufficient spacing.
+- **Touch / hit targets:** Measure the interactive region. Use the selected Apple platform's default size and published minimum, in platform points. For touch web UI, Caliper targets `44×44` CSS px. Assess [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) separately with its `24×24` CSS px criterion and exceptions.
 - **Dynamic backgrounds:** Re-test contrast over translucent chrome against the **busiest** region beneath it and with `prefers-reduced-transparency: reduce`.
 - **Keyboard & screen readers (WCAG 2.2 A/AA — Scan → Fix → Verify):** Never use clickable `<div onClick>` — use native `<button>`/`<a>`. Every `<img>` needs meaningful `alt` (or `alt=""` if decorative). Every icon-only control has an accessible name, focus order matches visual order, `focus-visible` ring is clear, dialogs trap and restore focus on Escape, and real forms link `<label htmlFor>` to inputs. Classify findings as **Critical** (blocks access / ship-blocker), **Major** (significant barrier), or **Minor** (friction).
 - **Visual-proof posture:** Assume a UI fix has **not** succeeded until confirmed on rendered pixels (screenshots across desktop/mobile, light/dark, and empty/loading/error/focus/disabled states) — code review alone misses clipped labels, broken contrast over glass, and awkward alignment.
 - **Scorecard rubric:** Start at `100` after running at least one check and subtract `10` per measurable failure. Use the score to prioritize fixes and record the actual violations. Tag each finding as **verified in code/tool** or **needs device test**. Run [`./check_hig.py`](./check_hig.py) (`contrast`, `target`, or `batch audit.json`) for the measured checks. Batch input requires a nonempty `checks` array.
+- **Source-backed results:** Use `target W H --platform <profile>` for platform measurements or `batch audit.json --details` for a per-check record. Review the observed behavior, rule and scope together. A measured geometry or contrast result covers that check only.
 
 ### Accessibility Verification
 

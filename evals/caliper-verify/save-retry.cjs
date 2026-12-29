@@ -9,6 +9,15 @@ const { chromium } = require('playwright-core');
 
 const pageHtml = `<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Save a note</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  body { background: Canvas; color: CanvasText; font: 1rem system-ui; }
+  form, label { display: flex; align-items: center; gap: 8px; }
+  form { flex-wrap: wrap; }
+  input, button { box-sizing: border-box; font: inherit; min-inline-size: 44px; min-block-size: 44px; }
+  input { max-inline-size: 65vw; }
+</style>
 <form><label>Note <input name="note" required></label><button>Save note</button></form>
 <p role="status"></p>
 <script>
@@ -110,7 +119,54 @@ function createFixture(database, scenario, attempts, responseGates) {
   });
 }
 
-async function runCase(browser, testCase, evidenceDir) {
+async function captureHigChecks(page, state, targetLabel, evidenceDir, checks) {
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    const items = await page.evaluate(({ state, targetLabel, colorScheme }) => {
+      function hex(color) {
+        const channels = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color);
+        if (!channels) throw new Error(`Expected an opaque RGB color, got ${color}`);
+        return '#' + channels.slice(1).map(value => Number(value).toString(16).padStart(2, '0')).join('');
+      }
+      function background(element) {
+        for (let node = element; node; node = node.parentElement) {
+          const color = getComputedStyle(node).backgroundColor;
+          if (color !== 'rgba(0, 0, 0, 0)') return hex(color);
+        }
+        const sample = document.createElement('span');
+        sample.style.backgroundColor = 'Canvas';
+        document.body.append(sample);
+        const canvas = hex(getComputedStyle(sample).backgroundColor);
+        sample.remove();
+        return canvas;
+      }
+
+      const checks = [];
+      for (const [selector, label] of [['input', 'Note field'], ['button', targetLabel]]) {
+        const element = document.querySelector(selector);
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const name = `${colorScheme} ${state} ${label}`;
+        const points = [[x + 1, y + 1], [x + width - 1, y + height - 1], [x + width / 2, y + height / 2]];
+        if (!points.every(([px, py]) => element.contains(document.elementFromPoint(px, py)))) {
+          throw new Error(`Hit samples for ${name} do not match its rendered box`);
+        }
+        checks.push({ type: 'target', name, w: width, h: height, platform: 'web' });
+        checks.push({ type: 'contrast', name, fg: hex(getComputedStyle(element).color), bg: background(element) });
+      }
+      const status = document.querySelector('[role=status]');
+      if (status.textContent) {
+        checks.push({ type: 'contrast', name: `${colorScheme} ${state} status`,
+          fg: hex(getComputedStyle(status).color), bg: background(status) });
+      }
+      return checks;
+    }, { state, targetLabel, colorScheme });
+    checks.push(...items);
+    await page.screenshot({ path: join(evidenceDir, `hig-${state}-${colorScheme}.png`) });
+  }
+  await page.emulateMedia({ colorScheme: null });
+}
+
+async function runCase(browser, testCase, evidenceDir, higChecks) {
   const scratch = await mkdtemp(join(tmpdir(), 'caliper-save-retry-'));
   const databasePath = join(scratch, 'notes.db');
   const note = 'Retry this note';
@@ -128,7 +184,7 @@ async function runCase(browser, testCase, evidenceDir) {
       server.once('error', reject);
       server.listen(0, '127.0.0.1', ready);
     });
-    context = await browser.newContext();
+    context = await browser.newContext(higChecks ? { viewport: { width: 390, height: 844 }, hasTouch: true } : {});
     const page = await context.newPage();
     page.setDefaultTimeout(5000);
     const response = await page.goto(`http://127.0.0.1:${server.address().port}/`, { timeout: 5000 });
@@ -142,6 +198,7 @@ async function runCase(browser, testCase, evidenceDir) {
     assert.deepEqual(readRows(databasePath), []);
 
     await field.fill(note);
+    if (higChecks) await captureHigChecks(page, 'ready', 'Save note', evidenceDir, higChecks);
     await field.press('Tab');
     assert.equal(await button.evaluate(node => document.activeElement === node), true);
     await page.keyboard.press('Enter');
@@ -161,6 +218,7 @@ async function runCase(browser, testCase, evidenceDir) {
     assert.equal(attempts.length, 1);
     const rowsAfterFailure = readRows(databasePath);
     assert.deepEqual(rowsAfterFailure, Array(testCase.rowsAfterFailure).fill(note));
+    if (higChecks) await captureHigChecks(page, 'error', 'Retry save', evidenceDir, higChecks);
     await page.screenshot({ path: join(evidenceDir, `${testCase.name}-failed.png`) });
 
     if (uncertain) {
@@ -228,12 +286,15 @@ async function runCase(browser, testCase, evidenceDir) {
 }
 
 async function main() {
-  const [skillPath, outputPath] = process.argv.slice(2);
-  if (!skillPath || !outputPath) throw new Error('Usage: node save-retry.cjs <skill.md> <new-evidence-directory>');
+  const [skillPath, outputPath, option] = process.argv.slice(2);
+  if (!skillPath || !outputPath || (option && option !== '--capture-hig')) {
+    throw new Error('Usage: node save-retry.cjs <skill.md> <new-evidence-directory> [--capture-hig]');
+  }
   const skill = await readFile(skillPath);
   const evidenceDir = resolve(outputPath);
   await mkdir(evidenceDir);
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  const higChecks = option === '--capture-hig' ? [] : null;
   const report = {
     method: 'Browser fixture run with operator-selected skill revision, not a model evaluation',
     skillSha256: createHash('sha256').update(skill).digest('hex'),
@@ -244,7 +305,8 @@ async function main() {
   try {
     for (const testCase of cases) {
       try {
-        report.cases.push(await runCase(browser, testCase, evidenceDir));
+        report.cases.push(await runCase(browser, testCase, evidenceDir,
+          testCase.name === 'before-commit' ? higChecks : null));
       } catch (error) {
         report.cases.push({ case: testCase.name, verdict: 'FAIL', error: error.message });
         process.exitCode = 1;
@@ -254,6 +316,7 @@ async function main() {
     await browser.close();
     const output = JSON.stringify(report, null, 2) + '\n';
     await writeFile(join(evidenceDir, 'results.json'), output);
+    if (higChecks) await writeFile(join(evidenceDir, 'hig-checks.json'), JSON.stringify({ checks: higChecks }, null, 2));
     process.stdout.write(output);
   }
 }
