@@ -55,3 +55,7 @@ Report clearly:
 - **Linked Design & Backend evidence** (`caliper-audit` accessibility/visual checks + `caliper-verify` compatibility/migration/durability checks where applicable)
 - **Manual / unverified items** (e.g., prod env vars, physical device/USB tests, `cargo audit` if `rustc` unavailable)
 - **Final verdict:** `SHIP GATE: PASS`, `SHIP GATE: INCOMPLETE — <gaps>`, or `SHIP GATE: BLOCKED — <numbers/items>`
+
+## 5. Repeatable Release Review
+
+Use the [release review recipe](./recipes/RELEASE-REVIEW.md) to record check results for an exact revision or artifact and produce a repeatable JSON verdict. The optional Goose adapter summarizes that report. Use the machine verdict and exit status for automation.

@@ -1,6 +1,6 @@
 ---
 name: caliper-motion
-description: Design, build, choreograph, optimize, audit, or remove web animations and gesture-driven interactions. Enforces Apple fluid-interface springs, 120fps compositor-only properties, interruptibility, reduced-motion, and frequency gates. Use for transitions, modals, drawers, sheets, drags, staggers, janky animations, or motion reviews.
+description: Design and audit web motion, gestures and transitions. Use for modals, drawers, popovers, interrupted or restarted animations, stale completion effects, reduced motion, and live reversal and performance checks.
 ---
 
 # Caliper Motion
@@ -64,6 +64,12 @@ Default to **critically damped** (no overshoot). Reserve slight bounce (`bounce:
 - **Velocity handoff & momentum:** Track recent pointer deltas + timestamps. On release, pass release velocity into the spring (or normalize `gestureVelocity / remainingDistance` if the API expects relative velocity). Decompose 2D drags into independent X and Y springs.
 - **Rubber-banding at limits:** Attenuate drag past boundaries non-linearly instead of hard-clamping.
 - **Prevent scroll hijack:** Set `touch-action: pan-y` on horizontal carousels and `touch-action: none` only on dedicated drag handles.
+
+### Verify Interruptions Live
+
+1. Name the user action and the intended state. Change semantic state on input (never disable the trigger or block clicks with `isAnimating` guards). For interactive motion, prefer a reversible transition or the existing library's live values over restarting fixed keyframes, and set `pointer-events: none` immediately on closing overlays so clicks pass through. If a completion handler controls cleanup, cancel or invalidate it on every new intent.
+2. Interrupt both directions at early and late progress (about 30% and 70%). Drive the actual control. Sample computed position and opacity immediately around the reversal. Repeat at normal speed and try several rapid toggles. Check that the latest input wins and that closed content releases focus and hit-testing when appropriate.
+3. Test Escape and focus return for dismissible overlays, pointer re-grab and velocity transfer for draggable controls, and reduced-motion behavior. Separate sampled continuity from hardware timing and gesture results. Keep the exact interaction, observed jump or final state, and a rerun command. See the [interactive Notes evaluation](../../../evals/caliper-design/motion-layout.md).
 
 ## 6. Performance Diagnostic Table
 

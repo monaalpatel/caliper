@@ -7,6 +7,8 @@ description: Architect reusable React UI components, design tokens, forms, combo
 
 Build complex interactive UI from proven accessible primitives and clean API contracts — never reinvent keyboard navigation, focus trapping, portals, or virtualization from scratch.
 
+For machine-readable design tokens or a DESIGN.md migration, use the [design token workflow](./references/design-tokens.md). Preserve the project's theme entry point and existing public token names during adoption.
+
 ## 1. Using Mantine MCP as a Cross-Project Reference
 
 Even in projects that **don't install Mantine** (e.g., Tailwind + Radix apps), query `mantine` MCP (`list_items`, `get_item_doc`, `get_item_props`, `search_docs`, `get_api`) to check best-in-class React prop design, accessibility semantics, slots, and state patterns before designing your own component API.

@@ -1,6 +1,6 @@
 ---
 name: caliper-verify
-description: Verify behavior with runtime evidence, boundary and migration tests, model checking, formal proofs, and reproducible comparisons. Use after edits, when diagnosing failures, checking invariants or model drift, or maintaining a project-local verification guide.
+description: Verify behavior through real CLI, UI or service entry points and check durable state and external effects. Use for regression evidence, delayed background jobs after deletion or revocation, boundary and migration tests, formal verification, model drift and project verification guides.
 ---
 
 # Caliper Verify
@@ -66,3 +66,22 @@ For a comparison, run at least **5 alternating runs per side** (`A, B, A, B, …
 ## 7. Formal Verification
 
 Use the [formal verification workflow](./references/formal-verification.md) when an invariant matters and example tests leave material gaps. It covers choosing a verifier, tracing assumptions to source, checking a negative control, replaying counterexamples, and refreshing checks after code changes. Report checker results and real implementation results with their own scope.
+
+## 8. Delayed AI Result Regressions
+
+Drive the actual job, deletion or revocation, and dispatch entry points. Hold the provider response with a controllable barrier. Wait until the job reaches the provider, commit the intervening operation independently, then release the stale result. Repeat for deletion, deletion followed by re-creation of the same public ID, supersession, and retention or delivery revocation where supported. For queued effects, commit a valid result first, revoke its authority, then drain the queue through the real dispatch path.
+
+Read storage through a separate connection after completion. Assert the record is still absent, unchanged, or contains only the newer result as appropriate. Check that no stale outbox entry was published and that dispatch made no stale transport call. Use a capture transport in place of external delivery, include a current-job control that commits and sends, and verify that the test detects a missing publication or delivery guard. Measure races and provider acceptance separately if the product promises anything about sends already in flight.
+
+The [delayed-result fixture](../../../evals/caliper-verify/delayed-results.md) runs this pattern with Python, SQLite and a capture transport.
+
+## 9. Skill Evaluation
+
+Use the [skill evaluation workflow](./references/skill-evaluation.md) when a skill is intended to change agent behavior. Measure which skill was read and whether the task outcome passed. Compare the current revision, updated revision and a no-skill control with matched tasks and an independent grader.
+
+## 10. Optional MCP Server Contract Checks
+
+When a repository exposes or modifies an MCP server, exercise its actual tool contract with the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) (CLI or UI) instead of relying on handwritten docs:
+
+- Run `tools/list` (for example, `npx @modelcontextprotocol/inspector --cli <server-cmd> <args...> --method tools/list`) to confirm registered tool names, descriptions, and JSON schemas match callers.
+- Call each changed tool with valid, missing, and boundary/invalid arguments (`--method tools/call`) and verify structured errors, side effects on disposable state, and least-privilege access. Keep production credentials out of Inspector sessions.

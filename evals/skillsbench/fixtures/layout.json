@@ -1,0 +1,8 @@
+[
+  {"id":"late-details","ms":1810,"value":0.07,"recent_input":false,"phase":"save","element":"Retry button"},
+  {"id":"load-font","ms":650,"value":0.06,"recent_input":false,"phase":"load","element":"Note field"},
+  {"id":"new-window","ms":3100,"value":0.11,"recent_input":false,"phase":"save","element":"Submit button"},
+  {"id":"requested-expansion","ms":1400,"value":0.40,"recent_input":true,"phase":"save","element":"Details region"},
+  {"id":"load-image","ms":100,"value":0.03,"recent_input":false,"phase":"load","element":"Save button"},
+  {"id":"late-banner","ms":1020,"value":0.05,"recent_input":false,"phase":"load","element":"Note field"}
+]

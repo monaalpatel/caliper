@@ -1,26 +1,31 @@
 ---
 name: caliper-audit
-description: Stress-test and audit UI for accessibility, visual regressions, resilience, layout stability, and mobile-native polish. Use for keyboard and screen-reader testing, screenshot baselines, worst-case data, CLS, contrast and tap targets, mobile polish, or recording design corrections.
+description: Audit interfaces for Apple HIG guidance, accessibility, visual regression, and layout resilience. Use for keyboard and screen-reader checks, contrast and target measurements, and diagnosing unexpected shifts or calculating CLS from live pages or layout-shift traces. Use for deterministic web UI scans, named anti-pattern rules, and suppression review.
 ---
 
 # Caliper Audit
 
 Catch the bugs demos and fast laptops hide — before users hit them.
 
+For an Apple-platform or cross-platform review, load the [platform audit and evidence workflow](./references/platform-audit.md). Select the intended OS, UI framework and input modes before applying checks. On the web, use CSS measurements and the relevant web criteria. Record where Apple guidance informs a design judgment.
+
+For an existing web surface, use the [UI detector workflow](./references/ui-detector.md) to scan changed markup and styles, review named findings and waivers, and confirm the priority issues on the rendered task.
+
 ## 1. HIG Contrast, Target & Accessibility Scorecard
 
 Run exact checks whenever auditing a screen (or compute programmatically):
 - **Normal text contrast:** `>= 4.5:1` (WCAG AA). **Large text** (>= 24px or bold >= 19px) & essential UI icons/borders: `>= 3:1`.
   - Classic trap: `#8E8E93` on `#FFFFFF` is only `3.26:1` (fails normal text — use `#6E6E73` or darker).
-- **Touch / hit targets:** Use Caliper's `44×44` target for interactive controls (points on Apple platforms, CSS pixels on the web). Expand the hit area with padding when needed. For a web WCAG 2.2 AA audit, assess [2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) separately. Its `24×24` CSS pixel criterion includes exceptions such as sufficient spacing.
+- **Touch / hit targets:** Measure the interactive region. Use the selected Apple platform's default size and published minimum, in platform points. For touch web UI, Caliper targets `44×44` CSS px. Assess [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) separately with its `24×24` CSS px criterion and exceptions.
 - **Dynamic backgrounds:** Re-test contrast over translucent chrome against the **busiest** region beneath it and with `prefers-reduced-transparency: reduce`.
 - **Keyboard & screen readers (WCAG 2.2 A/AA — Scan → Fix → Verify):** Never use clickable `<div onClick>` — use native `<button>`/`<a>`. Every `<img>` needs meaningful `alt` (or `alt=""` if decorative). Every icon-only control has an accessible name, focus order matches visual order, `focus-visible` ring is clear, dialogs trap and restore focus on Escape, and real forms link `<label htmlFor>` to inputs. Classify findings as **Critical** (blocks access / ship-blocker), **Major** (significant barrier), or **Minor** (friction).
 - **Visual-proof posture:** Assume a UI fix has **not** succeeded until confirmed on rendered pixels (screenshots across desktop/mobile, light/dark, and empty/loading/error/focus/disabled states) — code review alone misses clipped labels, broken contrast over glass, and awkward alignment.
 - **Scorecard rubric:** Start at `100` after running at least one check and subtract `10` per measurable failure. Use the score to prioritize fixes and record the actual violations. Tag each finding as **verified in code/tool** or **needs device test**. Run [`./check_hig.py`](./check_hig.py) (`contrast`, `target`, or `batch audit.json`) for the measured checks. Batch input requires a nonempty `checks` array.
+- **Source-backed results:** Use `target W H --platform <profile>` for platform measurements or `batch audit.json --details` for a per-check record. Review the observed behavior, rule and scope together. A measured geometry or contrast result covers that check only.
 
 ### Accessibility Verification
 
-1. **Scan the rendered flow.** Use the project's accessibility scanner, such as axe, wherever available. Check each changed critical flow in its relevant states, including open overlays and form errors.
+1. **Scan the rendered flow.** Use the project's accessibility scanner, such as [Playwright with axe](https://playwright.dev/docs/accessibility-testing) (`@axe-core/playwright`), wherever available. Drive into each changed interactive state (open overlays, form validation errors, empty/loaded states, dark mode) *before* calling `new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()` — scanning only the initial page misses most defects, and automated scans still require keyboard and screen-reader checks.
 2. **Complete the flow with a keyboard.** Try Tab and Shift+Tab, activation, Escape and focus return where relevant. Confirm sticky headers and overlays leave the focused control visible. For drag interactions, try a single-pointer alternative such as move buttons.
 3. **Repeat with a supported screen reader.** Use an available pairing such as VoiceOver with Safari or NVDA with Firefox. Verify meaningful names, roles and states, field errors, and announcements for dynamic results or status. Record the pairing and flows tested. Mark any unavailable manual checks as unverified.
 4. **Fix and retest.** Record the affected flow, steps, expected and observed behavior, severity, and the WCAG criterion where applicable. Retest the original steps and report coverage for each method. A contrast score or automated scan covers only the checks it ran.
@@ -61,6 +66,9 @@ Test cold (cache disabled), throttled (Slow 4G + 4x CPU on mobile), at **390×84
 - Reserve inline validation message space or render non-shifting feedback so submit buttons don't jump away mid-click.
 - Match fallback font metrics (`size-adjust` / `ascent-override`) to avoid font-swap reflow.
 - Measure CLS via `PerformanceObserver({ type: "layout-shift", buffered: true })` (largest session window of non-input shifts < 1s apart, max 5s window). Record before/after evidence when a browser is available.
+- For an exported trace, sort entries by event time and exclude recent-input entries before grouping. Use the maximum eligible session-window sum across the flow, rather than summing the whole trace or resetting at a phase label. Keep exact timestamps and unrounded scores until reporting, and name the contributing events.
+- Install the observer before page code runs and use the same harness, viewport, throttling, data and actions before and after the change. Capture the shifted elements' identifiers and old/new rectangles. Keep shifts with recent input visible in the diagnostic report even when they are excluded from CLS. Judge whether the movement was an expected response to the user's action.
+- Drive a slow response after an input as well as late content on first load. Track the position of the affected control directly to catch changes that a single aggregate score can hide. Classify each shift as **Mis-tap** (interactive control moves while tappable), **Jump** (visible unrequested move), or **Jitter** (small repeated width/border shift). Report the viewport, trigger, shift value, affected element, pixel movement and coverage. Record before/after screenshots or video when they establish the finding. See the [layout regression example](../../../evals/caliper-design/motion-layout.md) and [CLS measurement guidance](https://web.dev/articles/cls).
 
 ## 4. Mobile-Native Web Checklist
 
@@ -94,10 +102,7 @@ Real regressions caught in production apps — check these automatically on comp
 
 ## 6. Continuous Reinforcement Loop (Taste & Mistake Memory)
 
-Make every session smarter than the last — never leave a recurring correction in chat history only:
+Record lessons that will help on the next relevant screen:
 1. **Before editing:** Read `.caliper/DESIGN.md` (fallback: root `DESIGN.md`; copy starter from [`../templates/DESIGN.md`](../templates/DESIGN.md) into `.caliper/DESIGN.md` if missing).
-2. **After any correction or caught bug:** Generalize it beyond the single screen, identify the *why*, and immediately add one concise entry under `Learned Design Rules` in `.caliper/DESIGN.md`:
-   - `[YYYY-MM-DD] Short rule`
-   - `Why: <what broke or user taste preference>`
-   - `Do instead: <exact repeatable action>`
-3. **Stay lean:** Priority-sort, cap at **10 rules per category**, prune superseded rules, and promote repeated mechanical rules into a lint check or shared component token.
+2. **After a design correction or verified regression:** Use [Design corrections](./references/design-corrections.md) to decide whether to narrow an existing rule, add a project rule, propose a check, or leave the correction scoped to one screen. Distinguish verified behavior from a user preference.
+3. **Stay lean:** Priority-sort, cap at **10 rules per category**, and prune superseded rules. Preserve the evidence and reason with each retained rule.
