@@ -1,6 +1,6 @@
 ---
 name: caliper-verify
-description: Enforce evidence-backed verification, root-cause debugging, boundary/migration testing, and honest reporting of unverified items. Use after edits, before claiming anything is done/fixed, or when investigating failing tests, stalls, or unexpected runtime behavior.
+description: Verify behavior with runtime evidence, boundary and migration tests, model checking, formal proofs, and reproducible comparisons. Use after edits, when diagnosing failures, checking invariants or model drift, or maintaining a project-local verification guide.
 ---
 
 # Caliper Verify
@@ -15,6 +15,8 @@ description: Enforce evidence-backed verification, root-cause debugging, boundar
 4. **Never exact-retry a failure:** change diagnosis, context, or strategy before retrying a failed command or approach.
 5. **Satisfy the actual contract:** check every acceptance criterion individually — generic "tests passed" does not prove unrelated edge cases.
 6. **Say what you can't verify:** explicitly mark environment limits, skipped tests, or unverified hardware/OS paths instead of guessing.
+
+When two attempted fixes fail the same check and rely on the same premise, stop iterating on the fixes. State the shared premise and run an observation whose result would differ if it were false. Revise the diagnosis before changing code again.
 
 ## 2. Verification Hierarchy (Strongest First)
 
@@ -43,5 +45,24 @@ For formal verification summaries, end clearly with `VERDICT: PASS` or `VERDICT:
 - **Prove snapshot consistency on the target engine.** For a multi-query invariant, use two connections and coordinate a writer commit between the reader's queries. Assert the derived result uses one snapshot.
 - **Verify durability against the promised failure mode.** On disposable storage, check the effective commit settings and inject write or sync failures. For file replacement, interrupt before rename, after rename but before directory sync, and after durable acknowledgement. On reopen, check that recovery handles the pre-acknowledgement states and that acknowledged content and invariants survive. A process-kill test leaves OS caches intact. Verify power-loss or host-failover claims on an equivalent storage stack using the matching fault or mark those claims unverified. Where the promise depends on backups, restore a disposable copy and measure data loss and recovery time.
 - **Prove rolling changes at their boundaries.** Follow [Caliper Data](../caliper-data/SKILL.md) for mixed-version reads and writes, interrupted backfill, reconciliation, and rollback or recovery. Follow [Caliper API](../caliper-api/SKILL.md) for baseline schema comparison and supported consumer behavior against the changed server.
+- **Test behavior, not implementation:** drive the public interface with concrete inputs and assert user-observable results (return values, error types callers branch on, persisted state, external effects). Judge each test by two edits: breaking the behavior must make it fail; refactoring internals while keeping observable output must keep it passing.
 - **Keep tests deterministic:** avoid flaky wall-clock sleeps, pin timezone/locale assumptions, and isolate temp files cleanly.
 - **Note sandbox / runtime quirks honestly:** if a test client stalls or a binary is missing, prove it with a minimal repro and document the exact runner flags needed.
+
+## 5. Reusable Project Verification
+
+For a flow someone will need to prove again, use the [project verification template](../templates/VERIFICATION.md). Ground it in the project's documented commands, entry points, fixtures and existing harness. Store the filled guide in `.caliper/VERIFICATION.md` or the project's current verification location. Start with one high-value journey.
+
+Launch an isolated instance, confirm it is ready, drive the real public entry point, and capture both user-visible behavior and relevant side effects (for dry-runs or safe modes, observe skipped files, network, or refs directly rather than trusting the flag name). Run the filled instructions once from a clean start before calling the guide verified. Clean up only resources created for the run and confirm the evidence survives. Mark any unrun steps as unverified.
+
+When an entry point, fixture or expected result changes, compare the affected journey with current source and rerun it. For a maintenance pass, edit only the verification guide and its harness (never product code), re-run the doctor check after any failed drive, and reconcile the feature map against actual entry points. Record which journeys ran, which were unreachable (with the concrete prerequisite), and report the outcome as `clean`, `changed`, or `blocked`. If the app diverges from its documented contract, preserve the failing assertion and report the product gap instead of weakening the guide.
+
+## 6. Performance Evidence
+
+Define the claim, metric, workload and what the timed interval includes. Confirm each run did the intended work inside the timed region and produced correct outputs. Count errors, retries and timeouts. Compare production-equivalent settings (release builds, flags, indexes, connection pools, cache warmth) and representative data; if one side is untuned, you compared configurations, not implementations. Check the limiter ("why not double?") with a profiler/counter in a separate unmeasured run, watch the load generator, and sanity-check physical limits (bandwidth, cores, Amdahl's law — removing 10% speeds up at most ~11%).
+
+For a comparison, run at least **5 alternating runs per side** (`A, B, A, B, …`); a single run is only a ballpark, never a basis for choosing options. Report commands, versions, run count, median, range, and the observed bottleneck. Check the end-to-end flow before generalizing from a microbenchmark. Mark the result `inconclusive` when the difference is within observed noise, the limiter is unknown, a side ran untuned, or work/error counts were unchecked.
+
+## 7. Formal Verification
+
+Use the [formal verification workflow](./references/formal-verification.md) when an invariant matters and example tests leave material gaps. It covers choosing a verifier, tracing assumptions to source, checking a negative control, replaying counterexamples, and refreshing checks after code changes. Report checker results and real implementation results with their own scope.

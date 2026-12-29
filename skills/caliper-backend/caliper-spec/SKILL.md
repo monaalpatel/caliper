@@ -1,6 +1,6 @@
 ---
 name: caliper-spec
-description: Write unambiguous backend specifications, data contracts, API schemas, edge-case failure matrices, and codebase maps before high-stakes implementation. Use for multi-table mutations, new endpoints, schema migrations, or unfamiliar existing code where invented APIs or hidden assumptions would be costly.
+description: Write backend specifications, data and API contracts, statecharts, edge-case failure matrices, and codebase maps. Use for multi-table mutations, new endpoints, schema migrations, lifecycle or transition diagrams, and unfamiliar code where hidden assumptions would be costly.
 ---
 
 # Caliper Spec
@@ -28,6 +28,8 @@ Match ceremony to risk — never over-plan trivial edits or under-plan destructi
 | **`deep`** | Schema/auth/migration/money/broad fanout | Full [`../templates/SPEC.md`](../templates/SPEC.md) + failure matrix + rollback plan |
 | **`replan`** | Evidence contradicts assumptions or scope grows | Stop, state what broke, rewrite plan before continuing |
 
+For dependent multi-step work, record a known baseline and split the plan into steps that each end in a testable state. Give each step a check that must pass before dependent work proceeds. Order steps by real dependencies and preserve supported mixed-version behavior. For long runs, keep an append-only decision trail (e.g., TSV with `ts`, `phase`, `decision`, `why`, `evidence`, `result` — supersede wrong calls with a new row instead of editing history).
+
 ## 3. Specification Contract (For `deep` Work)
 
 Use [`../templates/SPEC.md`](../templates/SPEC.md) saved at **`.caliper/specs/<feature>.md`** (keeps the repo root clean) and lock every section:
@@ -42,3 +44,9 @@ Use [`../templates/SPEC.md`](../templates/SPEC.md) saved at **`.caliper/specs/<f
 - **Backward compatibility first:** preserve existing response fields until every consumer is traced and migrated.
 - **Design for growth:** paginate large collections, bound payload sizes, and separate read/write contracts when shapes diverge.
 - **Separate layers cleanly:** routers/controllers stay thin (parse, auth, delegate, map errors); services hold business logic; persistence/repositories own queries and transactions.
+
+## 5. State Transitions and Optional Model Checking
+
+Use for workflows where event ordering, retries, cancellation or recovery can violate a costly invariant. State the invariant and the user harm in plain language. Map actual states, allowed events, guards, committed writes and external effects to source paths. Include rejection, restart and retry paths. A small transition table or diagram is enough to expose missing cases.
+
+Use the [statechart workflow](./references/statecharts.md) to produce a source-mapped chart or review a checker-exported graph. If examples leave meaningful interleavings untested, use [formal verification](../caliper-verify/references/formal-verification.md) to check a bounded model or an implementation property with a suitable verifier.

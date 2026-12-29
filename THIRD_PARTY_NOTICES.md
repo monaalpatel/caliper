@@ -18,6 +18,12 @@ Its **design-engineering principles and synthesized documentation** build on pub
   - License: MIT
   - Influence / changes made: Measurable contrast/tap-target audit methodology and 100-point scorecard rubric inspired `skills/caliper-design/caliper-audit/check_hig.py` (clean-room stdlib implementation) and `skills/caliper-design/caliper-audit/SKILL.md`.
 
+- **`pstack`** — Copyright (c) 2026 Lauren Tan
+  - License: [MIT](https://github.com/cursor/plugins/blob/572c116/pstack/LICENSE)
+  - Influence / changes made: Project-local verification and maintenance, blast-radius review and confidence ladder, premise testing, verifiable work steps, append-only decision trails, benchmark checks, behavioral testing, subtract-before-you-add / build-the-lever, fix-at-highest-level escalation, state modeling, and issue triage informed Caliper's original backend guidance and verification template.
+
+  - Poteto Mode, Statechart, and the formal verification creation and maintenance workflows informed Caliper's task playbooks and verifier references. Caliper's save and retry model is based on its own browser fixture.
+
 ## Standards & Public Design References
 
 - **Apple Human Interface Guidelines** & WWDC *Designing Fluid Interfaces* — Apple Inc. (Liquid Glass material hierarchy, spring damping/response, accessibility targets, optical typography).

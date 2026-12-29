@@ -148,6 +148,9 @@ your-project/
 | **Plan API / migration** | `Write a compact spec for this endpoint and migration using caliper-spec.` | `spec` → `data` + `api` |
 | **Implement lean fix** | `Fix the root cause across all callers with caliper-runtime and verify it.` | `runtime` → `verify` |
 | **Review PR / repo** | `Run caliper-review on the last commit — bugs, scale, missing tests, bloat.` | `review` |
+| **Check blast radius** | `Run caliper-review on this diff. Identify the critical safety assumption and test it through the real entry point.` | `review` → `verify` |
+| **Map a lifecycle** | `Draw the save and retry statechart, including the commit and acknowledgement boundaries.` | `spec` |
+| **Check an invariant** | `Model-check whether a retry can create a duplicate, then replay any counterexample.` | `verify` → `spec` for a chart |
 | **Security review** | `Review this change with caliper-secure-code and caliper-crypto for OWASP & Rust traps.` | `secure-code` + `crypto` |
 | **Threat model** | `Run STRIDE threat modeling with caliper-threat and update .caliper/SECURITY.md.` | `threat` |
 | **Pre-prod Ship Gate** | `Run caliper-preprod with check_security.py before deploying this repo.` | `preprod` |
@@ -179,8 +182,8 @@ All backend modules live inside [`skills/caliper-backend/`](skills/caliper-backe
 | **[`caliper-api`](skills/caliper-backend/caliper-api/SKILL.md)** | Thin routers / focused services, strict Pydantic v2 validation (`bool`-is-`int` traps), API compatibility checks, `409` vs `412` preconditions (RFC 9110), scoped partial updates, UTF-8 byte batching, per-route body budgets, and recovery-aware `{"detail","code"}` errors. |
 | **[`caliper-data`](skills/caliper-backend/caliper-data/SKILL.md)** | Stable snapshot isolation (`READ COMMITTED` vs `REPEATABLE READ`), durable commits & single-file replacement crash boundaries, soft-delete lifecycles, rolling `Expand → Backfill → Cut over → Contract` migrations, composite indexes, and N+1 / `EXPLAIN` discipline. |
 | **[`caliper-runtime`](skills/caliper-backend/caliper-runtime/SKILL.md)** | Smallest complete diff (YAGNI ladder), `shortcut:` limit comments, durable scoped idempotency keys & uncertain-commit reconciliation, bounded retries/timeouts, non-blocking async safety, UTC/Decimal rules, and safe structured logging. |
-| **[`caliper-verify`](skills/caliper-backend/caliper-verify/SKILL.md)** | 6 reliability invariants, strongest-first verification hierarchy, two-connection snapshot & fault-injected crash proofs, rolling migration/API checks, and honest reporting of unverified items. |
-| **[`caliper-review`](skills/caliper-backend/caliper-review/SKILL.md)** | Plain-English PR/diff reviews and whole-repo audits (Bug, Risk, Scale, Missing test, Speed, Lean/surgical diff), `shortcut:` debt ledger, and `.caliper/RUNBOOK.md` proposals during read-only reviews. |
+| **[`caliper-verify`](skills/caliper-backend/caliper-verify/SKILL.md)** | Evidence hierarchy, boundary and migration tests, project verification guides, and reproducible performance comparisons. |
+| **[`caliper-review`](skills/caliper-backend/caliper-review/SKILL.md)** | PR and repo reviews, blast-radius checks through real code, issue triage, `shortcut:` debt ledgers, and project runbook proposals. |
 
 ### `caliper-security` — Security & Pre-Production
 

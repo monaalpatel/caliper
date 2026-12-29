@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,7 +26,7 @@ def _load(name: str, path: Path):
 upd = _load("caliper_update", ROOT / "scripts" / "update.py")
 
 
-def _git(cwd: Path, *args: str) -> None:
+def _git(cwd: Path, *args: str) -> str:
     proc = subprocess.run(
         ["git", "-C", str(cwd), *args],
         capture_output=True,
@@ -33,6 +35,7 @@ def _git(cwd: Path, *args: str) -> None:
     )
     if proc.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr or proc.stdout}")
+    return proc.stdout.strip()
 
 
 def _write_plugin(root: Path, version: str) -> None:
@@ -50,7 +53,7 @@ def _write_plugin(root: Path, version: str) -> None:
     )
 
 
-def _setup_repo_pair(base: Path) -> tuple[Path, Path, Path]:
+def _setup_repo_pair(base: Path, *, with_cli: bool = False) -> tuple[Path, Path, Path]:
     """Create (bare_remote, upstream_work, client_clone) on branch main."""
     bare = base / "remote.git"
     upstream = base / "upstream"
@@ -62,6 +65,12 @@ def _setup_repo_pair(base: Path) -> tuple[Path, Path, Path]:
     _git(upstream, "config", "user.email", "test@example.com")
     _write_plugin(upstream, "2.2.0")
     _git(upstream, "add", "plugin.json")
+    if with_cli:
+        scripts = upstream / "scripts"
+        scripts.mkdir()
+        for name in ("update.py", "check_update.py"):
+            shutil.copyfile(ROOT / "scripts" / name, scripts / name)
+        _git(upstream, "add", "scripts")
     _git(upstream, "commit", "-m", "initial")
     _git(upstream, "push", "-u", "origin", "main")
     _git(base, "clone", str(bare), str(client))
@@ -71,6 +80,61 @@ def _setup_repo_pair(base: Path) -> tuple[Path, Path, Path]:
 
 
 class UpdateScriptTests(unittest.TestCase):
+    def test_cli_dry_run_leaves_checkout_refs_and_cache_untouched(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            bare, upstream, client = _setup_repo_pair(base, with_cli=True)
+            cache = base / "update-check.json"
+            cache.write_text('{"latest_version":"2.3.0","snoozed_version":"2.3.0"}\n', encoding="utf-8")
+            expected_origin = "https://github.com/monaalpatel/caliper.git"
+            _git(client, "remote", "set-url", "origin", expected_origin)
+            _git(client, "config", f"url.{bare.as_uri()}.insteadOf", expected_origin)
+            _write_plugin(upstream, "2.3.0")
+            _git(upstream, "add", "plugin.json")
+            _git(upstream, "commit", "-m", "Publish 2.3.0")
+            _git(upstream, "push", "origin", "main")
+            upstream_head = _git(upstream, "rev-parse", "HEAD")
+            before_head = _git(client, "rev-parse", "HEAD")
+            before_refs = _git(client, "show-ref")
+            before_manifest = (client / "plugin.json").read_bytes()
+            before_cache = cache.read_bytes()
+            self.assertNotEqual(before_head, upstream_head)
+
+            def run_cli(mode: str) -> dict[str, object]:
+                process = subprocess.run(
+                    [sys.executable, str(client / "scripts" / "update.py"), mode, "--json"],
+                    env={
+                        **os.environ,
+                        "PLUGIN_DATA": str(base),
+                        "PYTHONDONTWRITEBYTECODE": "1",
+                        "GIT_ALLOW_PROTOCOL": "file",
+                    },
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    check=False,
+                )
+                self.assertEqual(process.returncode, 0, process.stderr or process.stdout)
+                return json.loads(process.stdout)
+
+            result = run_cli("--dry-run")
+            self.assertEqual(result["status"], "dry_run")
+            self.assertEqual(_git(client, "rev-parse", "HEAD"), before_head)
+            self.assertEqual(_git(client, "show-ref"), before_refs)
+            self.assertEqual(_git(client, "status", "--porcelain"), "")
+            self.assertFalse((client / ".git" / "FETCH_HEAD").exists())
+            self.assertEqual((client / "plugin.json").read_bytes(), before_manifest)
+            self.assertEqual(cache.read_bytes(), before_cache)
+
+            # With consent, the same offline origin must really be reachable.
+            applied = run_cli("--yes")
+            self.assertEqual(applied["status"], "updated")
+            self.assertEqual(_git(client, "rev-parse", "HEAD"), upstream_head)
+            self.assertEqual(_git(client, "rev-parse", "origin/main"), upstream_head)
+            saved_cache = json.loads(cache.read_bytes())
+            self.assertEqual(saved_cache["latest_version"], "2.3.0")
+            self.assertNotIn("snoozed_version", saved_cache)
+
     def test_non_git_directory_requires_manual_update(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
