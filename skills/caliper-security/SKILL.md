@@ -1,6 +1,6 @@
 ---
 name: caliper-security
-description: Unified security-engineering and pre-production router covering OWASP Top 10:2025, CodeGuard secure coding, Rust memory safety, modern cryptography & key hygiene, STRIDE threat modeling, authorized pentest/triage loops (Strix/Shannon), defensive hardening/Counter-REA, and Ship-Gate pre-production audits. Start here and load only the narrow module needed.
+description: Unified security-engineering, pre-push overwatch, and pre-production router covering OWASP Top 10:2025, CodeGuard secure coding, Rust memory safety, modern cryptography & key hygiene, STRIDE threat modeling, authorized pentest/triage loops (Strix/Shannon), defensive hardening/Counter-REA, pre-push checks (`check_prepush.py`), and Ship-Gate pre-production audits. Start here and load only the narrow module needed.
 ---
 
 # Caliper Security
@@ -22,6 +22,7 @@ One entry point for **defensive** security engineering, hardening, and pre-produ
 ## Assets & Reinforcement Loop
 
 - **Starter threat model, trust boundaries & security memory:** [`./templates/SECURITY.md`](./templates/SECURITY.md)
+- **Zero-dependency pre-push overwatch guard:** [`./caliper-overwatch/check_prepush.py`](./caliper-overwatch/check_prepush.py)
 - **Zero-dependency static security & pre-prod scanner:** [`./caliper-preprod/check_security.py`](./caliper-preprod/check_security.py)
 
 **Reinforcement cycle:** Read `.caliper/SECURITY.md` (fallback: root `SECURITY.md`) → design/harden with the matching module → run `check_security.py` + tests → log recurring findings back (`[YYYY-MM-DD] Short rule` + `Why:` + `Do instead:`, max 10/category). Keep project-specific findings local; propose universal security rules for `caliper-security` explicitly.
