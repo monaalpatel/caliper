@@ -24,6 +24,12 @@ Its **design-engineering principles and synthesized documentation** build on pub
 
   - Poteto Mode, Statechart, and the formal verification creation and maintenance workflows informed Caliper's task playbooks and verifier references. Caliper's save and retry model is based on its own browser fixture.
 
+## Apache-2.0-Licensed Influences
+
+- **`goose`** — Copyright 2024 Block, Inc.
+  - License: [Apache-2.0](https://github.com/aaif-goose/goose/blob/v1.64.0/LICENSE)
+  - Influence / changes made: The [Goose recipe format](https://github.com/aaif-goose/goose/blob/v1.64.0/documentation/docs/guides/recipes/recipe-reference.md) (`extensions: []`, required `file` parameters without defaults, `settings.max_turns`, `indent()` filtering, structured `response.json_schema`, and fail-closed notes vs. optional tool inspectors) informed Caliper's optional release-review adapter. The adapter uses Caliper's own Ship Gate policy.
+
 ## Standards & Public Design References
 
 - **Apple Human Interface Guidelines** & WWDC *Designing Fluid Interfaces* — Apple Inc. (Liquid Glass material hierarchy, spring damping/response, accessibility targets, optical typography).

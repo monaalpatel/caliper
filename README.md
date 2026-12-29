@@ -155,6 +155,8 @@ your-project/
 | **Threat model** | `Run STRIDE threat modeling with caliper-threat and update .caliper/SECURITY.md.` | `threat` |
 | **Pre-prod Ship Gate** | `Run caliper-preprod with check_security.py before deploying this repo.` | `preprod` |
 
+For repeatable release reviews, use the [release review recipe](skills/caliper-security/caliper-preprod/recipes/RELEASE-REVIEW.md). It evaluates a release evidence ledger locally and includes an optional Goose adapter for structured summaries.
+
 ---
 
 ## Modules
