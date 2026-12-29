@@ -1,6 +1,6 @@
 ---
 name: caliper-audit
-description: Audit interfaces for platform-specific Apple HIG guidance, accessibility, visual regression, and layout resilience. Use for iOS, iPadOS, macOS or other Apple-platform reviews, source-backed findings, contrast and target measurements, keyboard and screen-reader checks, and layout shift.
+description: Audit interfaces for Apple HIG guidance, accessibility, visual regression, and layout resilience. Use for keyboard and screen-reader checks, contrast and target measurements, and diagnosing unexpected shifts or calculating CLS from live pages or layout-shift traces.
 ---
 
 # Caliper Audit
@@ -64,6 +64,7 @@ Test cold (cache disabled), throttled (Slow 4G + 4x CPU on mobile), at **390×84
 - Reserve inline validation message space or render non-shifting feedback so submit buttons don't jump away mid-click.
 - Match fallback font metrics (`size-adjust` / `ascent-override`) to avoid font-swap reflow.
 - Measure CLS via `PerformanceObserver({ type: "layout-shift", buffered: true })` (largest session window of non-input shifts < 1s apart, max 5s window). Record before/after evidence when a browser is available.
+- For an exported trace, sort entries by event time and exclude recent-input entries before grouping. Use the maximum eligible session-window sum across the flow, rather than summing the whole trace or resetting at a phase label. Keep exact timestamps and unrounded scores until reporting, and name the contributing events.
 - Install the observer before page code runs and use the same harness, viewport, throttling, data and actions before and after the change. Capture the shifted elements' identifiers and old/new rectangles. Keep shifts with recent input visible in the diagnostic report even when they are excluded from CLS. Judge whether the movement was an expected response to the user's action.
 - Drive a slow response after an input as well as late content on first load. Track the position of the affected control directly to catch changes that a single aggregate score can hide. Classify each shift as **Mis-tap** (interactive control moves while tappable), **Jump** (visible unrequested move), or **Jitter** (small repeated width/border shift). Report the viewport, trigger, shift value, affected element, pixel movement and coverage. Record before/after screenshots or video when they establish the finding. See the [layout regression example](../../../evals/caliper-design/motion-layout.md) and [CLS measurement guidance](https://web.dev/articles/cls).
 

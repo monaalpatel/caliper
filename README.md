@@ -248,6 +248,8 @@ Configure MCP servers in your host's `mcp_config.json` (e.g., `~/.gemini/config/
 
 ## CLI Checkers
 
+The [skill evaluation pilot](evals/skillsbench/README.md) compares a pinned Caliper revision, an updated working tree, and a no-skill control on matched tasks. It reports observed skill reads and deterministic task scores separately.
+
 The [Notes browser evaluation](evals/caliper-design/motion-layout.md) exercises Caliper's motion interruption and layout-shift checks. Its [design contract](evals/caliper-design/DESIGN.md) shows how to keep a measured correction as a project rule with a rerunnable check.
 
 ### `check_hig.py` (WCAG & HIG)
