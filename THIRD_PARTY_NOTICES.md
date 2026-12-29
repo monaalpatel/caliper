@@ -38,6 +38,10 @@ Its **design-engineering principles and synthesized documentation** build on pub
 
 ## Apache-2.0-Licensed Influences
 
+- **`design.md`** (Google Labs)
+  - License: [Apache-2.0](https://github.com/google-labs-code/design.md/blob/main/LICENSE)
+  - Influence / changes made: The [alpha token format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) informed Caliper's token layer. Caliper's optional adapter delegates lint and export to the separately installed [Google DESIGN.md CLI](https://github.com/google-labs-code/design.md) and adds `--require` export verification.
+
 - **`goose`** — Copyright 2024 Block, Inc.
   - License: [Apache-2.0](https://github.com/aaif-goose/goose/blob/v1.64.0/LICENSE)
   - Influence / changes made: The [Goose recipe format](https://github.com/aaif-goose/goose/blob/v1.64.0/documentation/docs/guides/recipes/recipe-reference.md) (`extensions: []`, required `file` parameters without defaults, `settings.max_turns`, `indent()` filtering, structured `response.json_schema`, and fail-closed notes vs. optional tool inspectors) informed Caliper's optional release-review adapter. The adapter uses Caliper's own Ship Gate policy.

@@ -1,3 +1,47 @@
+---
+{
+  "version": "alpha",
+  "name": "Caliper project design",
+  "colors": {
+    "primary": "#0D6E67",
+    "light": {
+      "bg": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "surface-raised": "#FFFFFF",
+      "border": "rgba(17,19,24,0.08)",
+      "text-primary": "#111318",
+      "text-secondary": "#4B5563",
+      "text-muted": "#6B7280",
+      "accent": "{colors.primary}"
+    },
+    "dark": {
+      "bg": "#0F1115",
+      "surface": "#161920",
+      "surface-raised": "#1E222B",
+      "border": "rgba(255,255,255,0.09)",
+      "text-primary": "#F4F5F7",
+      "text-secondary": "#A1A8B3",
+      "text-muted": "#7F8794",
+      "accent": "#55D6BE"
+    }
+  },
+  "typography": {
+    "body": {
+      "fontFamily": "system-ui",
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "lineHeight": 1.5
+    }
+  },
+  "spacing": {
+    "grid": "4px"
+  },
+  "rounded": {
+    "control": "8px",
+    "card": "12px"
+  }
+}
+---
 # DESIGN.md — Project Design Contract & Learned Rules
 
 > Store this short contract at **`.caliper/DESIGN.md`**. Read it before editing UI and use **Learned Design Rules** for verified, reusable lessons and confirmed project preferences.
@@ -13,20 +57,9 @@
 
 ## 2. Core Tokens
 
-| Token | Light | Dark | Notes |
-| :--- | :--- | :--- | :--- |
-| `--bg` | `#F8F9FA` | `#0F1115` | App canvas (stay neutral) |
-| `--surface` | `#FFFFFF` | `#161920` | Opaque cards, tables, forms |
-| `--surface-raised` | `#FFFFFF` | `#1E222B` | Popovers, active rows, sheets |
-| `--border` | `rgba(17,19,24,0.08)` | `rgba(255,255,255,0.09)` | Quiet hairline |
-| `--text-primary` | `#111318` | `#F4F5F7` | Contrast >= 4.5:1 |
-| `--text-secondary` | `#4B5563` | `#A1A8B3` | Contrast >= 4.5:1 |
-| `--text-muted` | `#6B7280` | `#7F8794` | Verify on `--surface` before shipping |
-| `--accent` | `<#HEX>` | `<#HEX>` | One chrome accent only |
+Use the token values in the front matter. Select the light or dark group through the application's theme boundary. Keep content surfaces opaque and use the accent for selected chrome. Verify text on the background where it renders. Bind existing CSS variables to generated tokens at the theme boundary.
 
-- **UI font:** `<font>` | **Partner (optional):** `<mono for figures/IDs>`
-- **Radius:** outer `<12–20px>`, inner `<outer - padding>`, controls `<6–10px>`
-- **Grid:** `4px` base spacing; `tabular-nums` for dynamic/financial figures
+Use tabular figures for dynamic financial values. Add component and typographic tokens when the project needs a repeatable value.
 
 ## 3. Product Voice and Glossary
 

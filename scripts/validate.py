@@ -277,8 +277,20 @@ def validate_no_leaks(errors: list[str]) -> None:
 
 def validate_design_template_and_hig(errors: list[str]) -> None:
     design_md = ROOT / "skills" / "caliper-design" / "templates" / "DESIGN.md"
+    documented_pairs = []
     if design_md.is_file():
         text = design_md.read_text(encoding="utf-8")
+        # The bundled front matter uses JSON syntax within YAML so default
+        # token validation remains available without the optional Google CLI.
+        try:
+            _, token_block, _ = text.split("---\n", 2)
+            colors = json.loads(token_block)["colors"]
+            for theme in ("light", "dark"):
+                palette = colors[theme]
+                for role in ("primary", "secondary", "muted"):
+                    documented_pairs.append((f"{theme}-{role}", palette[f"text-{role}"], palette["surface"]))
+        except (ValueError, TypeError, KeyError) as exc:
+            errors.append(f"templates/DESIGN.md: invalid starter token front matter: {exc}")
         # Enforce max 10 bullet rules under each '### ' subsection of Learned Design Rules
         if "## 4. Learned Design Rules" in text:
             tail = text.split("## 4. Learned Design Rules", 1)[1]
@@ -301,13 +313,7 @@ def validate_design_template_and_hig(errors: list[str]) -> None:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
 
-    default_pairs = [
-        ("light-primary", "#111318", "#FFFFFF"),
-        ("light-secondary", "#4B5563", "#FFFFFF"),
-        ("light-muted", "#6B7280", "#FFFFFF"),
-        ("dark-primary", "#F4F5F7", "#161920"),
-        ("dark-secondary", "#A1A8B3", "#161920"),
-        ("dark-muted", "#7F8794", "#161920"),
+    default_pairs = documented_pairs + [
         ("warm-primary", "#35302A", "#FAF8F5"),
         ("warm-secondary", "#6D675F", "#FAF8F5"),
         ("warm-muted", "#767068", "#FAF8F5"),
@@ -320,7 +326,11 @@ def validate_design_template_and_hig(errors: list[str]) -> None:
         ("warm-dark-secondary", "#B8B0A4", "#1C1917"),
     ]
     for label, fg, bg in default_pairs:
-        ok, ratio, threshold = mod.check_contrast(fg, bg, large=False)
+        try:
+            ok, ratio, threshold = mod.check_contrast(fg, bg, large=False)
+        except (AttributeError, ValueError) as exc:
+            errors.append(f"Token pair '{label}' is invalid: {exc}")
+            continue
         if not ok:
             errors.append(f"Token pair '{label}' ({fg} on {bg}) failed AA: {ratio:.2f}:1 < {threshold}:1")
 

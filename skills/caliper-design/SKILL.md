@@ -23,6 +23,7 @@ One entry point for all design-engineering work. Load **only the module(s)** the
 - **Visual archetypes & palettes:** [`./caliper-craft/inspiration.md`](./caliper-craft/inspiration.md)
 - **Executable WCAG contrast & tap-target checker:** [`./caliper-audit/check_hig.py`](./caliper-audit/check_hig.py)
 - **Starter project contract & Learned Design Rules log:** [`./templates/DESIGN.md`](./templates/DESIGN.md)
+- **Machine-readable tokens and legacy contract compatibility:** [Design token workflow](./caliper-systems/references/design-tokens.md)
 
 **Reinforcement cycle:** Read `.caliper/DESIGN.md` (fallback: root `DESIGN.md`) → apply the module(s) → run `caliper-audit` (plus `check_hig.py` on changed colors/targets) → review [design corrections](./caliper-audit/references/design-corrections.md) and record evidenced, reusable project rules.
 
