@@ -2,6 +2,11 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] - 2026-12-29
+
+### Added
+- feat: add pre-push overwatch, DESIGN.md tokens, Impeccable detector, HIG profiles, UX copy, motion/CLS, delayed-AI guards, and SkillsBench evals (#10)
+
 ## [2.4.0] - 2026-12-29
 
 ### Added
