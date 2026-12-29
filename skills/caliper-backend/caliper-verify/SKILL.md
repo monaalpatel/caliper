@@ -66,3 +66,11 @@ For a comparison, run at least **5 alternating runs per side** (`A, B, A, B, …
 ## 7. Formal Verification
 
 Use the [formal verification workflow](./references/formal-verification.md) when an invariant matters and example tests leave material gaps. It covers choosing a verifier, tracing assumptions to source, checking a negative control, replaying counterexamples, and refreshing checks after code changes. Report checker results and real implementation results with their own scope.
+
+## 8. Delayed AI Result Regressions
+
+Drive the actual job, deletion or revocation, and dispatch entry points. Hold the provider response with a controllable barrier. Wait until the job reaches the provider, commit the intervening operation independently, then release the stale result. Repeat for deletion, deletion followed by re-creation of the same public ID, supersession, and retention or delivery revocation where supported. For queued effects, commit a valid result first, revoke its authority, then drain the queue through the real dispatch path.
+
+Read storage through a separate connection after completion. Assert the record is still absent, unchanged, or contains only the newer result as appropriate. Check that no stale outbox entry was published and that dispatch made no stale transport call. Use a capture transport in place of external delivery, include a current-job control that commits and sends, and verify that the test detects a missing publication or delivery guard. Measure races and provider acceptance separately if the product promises anything about sends already in flight.
+
+The [delayed-result fixture](../../../evals/caliper-verify/delayed-results.md) runs this pattern with Python, SQLite and a capture transport.

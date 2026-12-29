@@ -41,4 +41,6 @@ Choose the playbook by the requested deliverable. An explicit read-only constrai
 | Show how a lifecycle moves between states | **Statechart** — Use [Statecharts](./caliper-spec/references/statecharts.md) through `caliper-spec`. | A source-mapped chart identifying guards, effects, retry and terminal states and the chart's scope. |
 | Check an invariant, explain a counterexample or refresh a model | **Formal verification** — Use [Formal verification](./caliper-verify/references/formal-verification.md) through `caliper-verify`. Load Statecharts when transitions or proof dependencies need a view. | Checker result and bounds, evidence the check can fail, and implementation replay or its coverage gap. |
 
+For delayed AI work that can store results or send messages, use `caliper-runtime` to define publication and delivery guards, then `caliper-verify` to test deletion, revocation and supersession at both boundaries.
+
 For dependent work, state the first blocking check, what can proceed independently, and where a shared write or invariant forces ordering. Keep one owner for each shared write. Reroute when evidence changes the task or refutes the premise. For a long or resumed task, record the current step, last verified evidence and the next blocking check before proceeding.

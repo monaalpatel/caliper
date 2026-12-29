@@ -32,6 +32,7 @@ Its **design-engineering principles and synthesized documentation** build on pub
 
 ## Standards & Public Design References
 
+- **Natively** — Its [meeting persistence flow](https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant/blob/0756202/electron/MeetingPersistence.ts) was studied as a problem case for stale writers, deletion during AI processing, and ungrounded/failed model outputs. It uses the [Natively Personal Use Source License](https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant/blob/0756202/LICENSE) (source-available, non-commercial); no Natively code, prompts, or workflows are copied — Caliper's guidance and SQLite fixture are original.
 - **Apple Human Interface Guidelines** & WWDC *Designing Fluid Interfaces* — Apple Inc. (Liquid Glass material hierarchy, spring damping/response, accessibility targets, optical typography).
 - **Dieter Rams** — *Ten Principles for Good Design* (critique framework adapted in `skills/caliper-design/caliper-audit/SKILL.md`).
 - **W3C WCAG 2.2** Level A & AA — W3C Web Accessibility Initiative (contrast luminance formula, semantic HTML, keyboard focus, ARIA rules).

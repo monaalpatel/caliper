@@ -44,3 +44,12 @@ Walk down and stop at the first option that fully works:
 - Emit structured logs for key business mutations, retries, failures, and latency outliers.
 - Record **before/after diffs** (minus secrets/PII), actor, resource ID, and request/correlation ID for auditable operations.
 - Keep **no-op saves quiet:** compare normalized input against current state before writing noisy updates or audit records.
+
+## 5. Delayed Results and Revoked Work
+
+- **Capture the job identity before awaiting.** Bind the work to its tenant, record incarnation and generation or claim token. Rotate that identity on replacement, restore, supersession or policy changes that invalidate pending work. Snapshot the settings that should stay fixed for the job, and re-evaluate retention and delivery authorization when committing or sending.
+- **Publish conditionally and atomically.** Update an existing, current, eligible row using its captured identity. A stale, absent, deleted, or retention-disabled target produces no write. Avoid an upsert fallback for delayed work. If success authorizes a delivery, write its outbox entry in the same local transaction as the accepted update, with a stable operation key for retries.
+- **Recheck at delivery.** Treat queued work as revocable. Before crossing the send boundary, validate the current identity and delivery permission. Define the ordering between invalidation and the dispatch claim so a check cannot race with a later send for revoked work. Coordinate ownership without holding a database transaction across an unbounded provider call. Specify what happens when an external provider has already accepted a send or its acknowledgement is uncertain.
+- **Keep provenance and lifecycle explicit.** Check permission before exposing source data to a provider. Track AI output separately from source evidence, validate model outputs (schema, refusal sentinels, and grounding against source input) with a deterministic fallback before persisting, and keep draft or unverified content out of automatic sends. Guard progress/status callbacks and post-save notifications with the same current-identity and success checks as the final write. Serialize conflicting lifecycle transitions when they share state. Treat cancellation as a resource optimization and enforce these guards even when a provider returns after cancellation.
+
+Use the [delayed-result checks](../caliper-verify/SKILL.md#8-delayed-ai-result-regressions) to test the persistence and delivery boundaries.
