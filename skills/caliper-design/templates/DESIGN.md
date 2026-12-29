@@ -28,11 +28,21 @@
 - **Radius:** outer `<12–20px>`, inner `<outer - padding>`, controls `<6–10px>`
 - **Grid:** `4px` base spacing; `tabular-nums` for dynamic/financial figures
 
-## 3. Terminology Lock (One Word Per Concept)
+## 3. Product Voice and Glossary
 
-| Concept | Use | Never Mix With |
-| :--- | :--- | :--- |
-| `<entity>` | `<canonical noun>` | `<retired synonyms>` |
+Keep this section brief. If the product already has a voice guide or term base, link to it and record only project-specific decisions here.
+
+| Voice principle | How it reads | Use | Avoid |
+| :--- | :--- | :--- | :--- |
+| `<value the product should express>` | `<specific writing behavior>` | `<actual example>` | `<counterexample>` |
+
+| Concept | Use | Avoid | Meaning or exception |
+| :--- | :--- | :--- | :--- |
+| `<entity, action, or outcome>` | `<canonical term>` | `<retired aliases>` | `<when this term applies, including locale if relevant>` |
+
+| Situation | User need and stakes | Tone | Example |
+| :--- | :--- | :--- | :--- |
+| `<first use, routine task, error, uncertain result, or success>` | `<what the user needs to know or do>` | `<specific shift in register>` | `<example from the flow>` |
 
 ## 4. Learned Design Rules (Reinforcement Loop)
 

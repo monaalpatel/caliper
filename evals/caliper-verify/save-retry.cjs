@@ -16,25 +16,39 @@ const form = document.querySelector('form');
 const button = form.querySelector('button');
 const status = document.querySelector('[role=status]');
 let operationKey = crypto.randomUUID();
+let uncertain = false;
 form.elements.note.addEventListener('input', () => { operationKey = crypto.randomUUID(); });
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (button.disabled) return;
   const note = form.elements.note.value;
   const key = operationKey;
-  form.elements.note.disabled = button.disabled = true;
+  form.elements.note.readOnly = button.disabled = true;
+  status.textContent = 'Saving note…';
   try {
     const response = await fetch('/notes', {
       method: 'POST',
       headers: { 'Idempotency-Key': key },
       body: note,
     });
-    if (!response.ok || (await response.json()).saved !== true) throw new Error('Save failed');
-    status.textContent = 'Note saved.';
+    const result = await response.json();
+    if (response.status === 503 && result.state === 'not_saved' && !uncertain) {
+      status.textContent = 'Save failed. Your draft is still here.';
+      button.textContent = 'Retry save';
+      return;
+    }
+    if (!response.ok || result.saved !== true) throw new Error('Save unconfirmed');
+    uncertain = false;
+    status.textContent = 'Note saved';
+    button.textContent = 'Save note';
     operationKey = crypto.randomUUID();
   } catch {
-    status.textContent = 'Save could not be confirmed. Try again.';
+    uncertain = true;
+    status.textContent = 'Save status unknown. Retry to confirm this note.';
+    button.textContent = 'Retry save';
   } finally {
-    form.elements.note.disabled = button.disabled = false;
+    form.elements.note.readOnly = uncertain;
+    button.disabled = false;
   }
 });
 </script></html>`;
@@ -54,7 +68,7 @@ function readRows(databasePath) {
   }
 }
 
-function createFixture(database, scenario, attempts) {
+function createFixture(database, scenario, attempts, responseGates) {
   const insert = database.prepare('INSERT OR IGNORE INTO notes (operation_key, note) VALUES (?, ?)');
   return createServer(async (request, response) => {
     if (request.method === 'GET' && request.url === '/') {
@@ -72,8 +86,9 @@ function createFixture(database, scenario, attempts) {
       const key = request.headers['idempotency-key'];
       attempts.push({ key, note });
       const firstAttempt = attempts.length === 1;
+      await responseGates[attempts.length - 1]?.promise;
       if (firstAttempt && scenario === 'before-commit') {
-        response.writeHead(503).end();
+        response.writeHead(503, { 'Content-Type': 'application/json' }).end('{"state":"not_saved"}');
         return;
       }
 
@@ -100,6 +115,7 @@ async function runCase(browser, testCase, evidenceDir) {
   const databasePath = join(scratch, 'notes.db');
   const note = 'Retry this note';
   const attempts = [];
+  const responseGates = [Promise.withResolvers(), Promise.withResolvers()];
   let database;
   let server;
   let context;
@@ -107,7 +123,7 @@ async function runCase(browser, testCase, evidenceDir) {
   try {
     database = new DatabaseSync(databasePath);
     database.exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, operation_key TEXT UNIQUE NOT NULL, note TEXT NOT NULL)');
-    server = createFixture(database, testCase.name, attempts);
+    server = createFixture(database, testCase.name, attempts, responseGates);
     await new Promise((ready, reject) => {
       server.once('error', reject);
       server.listen(0, '127.0.0.1', ready);
@@ -118,6 +134,7 @@ async function runCase(browser, testCase, evidenceDir) {
     const response = await page.goto(`http://127.0.0.1:${server.address().port}/`, { timeout: 5000 });
     assert.equal(response.status(), 200);
     const button = page.getByRole('button', { name: 'Save note', exact: true });
+    const retry = page.getByRole('button', { name: 'Retry save', exact: true });
     const field = page.getByRole('textbox', { name: 'Note', exact: true });
     const status = page.getByRole('status');
     await button.waitFor({ state: 'visible' });
@@ -125,21 +142,46 @@ async function runCase(browser, testCase, evidenceDir) {
     assert.deepEqual(readRows(databasePath), []);
 
     await field.fill(note);
-    await button.click();
-    const failure = 'Save could not be confirmed. Try again.';
-    await status.filter({ hasText: failure }).waitFor();
-    assert.equal(await status.textContent(), failure);
+    await field.press('Tab');
+    assert.equal(await button.evaluate(node => document.activeElement === node), true);
+    await page.keyboard.press('Enter');
+    assert.equal(await status.textContent(), 'Saving note…');
+    assert.equal(await button.isEnabled(), false);
+    responseGates[0].resolve();
+
+    const uncertain = testCase.name !== 'before-commit';
+    const failure = uncertain ? 'Save status unknown. Retry to confirm this note.'
+      : 'Save failed. Your draft is still here.';
+    await retry.waitFor({ state: 'visible' });
+    const firstStatus = await status.textContent();
+    assert.equal(firstStatus, failure);
     assert.equal(await field.inputValue(), note);
-    assert.equal(await button.isEnabled(), true);
+    assert.equal(await field.isEditable(), !uncertain);
+    assert.equal(await retry.isEnabled(), true);
     assert.equal(attempts.length, 1);
     const rowsAfterFailure = readRows(databasePath);
     assert.deepEqual(rowsAfterFailure, Array(testCase.rowsAfterFailure).fill(note));
     await page.screenshot({ path: join(evidenceDir, `${testCase.name}-failed.png`) });
 
-    await button.click();
-    const success = 'Note saved.';
-    await status.filter({ hasText: success }).waitFor();
-    assert.equal(await status.textContent(), success);
+    if (uncertain) {
+      await field.press('End');
+      await field.press('x');
+      assert.equal(await field.inputValue(), note);
+    }
+    const retryAction = await retry.textContent();
+    await field.press('Tab');
+    assert.equal(await retry.evaluate(node => document.activeElement === node), true);
+    await page.keyboard.press('Enter');
+    const retryPending = await status.textContent();
+    assert.equal(retryPending, 'Saving note…');
+    assert.equal(await retry.isEnabled(), false);
+    assert.deepEqual(readRows(databasePath), rowsAfterFailure);
+    await page.screenshot({ path: join(evidenceDir, `${testCase.name}-retry-pending.png`) });
+    responseGates[1].resolve();
+    await button.waitFor({ state: 'visible' });
+    const retryStatus = await status.textContent();
+    assert.equal(retryStatus, 'Note saved');
+    assert.equal(await field.isEditable(), true);
     assert.equal(attempts.length, 2);
     assert.ok(attempts[0].key, 'Save requests must carry an operation key');
     assert.deepEqual(attempts, [{ key: attempts[0].key, note }, { key: attempts[0].key, note }]);
@@ -154,8 +196,12 @@ async function runCase(browser, testCase, evidenceDir) {
 
     return {
       case: testCase.name,
-      firstStatus: failure,
-      retryStatus: success,
+      firstStatus,
+      retryAction,
+      retryPending,
+      retryStatus,
+      keyboardOperable: true,
+      draftEditableAfterError: !uncertain,
       draftPreserved: true,
       attempts: attempts.length,
       sameOperationKeyAndPayload: true,
@@ -165,6 +211,7 @@ async function runCase(browser, testCase, evidenceDir) {
       verdict: exactlyOneWrite ? 'PASS' : 'REJECTED_DUPLICATE',
     };
   } finally {
+    for (const gate of responseGates) gate.resolve();
     try {
       await context?.close();
     } finally {

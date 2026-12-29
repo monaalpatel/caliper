@@ -1,11 +1,13 @@
 ---
 name: caliper-copy
-description: Write, edit, and audit interface copy (buttons, headings, empty states, errors, destructive confirmations, permission prompts, toggles, helper text) using Apple HIG clarity and zero-fluff microcopy rules. Use whenever creating or tightening any visible UI string.
+description: Write and audit interface copy using a product voice chart, glossary, and tone by situation. Use for UX writing, terminology and voice guides, buttons, onboarding, error and retry flows, confirmations, permissions, and other visible or accessible UI strings.
 ---
 
 # Caliper Copy
 
 Every word in an interface competes for attention. An interface shows what the user can do — it does not narrate itself.
+
+Read the project's existing writing guidance and the [voice chart and glossary](../templates/DESIGN.md#3-product-voice-and-glossary) in `.caliper/DESIGN.md` or root `DESIGN.md`. For multi-state flows and voice or terminology work, load the [product writing workflow](./references/product-writing.md). For a single string, use the relevant existing rule and product term.
 
 ## 1. Strip Explanatory Copy
 
@@ -23,7 +25,7 @@ Every word in an interface competes for attention. An interface shows what the u
 | :--- | :--- | :--- | :--- |
 | **Buttons** | Specific verb + object (1–3 words) | `OK`, `Submit`, `Yes`, `Process`, `Continue` | `Save Changes`, `Delete Payment`, `Send Invite`, `Export PDF` |
 | **Empty states** | Context/value + single first action | `No data found.` | `No bookings yet.` + `New Booking` |
-| **Errors** | Plain-language cause + calm recovery step (never blame, zero raw codes/jargon, no `Oops!`) | `Invalid input (403). Auth failed.` | `That password doesn't match. Try again or reset it below.` |
+| **Errors** | Known outcome or honest uncertainty + an available recovery action | `Invalid input (403). Auth failed.` | `That password doesn't match` + `Reset password` |
 | **Destructive dialogs** | `[Action + Object]?` + permanent consequence + explicit buttons | `Are you sure you want to delete this?` `[Yes] [No]` | `Delete "Q4 Roadmap"? All tasks and files inside will be removed permanently.` `[Delete Project] [Cancel]` |
 | **Permissions** | User benefit first, then request | `App wants notification access.` | `Get notified when your export finishes. Allow notifications.` |
 | **Changes / deltas** | Include comparison baseline | `+12%` | `+12% vs last month` |
@@ -38,7 +40,7 @@ Every word in an interface competes for attention. An interface shows what the u
 - **One word per concept:** Lock domain nouns globally — never mix `Workspace` / `Team` / `Organization` for the same entity.
 - **Ban AI & marketing clichés:** `seamlessly`, `effortlessly`, `unlock`, `supercharge`, `empower`, `delve`, `elevate`, `game-changing`, `AI-powered`, `magic`.
 - **Accessible labels:** Every icon-only button gets a crisp `aria-label` matching its action verb + object (`Close dialog`, `Delete row`).
-- **Scannable length:** Aim for **~8–12 words** per hint, error, or confirmation line in plain everyday language (skip idioms and nested clauses).
+- **Scannable length:** Use the shortest wording that preserves the outcome, recovery action and any consequence. Treat word counts as editing prompts and verify fit with actual text, viewport and locale.
 
 ## 4. Review Output & Self-Audit
 
@@ -50,8 +52,4 @@ When auditing existing UI strings, **quantify defects before rewriting** (counts
 - Keep high-stakes financial/destructive confirmation dialogs minimal (entity, amount, mode, date + explicit verb buttons — no fluff paragraphs).
 - **Match Backend mutation states & retention policies:** map [`caliper-api`](../../caliper-backend/caliper-api/SKILL.md) outcomes directly to UI copy — **pending/accepted** (`"Saving…"` / `"Check status"`), **durably completed** (`"Saved"` only after the promised storage guarantee is met), and **uncertain** (`"Status unknown. Check status before trying again."`, never imply safe blind resubmission). Match **Delete** (permanent) vs **Archive / Remove** (recoverable) wording strictly to the real restore and retention policy.
 
-Before finalizing any string:
-1. Understood in **< 2 seconds**?
-2. Trimmed at least **30%** of filler words?
-3. Does every error state a **next step**?
-4. Do all buttons name the **exact outcome** on click?
+Before finalizing a string, edit in four passes: **purposeful** (serves the user's task) → **concise** (earns its space, front-loads signal words) → **conversational** (sounds natural read aloud, active voice) → **clear** (specific terms, clear out of context). For a flow, also check that recovery actions exist when advertised, that the same terms appear in visible and accessible labels, and that completion copy matches the observed result. Use [Caliper Audit](../caliper-audit/SKILL.md) for rendered and assistive-technology checks.

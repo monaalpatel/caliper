@@ -24,6 +24,10 @@ Its **design-engineering principles and synthesized documentation** build on pub
 
   - Poteto Mode, Statechart, and the formal verification creation and maintenance workflows informed Caliper's task playbooks and verifier references. Caliper's save and retry model is based on its own browser fixture.
 
+- **`ux-writing-skill`** — Copyright (c) 2026 Christopher Greer
+  - License: [MIT](https://github.com/content-designer/ux-writing-skill/blob/4fe50e7/LICENSE)
+  - Influence / changes made: The [UX writing references](https://github.com/content-designer/ux-writing-skill/tree/4fe50e7/references) informed Caliper's original product voice chart, four-pass editing order, situation-based tone guidance, accessibility/localization copy checks, and review of copy across a full flow.
+
 ## Apache-2.0-Licensed Influences
 
 - **`goose`** — Copyright 2024 Block, Inc.

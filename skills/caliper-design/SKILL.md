@@ -13,7 +13,7 @@ One entry point for all design-engineering work. Load **only the module(s)** the
 | :--- | :--- |
 | New screen, redesign, spacing/color/type/icons, imagery, Liquid Glass, bento cards, removing AI slop | [`./caliper-craft/SKILL.md`](./caliper-craft/SKILL.md) |
 | Building, choreographing, optimizing, auditing, or cutting animations and gestures | [`./caliper-motion/SKILL.md`](./caliper-motion/SKILL.md) |
-| Buttons, empty states, errors, destructive dialogs, permissions, trimming explanatory copy | [`./caliper-copy/SKILL.md`](./caliper-copy/SKILL.md) |
+| Product voice, terminology, tone, and microcopy for errors, recovery, confirmations or other UI states | [`./caliper-copy/SKILL.md`](./caliper-copy/SKILL.md) |
 | Accessibility, visual regression, contrast/tap-target scorecard, worst-case data, CLS, mobile-native feel, taste rules | [`./caliper-audit/SKILL.md`](./caliper-audit/SKILL.md) |
 | Forms, comboboxes, data grids, calendars, toasts, theming tokens, library picks, Mantine MCP patterns | [`./caliper-systems/SKILL.md`](./caliper-systems/SKILL.md) |
 | Pre-build UI research, 2–3 live design variants behind a switcher, optional Expo/Swift notes | [`./caliper-prototype/SKILL.md`](./caliper-prototype/SKILL.md) |
