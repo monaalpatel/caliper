@@ -18,6 +18,8 @@ Walk down and stop at the first option that fully works:
 6. **Otherwise:** minimum clean code that works.
 
 - **Never cut:** trust-boundary validation, data-loss error handling, transactions, security, accessibility, or explicit user requirements.
+- **Subtract before you add:** remove dead weight, redundant validators, and stub references first, then build on the simpler base.
+- **Build the lever:** for non-trivial sweeps, migrations, or checks, write the smallest rerunnable script or test instead of working by hand — it becomes the artifact a reviewer can rerun.
 - **Shortcuts with known limits** earn one inline comment: `shortcut: <limit>, <when to upgrade>`.
 - **Fix root causes once:** before fixing a bug, grep **every caller** of the function you touch and fix it cleanly in shared code.
 - **No placeholders:** never ship `TODO`, `FIXME`, `HACK`, or mock stubs in production paths.
