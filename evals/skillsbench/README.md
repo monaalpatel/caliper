@@ -12,6 +12,6 @@ Use Python 3.12 and a recent authenticated Codex CLI with `debug prompt-input` a
 
 The layout trace checks the computed session window and contributors. The delayed-delivery case checks result counts and successful execution of the fixture's CLI. The ordinary inventory task is a negative activation control. Activation is based on completed skill-file reads visible in the Codex command trace. A missing read is scored as missed activation for a positive case. The no-skill arm has no applicable activation score.
 
-For fast grader checks without a model call, run `python3 -m unittest discover -s evals/skillsbench -p test_harness.py`. The model runner returns a nonzero exit on incomplete trials. Per-task failures and missed activation are reported as measured outcomes.
+For fast grader checks without a model call, run `python3 -m unittest discover -s evals/skillsbench -p test_harness.py`. The model runner returns a nonzero exit on incomplete trials. It reports attempted trials and a matched comparison that excludes the entire task-and-repeat group if any arm is incomplete. Rebuild that comparison offline with `python3 evals/skillsbench/run.py --summarize-report /path/to/report.json`.
 
 Use [SkillsBench](https://github.com/benchflow-ai/skillsbench) for the broader published benchmark. This pilot covers Caliper's layout-trace and delayed-work routes. Small samples and a single Codex model support reporting observed outcomes, with limited generalization to other tasks or hosts.

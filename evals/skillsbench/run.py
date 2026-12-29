@@ -170,7 +170,9 @@ def evaluate_trial(task, arm, repeat, snapshots, flags, args, evidence, prefix) 
         completed = next((event for event in reversed(events) if event.get("type") == "turn.completed"), None)
         if result.returncode or completed is None:
             (evidence / f"{name}.stderr").write_text(result.stderr, encoding="utf-8")
-            return {**row, "error": f"runner did not complete (exit {result.returncode})"}
+            failure = next((event for event in reversed(events) if event.get("type") == "turn.failed"), {})
+            error = failure.get("error", {}).get("message") or f"runner did not complete (exit {result.returncode})"
+            return {**row, "error": error}
         return {**row, "usage": completed.get("usage"), **grade_trial(task, arm, expected, events)}
 
 
@@ -190,15 +192,48 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def summarize_matched(rows: list[dict]) -> dict:
+    groups: dict[tuple[int, str], dict[str, dict]] = {}
+    for row in rows:
+        group = groups.setdefault((row["repeat"], row["task"]), {})
+        arm = row["arm"]
+        if arm not in ARMS or arm in group:
+            raise ValueError(f"Unexpected or duplicate arm {arm!r} for {row['task']} repeat {row['repeat']}.")
+        group[arm] = row
+
+    matched = []
+    excluded = []
+    for (repeat, task), group in sorted(groups.items()):
+        incomplete = [arm for arm in ARMS if arm not in group or "error" in group[arm]]
+        if incomplete:
+            excluded.append({"repeat": repeat, "task": task, "incomplete_arms": incomplete})
+        else:
+            matched.extend(group.values())
+
+    scores = summarize(matched)
+    for arm, score in scores.items():
+        eligible = [row for row in matched if row["arm"] == arm and row["activation_pass"] is not None]
+        score["positive_trials"] = sum(row["expected_skill"] is not None for row in eligible)
+        score["negative_trials"] = sum(row["expected_skill"] is None for row in eligible)
+    return {"matched_groups": len(matched) // len(ARMS), "excluded_groups": excluded, "arms": scores}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", required=True, help="Git revision for the current Caliper arm")
-    parser.add_argument("--model", required=True, help="One Codex model used for every arm")
-    parser.add_argument("--out", required=True, type=Path, help="New evidence directory")
+    parser.add_argument("--baseline", help="Git revision for the current Caliper arm")
+    parser.add_argument("--model", help="One Codex model used for every arm")
+    parser.add_argument("--out", type=Path, help="New evidence directory")
+    parser.add_argument("--summarize-report", type=Path, help="Compare completed groups in a saved report offline")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--timeout", type=int, default=90)
     args = parser.parse_args()
+    if args.summarize_report:
+        report = json.loads(args.summarize_report.read_text(encoding="utf-8"))
+        print(json.dumps(summarize_matched(report["trials"]), indent=2))
+        return 0
+    if not (args.baseline and args.model and args.out):
+        parser.error("running trials requires --baseline, --model and --out")
     if min(args.repeats, args.jobs, args.timeout) < 1:
         parser.error("repeats, jobs and timeout must be positive")
     revision = subprocess.check_output(["git", "rev-parse", args.baseline + "^{commit}"],
@@ -231,9 +266,10 @@ def main() -> int:
                 rows.append(row)
                 print(row["task"], row["arm"], row.get("error", row.get("task_pass")), flush=True)
     report = {"model": args.model, "runner": version, "baseline": revision, "skill_tree_sha256": hashes,
-              "repeats": args.repeats, "summary": summarize(rows), "trials": rows}
+              "repeats": args.repeats, "summary": summarize(rows),
+              "matched": summarize_matched(rows), "trials": rows}
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report["summary"], indent=2))
+    print(json.dumps({"summary": report["summary"], "matched": report["matched"]}, indent=2))
     return int(any("error" in row for row in rows))
 
 

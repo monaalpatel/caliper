@@ -3,7 +3,7 @@ import json
 import unittest
 
 from cases import SCENARIOS, delivery_grade, layout_grade
-from run import grade_trial
+from run import ARMS, grade_trial, summarize_matched
 
 
 def command(command_line, output):
@@ -47,3 +47,18 @@ class BenchmarkTests(unittest.TestCase):
         self.assertTrue(grade_trial("layout-trace", "updated", available, [skill])["activation_pass"])
         self.assertFalse(grade_trial("layout-trace", "updated", available, [listing])["activation_pass"])
         self.assertIsNone(grade_trial("stock-total", "no-skill", set(), [answer])["activation_pass"])
+
+    def test_compare_drops_the_whole_group_when_an_arm_is_incomplete(self):
+        rows = [{"task": "layout-trace", "arm": arm, "repeat": repeat,
+                 "task_pass": arm == "updated", "expected_skill": "caliper-audit",
+                 "activation_pass": None if arm == "no-skill" else arm == "updated"}
+                for repeat in (1, 2) for arm in ARMS]
+        rows[-2]["error"] = "provider unavailable"
+        result = summarize_matched(rows)
+        self.assertEqual(result["matched_groups"], 1)
+        self.assertEqual(result["excluded_groups"], [
+            {"repeat": 2, "task": "layout-trace", "incomplete_arms": ["current"]},
+        ])
+        self.assertEqual(result["arms"]["updated"]["task_pass"], 1)
+        self.assertEqual(result["arms"]["updated"]["positive_trials"], 1)
+        self.assertEqual(result["arms"]["no-skill"]["positive_trials"], 0)
