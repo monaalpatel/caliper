@@ -20,7 +20,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Caliper" />
-  <meta property="og:title" content="Caliper — AI Coding Agent Plugin &amp; Agent Skills" />
+  <meta property="og:title" content="Caliper: Agent Skills Plugin for AI Coding Agents" />
   <meta property="og:description" content="One standard, not a pile of skills: 3 conflict-free routers (Design, Backend, Security), 19 modules, and zero-dependency Python CLI checkers." />
   <meta property="og:url" content="https://monaalpatel.github.io/caliper/" />
   <meta property="og:image" content="https://monaalpatel.github.io/caliper/assets/why-caliper.png" />
@@ -30,7 +30,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Caliper — AI Coding Agent Plugin &amp; Agent Skills" />
+  <meta name="twitter:title" content="Caliper: Agent Skills Plugin for AI Coding Agents" />
   <meta name="twitter:description" content="Unified Design (Apple HIG, WCAG 2.2), Backend (APIs, DB, migrations), and Security (OWASP 2025, STRIDE, pre-push &amp; Ship Gate) for AI coding agents." />
   <meta name="twitter:image" content="https://monaalpatel.github.io/caliper/assets/why-caliper.png" />
 
@@ -784,6 +784,10 @@
     }
 
     .plate-2x1 { aspect-ratio: 2 / 1; }
+    @media (max-width: 640px) {
+      .plate-2x1 { aspect-ratio: 600 / 780; }
+      figcaption span:last-child { display: none; }
+    }
     .plate-4x1 {
       aspect-ratio: 4 / 1;
       border: none;
@@ -1152,6 +1156,8 @@
       .checker-row:hover { background: var(--surface); }
     }
 
+    .checker-row > * { min-width: 0; }
+
     .checker-row h3 {
       margin: 0;
       font-family: var(--font-mono);
@@ -1236,6 +1242,8 @@
       .install-grid { grid-template-columns: 1fr; gap: 32px; }
     }
 
+    .install-group { min-width: 0; }
+
     .install-group h3 {
       margin: 0 0 16px;
       font-size: 14px;
@@ -1248,7 +1256,10 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
+
+    .cmd-labeled { min-width: 0; }
 
     .cmd-labeled label {
       display: block;
@@ -1451,7 +1462,10 @@
           <span class="crosshair ch-bl" aria-hidden="true"></span>
           <span class="crosshair ch-br" aria-hidden="true"></span>
           <div class="plate plate-2x1">
-            <img src="./assets/why-caliper.svg" width="1280" height="640" alt="One standard, not a pile of skills: overlapping skill files replaced by Caliper's 3 focused routers — caliper-design (6 modules), caliper-backend (6 modules), and caliper-security (7 modules) — with a Read, Build, Verify, Learn loop." />
+            <picture>
+              <source media="(max-width: 640px)" srcset="./assets/why-caliper-mobile.svg" />
+              <img src="./assets/why-caliper.svg" width="1280" height="640" alt="One standard, not a pile of skills: overlapping skill files replaced by Caliper's 3 focused routers — caliper-design (6 modules), caliper-backend (6 modules), and caliper-security (7 modules) — with a Read, Build, Verify, Learn loop." />
+            </picture>
           </div>
         </div>
         <figcaption>

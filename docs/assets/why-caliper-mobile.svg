@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" width="600" height="780" role="img" aria-label="One standard, not a pile of skills: overlapping skill files replaced by three routers (caliper-design, caliper-backend, caliper-security) and a Read, Build, Verify, Learn loop.">
+  <style>
+    .d { font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .m { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+  </style>
+  <defs>
+    <pattern id="gm" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#F1F2F4" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="780" fill="#FFFFFF"/>
+  <rect width="600" height="780" fill="url(#gm)"/>
+
+  <!-- Title -->
+  <text x="300" y="54" class="d" font-size="27" fill="#0A0A0C" text-anchor="middle" font-weight="500" letter-spacing="-0.7">One standard, not a pile of skills</text>
+  <text x="300" y="84" class="d" font-size="16" fill="#4C525E" text-anchor="middle">Your agent loads only the module the task needs</text>
+
+  <!-- Overlapping skill pile -->
+  <text x="32" y="132" class="d" font-size="14" fill="#5E6673" font-weight="500">Overlapping skill files</text>
+
+  <g fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3">
+    <rect x="32" y="146" width="168" height="40" rx="8"/>
+    <rect x="216" y="146" width="168" height="40" rx="8"/>
+    <rect x="400" y="146" width="168" height="40" rx="8"/>
+    <rect x="116" y="198" width="176" height="40" rx="8"/>
+    <rect x="308" y="198" width="176" height="40" rx="8"/>
+  </g>
+  <g class="m" font-size="13" fill="#5E6673" text-anchor="middle">
+    <text x="116" y="171">ui-polish-v2.md</text>
+    <text x="300" y="171">tailwind-old.md</text>
+    <text x="484" y="171">sec-checklist.md</text>
+    <text x="204" y="223">api-best-prac.md</text>
+    <text x="396" y="223">hig-draft.md</text>
+  </g>
+
+  <!-- Connector arrow down -->
+  <line x1="300" y1="248" x2="300" y2="282" stroke="#0D6E67" stroke-width="1.75" stroke-dasharray="4 4"/>
+  <path d="M294 276 L300 284 L306 276" fill="none" stroke="#0D6E67" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3 routers -->
+  <text x="32" y="312" class="d" font-size="14" fill="#0D6E67" font-weight="600">Caliper</text>
+
+  <g>
+    <rect x="32" y="324" width="536" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5"/>
+    <rect x="32" y="338" width="4" height="40" rx="2" fill="#0D6E67"/>
+    <text x="52" y="355" class="m" font-size="17" fill="#0A0A0C" font-weight="500">caliper-design</text>
+    <text x="52" y="377" class="d" font-size="14" fill="#4C525E">Interface, motion, copy, accessibility audit</text>
+    <text x="548" y="363" class="m" font-size="13" fill="#0D6E67" text-anchor="end">6 modules</text>
+  </g>
+
+  <g>
+    <rect x="32" y="404" width="536" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5"/>
+    <rect x="32" y="418" width="4" height="40" rx="2" fill="#0D6E67"/>
+    <text x="52" y="435" class="m" font-size="17" fill="#0A0A0C" font-weight="500">caliper-backend</text>
+    <text x="52" y="457" class="d" font-size="14" fill="#4C525E">Specs, APIs, data, runtime, verification</text>
+    <text x="548" y="443" class="m" font-size="13" fill="#0D6E67" text-anchor="end">6 modules</text>
+  </g>
+
+  <g>
+    <rect x="32" y="484" width="536" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5"/>
+    <rect x="32" y="498" width="4" height="40" rx="2" fill="#0D6E67"/>
+    <text x="52" y="515" class="m" font-size="17" fill="#0A0A0C" font-weight="500">caliper-security</text>
+    <text x="52" y="537" class="d" font-size="14" fill="#4C525E">Secure code, threats, pre-push, ship gate</text>
+    <text x="548" y="523" class="m" font-size="13" fill="#0D6E67" text-anchor="end">7 modules</text>
+  </g>
+
+  <!-- Loop 2x2 -->
+  <text x="32" y="592" class="d" font-size="14" fill="#5E6673" font-weight="500">What happens on each task</text>
+
+  <g>
+    <rect x="32" y="604" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#DCE0E5"/>
+    <text x="48" y="631" class="d" font-size="16" fill="#0A0A0C" font-weight="600">01 · Read</text>
+    <text x="48" y="653" class="d" font-size="13.5" fill="#4C525E">Project rules in .caliper/</text>
+  </g>
+
+  <g>
+    <rect x="308" y="604" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#DCE0E5"/>
+    <text x="324" y="631" class="d" font-size="16" fill="#0A0A0C" font-weight="600">02 · Build</text>
+    <text x="324" y="653" class="d" font-size="13.5" fill="#4C525E">With the matching module</text>
+  </g>
+
+  <g>
+    <rect x="32" y="680" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#DCE0E5"/>
+    <text x="48" y="707" class="d" font-size="16" fill="#0A0A0C" font-weight="600">03 · Verify</text>
+    <text x="48" y="729" class="d" font-size="13.5" fill="#4C525E">Checks and evidence</text>
+  </g>
+
+  <g>
+    <rect x="308" y="680" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#0D6E67" stroke-width="1.25"/>
+    <text x="324" y="707" class="d" font-size="16" fill="#0D6E67" font-weight="600">04 · Learn</text>
+    <text x="324" y="729" class="d" font-size="13.5" fill="#4C525E">Lessons saved for next time</text>
+  </g>
+</svg>
