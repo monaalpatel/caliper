@@ -8,53 +8,53 @@
 .flow{stroke-dasharray:6 8;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
 .on{opacity:0;animation:on 8s ease-in-out infinite}@keyframes on{8%,20%{opacity:1}30%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#E4E0D8"/></pattern></defs>
-<rect width="1280" height="640" fill="#F6F4EF"/><rect width="1280" height="640" fill="url(#g)" opacity=".6"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#F1F2F4"/></pattern></defs>
+<rect width="1280" height="640" fill="#FFFFFF"/><rect width="1280" height="640" fill="url(#g)" opacity=".6"/>
 <g class="up" style="animation-delay:0.00s">
-<text x="640" y="80" class="d" font-size="48" fill="#111318" text-anchor="middle" font-weight="500" letter-spacing="-1.4">One standard, not a pile of skills</text>
-<text x="640" y="116" class="d" font-size="20" fill="#4A4F57" text-anchor="middle" >Your agent loads only the module the task needs</text>
+<text x="640" y="80" class="d" font-size="48" fill="#0A0A0C" text-anchor="middle" font-weight="500" letter-spacing="-1.4">One standard, not a pile of skills</text>
+<text x="640" y="116" class="d" font-size="20" fill="#4C525E" text-anchor="middle" >Your agent loads only the module the task needs</text>
 </g>
-<text x="64" y="166" class="d up" style="animation-delay:0.15s" font-size="16" fill="#555A62" >Overlapping skill files</text>
+<text x="64" y="166" class="d up" style="animation-delay:0.15s" font-size="16" fill="#5E6673" >Overlapping skill files</text>
 <g class="up" style="animation-delay:0.20s">
 <g class="fl" style="animation-delay:-0.00s;animation-duration:5.4s"><g transform="rotate(-5 151 214)">
-<rect x="76" y="192" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="90" y="219" class="m" font-size="13" fill="#555A62" >ui-polish-v2.md</text>
+<rect x="76" y="192" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="90" y="219" class="m" font-size="13" fill="#5E6673" >ui-polish-v2.md</text>
 </g></g>
 </g>
 <g class="up" style="animation-delay:0.24s">
 <g class="fl" style="animation-delay:-0.85s;animation-duration:6.2s"><g transform="rotate(4 313 226)">
-<rect x="238" y="204" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="252" y="231" class="m" font-size="13" fill="#555A62" >tailwind-old.md</text>
+<rect x="238" y="204" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="252" y="231" class="m" font-size="13" fill="#5E6673" >tailwind-old.md</text>
 </g></g>
 </g>
 <g class="up" style="animation-delay:0.28s">
 <g class="fl" style="animation-delay:-1.70s;animation-duration:7.0s"><g transform="rotate(3 167 280)">
-<rect x="92" y="258" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="106" y="285" class="m" font-size="13" fill="#555A62" >sec-checklist.md</text>
+<rect x="92" y="258" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="106" y="285" class="m" font-size="13" fill="#5E6673" >sec-checklist.md</text>
 </g></g>
 </g>
 <g class="up" style="animation-delay:0.32s">
 <g class="fl" style="animation-delay:-2.55s;animation-duration:5.4s"><g transform="rotate(-4 323 294)">
-<rect x="248" y="272" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="262" y="299" class="m" font-size="13" fill="#555A62" >react-rules.md</text>
+<rect x="248" y="272" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="262" y="299" class="m" font-size="13" fill="#5E6673" >react-rules.md</text>
 </g></g>
 </g>
 <g class="up" style="animation-delay:0.36s">
 <g class="fl" style="animation-delay:-3.40s;animation-duration:6.2s"><g transform="rotate(-2 145 348)">
-<rect x="70" y="326" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="84" y="353" class="m" font-size="13" fill="#555A62" >api-best-prac.md</text>
+<rect x="70" y="326" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="84" y="353" class="m" font-size="13" fill="#5E6673" >api-best-prac.md</text>
 </g></g>
 </g>
 <g class="up" style="animation-delay:0.40s">
 <g class="fl" style="animation-delay:-4.25s;animation-duration:7.0s"><g transform="rotate(5 309 362)">
-<rect x="234" y="340" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="248" y="367" class="m" font-size="13" fill="#555A62" >motion-copy.md</text>
+<rect x="234" y="340" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="248" y="367" class="m" font-size="13" fill="#5E6673" >motion-copy.md</text>
 </g></g>
 </g>
 <g class="up" style="animation-delay:0.44s">
 <g class="fl" style="animation-delay:-5.10s;animation-duration:5.4s"><g transform="rotate(-3 227 412)">
-<rect x="152" y="390" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-dasharray="4 3"/>
-<text x="166" y="417" class="m" font-size="13" fill="#555A62" >hig-draft.md</text>
+<rect x="152" y="390" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DCE0E5" stroke-dasharray="4 3"/>
+<text x="166" y="417" class="m" font-size="13" fill="#5E6673" >hig-draft.md</text>
 </g></g>
 </g>
 <g class="reveal" style="animation-delay:1.10s"><path class="flow" style="animation-delay:-0.0s" d="M424 314C476 314 478 220 534 220" fill="none" stroke="#0D6E67" stroke-width="2" stroke-linecap="round"/></g><circle class="dot" style="animation-delay:1.58s" cx="537" cy="220" r="3.5" fill="#0D6E67"/>
@@ -62,55 +62,55 @@
 <g class="reveal" style="animation-delay:1.34s"><path class="flow" style="animation-delay:-0.9s" d="M424 314C476 314 478 400 534 400" fill="none" stroke="#0D6E67" stroke-width="2" stroke-linecap="round"/></g><circle class="dot" style="animation-delay:1.82s" cx="537" cy="400" r="3.5" fill="#0D6E67"/>
 <text x="540" y="166" class="d up" style="animation-delay:1.50s" font-size="16" fill="#0D6E67" font-weight="500">Caliper</text>
 <g class="up" style="animation-delay:1.62s">
-<rect x="540" y="182" width="676" height="76" rx="12" fill="#FFFFFF" stroke="#CFCAC0" />
+<rect x="540" y="182" width="676" height="76" rx="12" fill="#FFFFFF" stroke="#DCE0E5" />
 <rect x="540" y="202" width="4" height="36" rx="2" fill="#0D6E67"/>
-<text x="568" y="215" class="m" font-size="20" fill="#111318" >caliper-design</text>
-<text x="568" y="241" class="d" font-size="16" fill="#4A4F57" >Interface, motion, copy, accessibility audit</text>
+<text x="568" y="215" class="m" font-size="20" fill="#0A0A0C" >caliper-design</text>
+<text x="568" y="241" class="d" font-size="16" fill="#4C525E" >Interface, motion, copy, accessibility audit</text>
 <text x="1124" y="226" class="d" font-size="15" fill="#0D6E67" >6 modules</text>
 </g>
 <g class="up" style="animation-delay:1.74s">
-<rect x="540" y="272" width="676" height="76" rx="12" fill="#FFFFFF" stroke="#CFCAC0" />
+<rect x="540" y="272" width="676" height="76" rx="12" fill="#FFFFFF" stroke="#DCE0E5" />
 <rect x="540" y="292" width="4" height="36" rx="2" fill="#0D6E67"/>
-<text x="568" y="305" class="m" font-size="20" fill="#111318" >caliper-backend</text>
-<text x="568" y="331" class="d" font-size="16" fill="#4A4F57" >Specs, APIs, data, runtime, verification</text>
+<text x="568" y="305" class="m" font-size="20" fill="#0A0A0C" >caliper-backend</text>
+<text x="568" y="331" class="d" font-size="16" fill="#4C525E" >Specs, APIs, data, runtime, verification</text>
 <text x="1124" y="316" class="d" font-size="15" fill="#0D6E67" >6 modules</text>
 </g>
 <g class="up" style="animation-delay:1.86s">
-<rect x="540" y="362" width="676" height="76" rx="12" fill="#FFFFFF" stroke="#CFCAC0" />
+<rect x="540" y="362" width="676" height="76" rx="12" fill="#FFFFFF" stroke="#DCE0E5" />
 <rect x="540" y="382" width="4" height="36" rx="2" fill="#0D6E67"/>
-<text x="568" y="395" class="m" font-size="20" fill="#111318" >caliper-security</text>
-<text x="568" y="421" class="d" font-size="16" fill="#4A4F57" >Secure code, threats, pre-push, ship gate</text>
+<text x="568" y="395" class="m" font-size="20" fill="#0A0A0C" >caliper-security</text>
+<text x="568" y="421" class="d" font-size="16" fill="#4C525E" >Secure code, threats, pre-push, ship gate</text>
 <text x="1124" y="406" class="d" font-size="15" fill="#0D6E67" >7 modules</text>
 </g>
-<text x="64" y="492" class="d up" style="animation-delay:2.15s" font-size="16" fill="#555A62" >What happens on each task</text>
+<text x="64" y="492" class="d up" style="animation-delay:2.15s" font-size="16" fill="#5E6673" >What happens on each task</text>
 <g class="up" style="animation-delay:2.25s">
-<rect x="64" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#CFCAC0" />
-<text x="84" y="536" class="d" font-size="19" fill="#111318" font-weight="500">Read</text>
-<text x="84" y="560" class="d" font-size="14" fill="#4A4F57" >Project rules in .caliper/</text>
+<rect x="64" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5" />
+<text x="84" y="536" class="d" font-size="19" fill="#0A0A0C" font-weight="500">Read</text>
+<text x="84" y="560" class="d" font-size="14" fill="#4C525E" >Project rules in .caliper/</text>
 </g>
 <rect class="on" style="animation-delay:2.9s" x="64" y="508" width="268" height="68" rx="10" fill="#0D6E67" fill-opacity=".07" stroke="#0D6E67" stroke-width="2"/>
 <path class="fade" style="animation-delay:2.36s" d="M338 542h12m-5-5l5 5-5 5" fill="none" stroke="#0D6E67" stroke-width="1.5"/>
 <g class="up" style="animation-delay:2.40s">
-<rect x="356" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#CFCAC0" />
-<text x="376" y="536" class="d" font-size="19" fill="#111318" font-weight="500">Build</text>
-<text x="376" y="560" class="d" font-size="14" fill="#4A4F57" >With the matching module</text>
+<rect x="356" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5" />
+<text x="376" y="536" class="d" font-size="19" fill="#0A0A0C" font-weight="500">Build</text>
+<text x="376" y="560" class="d" font-size="14" fill="#4C525E" >With the matching module</text>
 </g>
 <rect class="on" style="animation-delay:4.9s" x="356" y="508" width="268" height="68" rx="10" fill="#0D6E67" fill-opacity=".07" stroke="#0D6E67" stroke-width="2"/>
 <path class="fade" style="animation-delay:2.51s" d="M630 542h12m-5-5l5 5-5 5" fill="none" stroke="#0D6E67" stroke-width="1.5"/>
 <g class="up" style="animation-delay:2.55s">
-<rect x="648" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#CFCAC0" />
-<text x="668" y="536" class="d" font-size="19" fill="#111318" font-weight="500">Verify</text>
-<text x="668" y="560" class="d" font-size="14" fill="#4A4F57" >Checks and evidence</text>
+<rect x="648" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5" />
+<text x="668" y="536" class="d" font-size="19" fill="#0A0A0C" font-weight="500">Verify</text>
+<text x="668" y="560" class="d" font-size="14" fill="#4C525E" >Checks and evidence</text>
 </g>
 <rect class="on" style="animation-delay:6.9s" x="648" y="508" width="268" height="68" rx="10" fill="#0D6E67" fill-opacity=".07" stroke="#0D6E67" stroke-width="2"/>
 <path class="fade" style="animation-delay:2.66s" d="M922 542h12m-5-5l5 5-5 5" fill="none" stroke="#0D6E67" stroke-width="1.5"/>
 <g class="up" style="animation-delay:2.70s">
-<rect x="940" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#CFCAC0" />
-<text x="960" y="536" class="d" font-size="19" fill="#111318" font-weight="500">Learn</text>
-<text x="960" y="560" class="d" font-size="14" fill="#4A4F57" >Lessons saved for next time</text>
+<rect x="940" y="508" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#DCE0E5" />
+<text x="960" y="536" class="d" font-size="19" fill="#0A0A0C" font-weight="500">Learn</text>
+<text x="960" y="560" class="d" font-size="14" fill="#4C525E" >Lessons saved for next time</text>
 </g>
 <rect class="on" style="animation-delay:8.9s" x="940" y="508" width="268" height="68" rx="10" fill="#0D6E67" fill-opacity=".07" stroke="#0D6E67" stroke-width="2"/>
 <g class="fade" style="animation-delay:2.85s"><path class="flow" d="M1074 576V590H198V580m-5 5l5-5 5 5" fill="none" stroke="#0D6E67" stroke-width="1.5"/></g>
-<text x="64" y="620" class="m" font-size="15" fill="#111318" >npx skills add monaalpatel/caliper --global</text>
-<text x="1216" y="620" class="d" font-size="15" fill="#555A62" text-anchor="end">MIT license, zero runtime dependencies</text>
+<text x="64" y="620" class="m" font-size="15" fill="#0A0A0C" >npx skills add monaalpatel/caliper --global</text>
+<text x="1216" y="620" class="d" font-size="15" fill="#5E6673" text-anchor="end">MIT license, zero runtime dependencies</text>
 <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1NjgwMjA5ZC1mYzY1LTQ1ZTYtYmE0OS04Yjk4ZmNlMjU4OGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHXTzbmPV+D1g6/vJXTLiaUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyODUzYzkzYS04NzBjLTQ4ZTEtOGJiMy02ZGNiYTBiNWM2MGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNodO1jlGG3fopTjuelwoWAdQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghlfueVOX0vWGO+Fvl9N89RemkMRJPbMG+FE9GEVBVIKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaInOJytTw+WItAEc/bJ/mLIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPn8Eox/hq1hmh6It8APvI4v6bOvds04Y8YDXZ5bU/NZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSNDZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU2ODAyMDlkLWZjNjUtNDVlNi1iYTQ5LThiOThmY2UyNTg4Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZhNDgwNzVjLTAxYzctNDRhNy1hY2Q3LWY2YzFmZWJkMTRiOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCGV+55U5fS9YY74W+X03z1F6aQxEk9swb4UT0YRUFUgqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQo+xNuxVSKqL9LE2GQGvpTIe04g4lluXjjHcHvTpjQGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggM1KALyL/yizL4fQV6T0+snHPbUa2X3j2vZSDmFpGGoh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEXzlWqg/2x7vQ460DE+4rV14k+Qkz1cJZbWZg0VsAt8iRWV4U4jtOg9uTUO0x1Fr/SWmuKKRuUxsJ1hmRVYRcY=</c2pa:manifest></metadata></svg>
