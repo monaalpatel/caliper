@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h1 align="center">Caliper — AI Coding Agent Plugin &amp; Agent Skills</h1>
+<h1 align="center">Caliper Agent Skills for AI Coding Agents</h1>
 
 <p align="center">
   <strong>Design (Apple HIG, WCAG 2.2) · Backend (APIs, DB, migrations) · Security (OWASP 2025, STRIDE, pre-push)</strong>
@@ -21,10 +21,10 @@
 </p>
 
 <p align="center">
-  <a href="https://monaalpatel.github.io/caliper/">Website</a> ·
+  <a href="https://monaalpatel.github.io/caliper/">Caliper website</a> ·
   <a href="#why-caliper">Why</a> ·
   <a href="#install">Install</a> ·
-  <a href="#quick-start">Quick Start</a> ·
+  <a href="#quick-start-clean-caliper-layout">Quick Start</a> ·
   <a href="#modules">Modules</a> ·
   <a href="#reinforcement-loop">Reinforcement Loop</a> ·
   <a href="#mcp-integration">MCP</a> ·
@@ -35,7 +35,7 @@
 
 ---
 
-**Caliper** is a lightweight, open-source **engineering plugin and Agent Skills pack for AI coding agents** — including **Claude Code, Cursor, OpenAI Codex, GitHub Copilot, OpenCode, Devin AI, and Antigravity** — built around one unified standard spanning **Design**, **Backend**, and **Security**.
+**Caliper Agent Skills** is an open-source engineering plugin for AI coding agents, with skills for **design, backend, and security**. Caliper uses the [Agent Skills format](https://agentskills.io/) and works with compatible tools including Claude Code, Cursor, OpenAI Codex, GitHub Copilot, OpenCode, Devin AI, and Antigravity.
 
 Instead of dumping 60+ overlapping skill folders into every repository, Caliper ships three compact, conflict-free routers (**`caliper-design`**, **`caliper-backend`**, and **`caliper-security`**, **19 focused modules / 22 skills total**), four zero-dependency Python CLI checkers (`check_hig.py`, `check_security.py`, `check_prepush.py`, `check_release_evidence.py`), CI validation, and continuous `.caliper/` reinforcement loops.
 
