@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 220 220" width="220" height="220" role="img" aria-label="Caliper — Precision Design, Backend, and Security">
+  <style>
+    .logo-in {
+      animation: logoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .carriage-slide {
+      animation: carriageSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.34s backwards;
+    }
+    .stack-in {
+      animation: stackIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes logoIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes carriageSlide {
+      from { transform: translateX(18px); }
+      to { transform: translateX(0); }
+    }
+    @keyframes stackIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="tile-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#222732"/>
+      <stop offset="52%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#0C0F14"/>
+    </linearGradient>
+    <radialGradient id="studio-light" cx="28%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.01"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="198">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E6EBF1"/>
+      <stop offset="100%" stop-color="#BFC8D6"/>
+    </linearGradient>
+    <linearGradient id="carriage" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="198">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#D7DFE9"/>
+      <stop offset="100%" stop-color="#AEB8C8"/>
+    </linearGradient>
+    <linearGradient id="bevel-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="pin" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="58%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </radialGradient>
+  </defs>
+
+  <g class="logo-in">
+    <rect x="20" y="20" width="216" height="216" rx="50" fill="url(#tile-bg)"/>
+    <rect x="20" y="20" width="216" height="216" rx="50" fill="url(#studio-light)"/>
+    <rect x="21" y="21" width="214" height="214" rx="49" fill="none" stroke="url(#bevel-rim)" stroke-width="2"/>
+
+    <g transform="translate(0, -3)">
+      <path fill="url(#metal)" d="
+        M 59 68
+        H 197
+        A 7 7 0 0 1 204 75
+        V 93
+        A 7 7 0 0 1 197 100
+        H 86
+        V 146
+        L 124 180
+        V 201
+        L 72 162
+        A 10 10 0 0 1 68 154
+        V 100
+        H 59
+        A 7 7 0 0 1 52 93
+        V 75
+        A 7 7 0 0 1 59 68
+        Z
+      "/>
+
+      <g fill="#141820" fill-opacity="0.72">
+        <rect x="98" y="84" width="3.5" height="16" rx="1.75"/>
+        <rect x="112" y="80" width="3.5" height="20" rx="1.75"/>
+        <rect x="126" y="84" width="3.5" height="16" rx="1.75"/>
+      </g>
+
+      <g class="carriage-slide">
+        <path fill="url(#carriage)" d="
+          M 157 65
+          H 184
+          A 7 7 0 0 1 191 72
+          V 154
+          A 10 10 0 0 1 187 162
+          L 132 201
+          V 180
+          L 170 146
+          V 100
+          H 157
+          Z
+        "/>
+        <rect x="155" y="68" width="2" height="32" fill="#0F131A" fill-opacity="0.50"/>
+      </g>
+
+      <g>
+        <polygon class="stack-in" style="animation-delay:0.18s" points="128,116 153,128 128,140 103,128" fill="#F1F5F9"/>
+        <path class="stack-in" style="animation-delay:0.24s" d="M 103 139 L 128 151 L 153 139 L 153 146 L 128 158 L 103 146 Z" fill="#94A3B8"/>
+        <path class="stack-in" style="animation-delay:0.30s" d="M 103 154 L 128 166 L 153 154 L 153 161 L 128 173 L 103 161 Z" fill="#38BDF8"/>
+      </g>
+
+      <g class="carriage-slide">
+        <circle cx="174" cy="84" r="9.5" fill="#0E1218" fill-opacity="0.45"/>
+        <circle cx="174" cy="84" r="7.2" fill="url(#pin)"/>
+        <circle cx="171.8" cy="81.8" r="2" fill="#FFFFFF" fill-opacity="0.62"/>
+      </g>
+    </g>
+  </g>
+</svg>
