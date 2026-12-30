@@ -21,6 +21,7 @@
 </p>
 
 <p align="center">
+  <a href="https://monaalpatel.github.io/caliper/">Website</a> ·
   <a href="#why-caliper">Why</a> ·
   <a href="#install">Install</a> ·
   <a href="#quick-start">Quick Start</a> ·
