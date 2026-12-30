@@ -1,62 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Caliper DESIGN.md continuous reinforcement loop">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="Caliper continuous reinforcement loop: Read DESIGN.md, Build with caliper-design, Verify with audit and check_hig.py, Learn by writing back rules">
   <defs>
-    <path id="loop-path-light" d="M 190 92 L 770 92 C 820 92 848 118 848 148 C 848 176 820 192 770 192 L 190 192 C 140 192 112 176 112 148 C 112 118 140 92 190 92 Z"/>
-    <linearGradient id="pulse-grad-light" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="1"/>
-    </linearGradient>
+    <pattern id="grid-loop-l" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E4E0D8" stroke-width="0.75"/>
+    </pattern>
   </defs>
+
   <style>
-    .dash { stroke-dasharray: 6 6; animation: flow 2.4s linear infinite; }
-    @keyframes flow {
-      from { stroke-dashoffset: 24; }
+    /* Purpose: Explanation — continuous feedback cycle on warm drafting paper */
+    .dash-return {
+      stroke-dasharray: 6 5;
+      animation: dashFlow 2.2s linear infinite;
+    }
+    .step-1 { animation: focusStep1 8s ease-in-out infinite; }
+    .step-2 { animation: focusStep2 8s ease-in-out infinite; }
+    .step-3 { animation: focusStep3 8s ease-in-out infinite; }
+    .step-4 { animation: focusStep4 8s ease-in-out infinite; }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 22; }
       to   { stroke-dashoffset: 0; }
     }
+    @keyframes focusStep1 {
+      0%, 22%   { opacity: 1; }
+      28%, 94%  { opacity: 0.68; }
+      100%      { opacity: 1; }
+    }
+    @keyframes focusStep2 {
+      0%, 22%   { opacity: 0.68; }
+      28%, 47%  { opacity: 1; }
+      53%, 100% { opacity: 0.68; }
+    }
+    @keyframes focusStep3 {
+      0%, 47%   { opacity: 0.68; }
+      53%, 72%  { opacity: 1; }
+      78%, 100% { opacity: 0.68; }
+    }
+    @keyframes focusStep4 {
+      0%, 72%   { opacity: 0.68; }
+      78%, 96%  { opacity: 1; }
+      100%      { opacity: 0.68; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .dash { animation: none !important; }
+      .dash-return, .step-1, .step-2, .step-3, .step-4 {
+        animation: none !important;
+        opacity: 1 !important;
+      }
       .mover { display: none; }
     }
   </style>
 
-  <rect x="0" y="0" width="960" height="220" rx="16" fill="#FAF9F6" stroke="#0F172A" stroke-opacity="0.10"/>
+  <!-- Warm bone paper drafting canvas + 32px grid -->
+  <rect x="0.5" y="0.5" width="959" height="239" rx="12" fill="#F6F4EF" stroke="#D5D0C5" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="238" rx="11" fill="url(#grid-loop-l)" opacity="0.65"/>
 
-  <!-- Track lines -->
-  <line x1="210" y1="88" x2="750" y2="88" stroke="#CBD5E1" stroke-width="2"/>
-  <path class="dash" d="M 800 124 V 162 C 800 176 790 184 772 184 H 188 C 170 184 160 176 160 162 V 126" fill="none" stroke="#0284C7" stroke-opacity="0.72" stroke-width="2"/>
-  <!-- Arrowhead back into Read DESIGN.md -->
-  <polygon points="154,132 160,120 166,132" fill="#0284C7"/>
+  <!-- Corner crosshair registration marks -->
+  <g stroke="#0D6E67" stroke-width="1" opacity="0.42">
+    <line x1="28" y1="20" x2="28" y2="34"/><line x1="21" y1="27" x2="35" y2="27"/>
+    <line x1="932" y1="20" x2="932" y2="34"/><line x1="925" y1="27" x2="939" y2="27"/>
+    <line x1="28" y1="206" x2="28" y2="220"/><line x1="21" y1="213" x2="35" y2="213"/>
+    <line x1="932" y1="206" x2="932" y2="220"/><line x1="925" y1="213" x2="939" y2="213"/>
+  </g>
 
-  <!-- Animated signal dot traveling the feedback loop (starts cleanly on path) -->
-  <circle class="mover" cx="800" cy="124" r="4.5" fill="#0284C7">
-    <animateMotion dur="5.2s" repeatCount="indefinite" path="M 0 0 V 38 C 0 52 -10 60 -28 60 H -612 C -630 60 -640 52 -640 38 V 2"/>
+  <!-- Eyebrow drafting index -->
+  <g font-family="'JetBrains Mono', 'SF Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5" letter-spacing="0.3">
+    <text x="56" y="40" fill="#0D6E67">Reinforcement loop · .caliper/</text>
+    <text x="904" y="40" text-anchor="end" fill="#555A62">Max 10 rules / category</text>
+  </g>
+
+  <!-- Forward connector tracks + crisp arrowheads -->
+  <g stroke="#C5BEB1" stroke-width="1.5">
+    <line x1="248" y1="100" x2="270" y2="100"/>
+    <line x1="468" y1="100" x2="490" y2="100"/>
+    <line x1="688" y1="100" x2="710" y2="100"/>
+  </g>
+  <g fill="#0D6E67">
+    <polygon points="274,100 266,95.5 266,104.5"/>
+    <polygon points="494,100 486,95.5 486,104.5"/>
+    <polygon points="714,100 706,95.5 706,104.5"/>
+  </g>
+
+  <!-- Dashed teal return loop from Step 4 back to Step 1 -->
+  <path class="dash-return" d="M 808 140 V 176 C 808 188 798 196 784 196 H 176 C 162 196 152 188 152 176 V 144" fill="none" stroke="#0D6E67" stroke-opacity="0.72" stroke-width="1.75"/>
+  <polygon points="146.5,149 152,138 157.5,149" fill="#0D6E67"/>
+
+  <!-- Animated signal dot traveling the feedback path -->
+  <circle class="mover" cx="808" cy="140" r="4.5" fill="#0D6E67" stroke="#F6F4EF" stroke-width="1.5">
+    <animateMotion dur="5.6s" repeatCount="indefinite" path="M 0 0 V 36 C 0 48 -10 56 -24 56 H -632 C -646 56 -656 48 -656 36 V 4"/>
   </circle>
 
-  <!-- Step 1 -->
-  <g transform="translate(56, 48)">
-    <rect width="196" height="72" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-opacity="0.10"/>
-    <text x="20" y="29" fill="#0284C7" font-family="'SF Mono', ui-monospace, monospace" font-size="11">01 · READ</text>
-    <text x="20" y="51" fill="#111318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="14" font-weight="600">DESIGN.md tokens</text>
-  </g>
-  <!-- Step 2 -->
-  <g transform="translate(274, 48)">
-    <rect width="196" height="72" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-opacity="0.10"/>
-    <text x="20" y="29" fill="#4B5563" font-family="'SF Mono', ui-monospace, monospace" font-size="11">02 · BUILD</text>
-    <text x="20" y="51" fill="#111318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="14" font-weight="600">caliper-design</text>
-  </g>
-  <!-- Step 3 -->
-  <g transform="translate(492, 48)">
-    <rect width="196" height="72" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-opacity="0.10"/>
-    <text x="20" y="29" fill="#4B5563" font-family="'SF Mono', ui-monospace, monospace" font-size="11">03 · VERIFY</text>
-    <text x="20" y="51" fill="#111318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="14" font-weight="600">Audit + check_hig.py</text>
-  </g>
-  <!-- Step 4 -->
-  <g transform="translate(710, 48)">
-    <rect width="194" height="72" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.45"/>
-    <text x="20" y="29" fill="#0284C7" font-family="'SF Mono', ui-monospace, monospace" font-size="11">04 · LEARN</text>
-    <text x="20" y="51" fill="#111318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="14" font-weight="600">Write back rule</text>
+  <!-- Step 1: Read -->
+  <g transform="translate(56, 62)">
+    <g class="step-1">
+      <rect width="192" height="76" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-width="1"/>
+      <rect x="10" y="14" width="3" height="48" rx="1.5" fill="#0D6E67"/>
+      <text x="24" y="31" fill="#0D6E67" font-family="'JetBrains Mono', 'SF Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="500">01 · Read</text>
+      <text x="24" y="55" fill="#111318" font-family="'Space Grotesk', 'Inter', 'SF Pro Text', 'Liberation Sans', sans-serif" font-size="14.5" font-weight="500">DESIGN.md tokens</text>
+    </g>
   </g>
 
-  <!-- Return label -->
-  <rect x="278" y="170" width="404" height="28" rx="14" fill="#FAF9F6" stroke="#0F172A" stroke-opacity="0.10"/>
-  <text x="480" y="188" text-anchor="middle" fill="#4B5563" font-family="'SF Mono', ui-monospace, monospace" font-size="11.5">[YYYY-MM-DD] · Why · Do instead · max 10/group</text>
+  <!-- Step 2: Build -->
+  <g transform="translate(274, 62)">
+    <g class="step-2">
+      <rect width="194" height="76" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-width="1"/>
+      <rect x="10" y="14" width="3" height="48" rx="1.5" fill="#0D6E67"/>
+      <text x="24" y="31" fill="#555A62" font-family="'JetBrains Mono', 'SF Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="500">02 · Build</text>
+      <text x="24" y="55" fill="#111318" font-family="'Space Grotesk', 'Inter', 'SF Pro Text', 'Liberation Sans', sans-serif" font-size="14.5" font-weight="500">caliper-design</text>
+    </g>
+  </g>
+
+  <!-- Step 3: Verify -->
+  <g transform="translate(494, 62)">
+    <g class="step-3">
+      <rect width="194" height="76" rx="8" fill="#FFFFFF" stroke="#CFCAC0" stroke-width="1"/>
+      <rect x="10" y="14" width="3" height="48" rx="1.5" fill="#0D6E67"/>
+      <text x="24" y="31" fill="#555A62" font-family="'JetBrains Mono', 'SF Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="500">03 · Verify</text>
+      <text x="24" y="55" fill="#111318" font-family="'Space Grotesk', 'Inter', 'SF Pro Text', 'Liberation Sans', sans-serif" font-size="14.5" font-weight="500">Audit + check_hig.py</text>
+    </g>
+  </g>
+
+  <!-- Step 4: Learn -->
+  <g transform="translate(714, 62)">
+    <g class="step-4">
+      <rect width="190" height="76" rx="8" fill="#FFFFFF" stroke="#0D6E67" stroke-width="1.25"/>
+      <rect x="10" y="14" width="3" height="48" rx="1.5" fill="#0D6E67"/>
+      <text x="24" y="31" fill="#0D6E67" font-family="'JetBrains Mono', 'SF Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="500">04 · Learn</text>
+      <text x="24" y="55" fill="#111318" font-family="'Space Grotesk', 'Inter', 'SF Pro Text', 'Liberation Sans', sans-serif" font-size="14.5" font-weight="500">Write back rule</text>
+    </g>
+  </g>
+
+  <!-- Return drafting note pill -->
+  <rect x="266" y="182" width="428" height="28" rx="6" fill="#111318"/>
+  <text x="480" y="200" text-anchor="middle" fill="#F6F4EF" font-family="'JetBrains Mono', 'SF Mono', 'Liberation Mono', ui-monospace, monospace" font-size="11.5"><tspan fill="#38BDF8">[YYYY-MM-DD]</tspan> · Why · Do instead · promoted when recurring</text>
 </svg>
