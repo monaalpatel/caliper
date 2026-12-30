@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=4" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=4" />
-    <img src="assets/banner.svg?v=4" alt="Caliper — Precision skills for AI coding agents: Design, Backend, Security" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=7" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=7" />
+    <img src="assets/banner.svg?v=7" alt="Caliper: engineering skills for AI coding agents. Measure twice. Ship once. Design, backend and security." width="100%" />
   </picture>
 </p>
 
@@ -49,7 +49,7 @@ Instead of dumping 60+ overlapping skill folders into every repository, Caliper 
 ## Why Caliper
 
 <p align="center">
-  <img src="assets/social-preview.svg?v=5" alt="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" width="100%" />
+  <img src="assets/why-calipe.svg?v=2" alt="Why Caliper: overlapping skill files replaced by three routers for design, backend and security, with a read, build, verify, learn loop." width="100%" />
 </p>
 
 | Typical Skill Pile | Caliper |
@@ -220,9 +220,9 @@ Every project gets sharper over time instead of repeating the same design mistak
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg?v=2" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg?v=2" />
-    <img src="assets/loop-dark.svg?v=2" alt="Caliper reinforcement loop: Read DESIGN.md, Build with caliper-design, Audit + check_hig.py, Write back rule" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg?v=3" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg?v=3" />
+    <img src="assets/loop-light.svg?v=3" alt="Caliper reinforcement loop: Read DESIGN.md, Build with caliper-design, Verify with Audit and check_hig.py, Learn by writing back rules" width="100%" />
   </picture>
 </p>
 
@@ -421,7 +421,7 @@ Caliper never silently modifies your machine. Pick whichever update path fits yo
 ```text
 caliper/
 ├── .github/                  # CI & release workflows, Dependabot, Issue & PR templates
-├── assets/                   # Unified logo + minimal editorial dark/light banner & loop SVGs
+├── assets/                   # Unified logo + warm drafting-blueprint social preview, banners & loop SVGs
 ├── hooks/                    # Optional SessionStart configs (claude, vscode, devin, cursor, codex)
 ├── rules/AGENTS.md           # Always-on invariants while plugin is enabled
 ├── scripts/
