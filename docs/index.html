@@ -3,35 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Caliper — AI Coding Agent Plugin &amp; Agent Skills for Design, Backend &amp; Security</title>
-  <meta name="description" content="Caliper is a zero-dependency open-source engineering plugin and Agent Skills pack for Claude Code, Cursor, Codex, GitHub Copilot, OpenCode, and Antigravity. Unified Design (Apple HIG, WCAG 2.2), Backend (APIs, DB, migrations), and Security (OWASP 2025, STRIDE, Rust, pre-push &amp; Ship Gate)." />
-  <meta name="keywords" content="caliper plugin, agent skills, ai coding agent, claude code skills, cursor rules, codex, github copilot, antigravity plugin, apple hig, wcag 2.2, owasp 2025, static security scanner, devsecops" />
+  <title>Caliper: Agent Skills Plugin for AI Coding Agents</title>
+  <meta name="description" content="Free, open-source Agent Skills for Claude Code, Cursor, Codex and Copilot: design, backend and security engineering, plus Python CLI checkers." />
   <meta name="author" content="monaalpatel" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="google-site-verification" content="BfWRr4JMYIgXp1zKZ7dStOiowL9Rhf-hui1wr65lPBU" />
-  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://monaalpatel.github.io/caliper/" />
-  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Caliper" />
   <meta property="og:title" content="Caliper — AI Coding Agent Plugin &amp; Agent Skills" />
-  <meta property="og:description" content="Replace 60+ overlapping skill folders with 3 conflict-free routers (Design, Backend, Security) and 4 zero-dependency Python CLI checkers." />
+  <meta property="og:description" content="One standard, not a pile of skills: 3 conflict-free routers (Design, Backend, Security), 19 modules, and zero-dependency Python CLI checkers." />
   <meta property="og:url" content="https://monaalpatel.github.io/caliper/" />
-  <meta property="og:image" content="https://monaalpatel.github.io/caliper/assets/social-preview.png" />
+  <meta property="og:image" content="https://monaalpatel.github.io/caliper/assets/why-caliper.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
-  <meta property="og:image:alt" content="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" />
+  <meta property="og:image:alt" content="One standard, not a pile of skills: overlapping skill files replaced by Caliper's 3 routers — caliper-design, caliper-backend, and caliper-security — with a Read, Build, Verify, Learn loop" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Caliper — AI Coding Agent Plugin &amp; Agent Skills" />
   <meta name="twitter:description" content="Unified Design (Apple HIG, WCAG 2.2), Backend (APIs, DB, migrations), and Security (OWASP 2025, STRIDE, pre-push &amp; Ship Gate) for AI coding agents." />
-  <meta name="twitter:image" content="https://monaalpatel.github.io/caliper/assets/social-preview.png" />
+  <meta name="twitter:image" content="https://monaalpatel.github.io/caliper/assets/why-caliper.png" />
 
   <!-- Structured Data: SoftwareSourceCode -->
   <script type="application/ld+json">
@@ -60,44 +61,99 @@
     }
   </script>
 
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Caliper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An open-source (MIT) engineering plugin and Agent Skills pack with three routers (caliper-design, caliper-backend, and caliper-security), 19 focused modules, and zero-dependency Python CLI checkers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI coding agents does it work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claude Code, Cursor, OpenAI Codex, GitHub Copilot, OpenCode, Devin AI, and Antigravity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Caliper have runtime dependencies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The core CLI checkers use only the Python 3 standard library and run offline. Optional integrations such as Mantine MCP or the Impeccable detector are opt-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the .caliper/ reinforcement loop work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your project stores evolving rules inside .caliper/DESIGN.md, .caliper/RUNBOOK.md, and .caliper/SECURITY.md. On each task the agent reads project rules, loads only the matching module, verifies with CLI checkers, and records confirmed lessons for next time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Caliper replace a security audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The static checkers catch specific high-signal patterns. They do not prove that code is secure, and they do not replace human review or penetration testing."
+          }
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
-      --bg: #f6f4ef;
-      --bg-raised: #ffffff;
-      --bg-muted: #efebe2;
-      --ink: #111318;
-      --ink-2: #4a4f57;
-      --ink-3: #555a62;
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-2: #f4f4f5;
+      --ink: #0a0a0c;
+      --ink-2: #4c525e;
+      --ink-3: #5e6673;
       --accent: #0d6e67;
-      --accent-hover: #0a5a54;
-      --line: #d5d0c5;
-      --line-soft: #e4e0d8;
-      --code-bg: #111318;
-      --code-fg: #f6f4ef;
-      --pin: #38bdf8;
-      --radius: 10px;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --line: rgba(10, 10, 12, 0.09);
+      --line-soft: rgba(10, 10, 12, 0.055);
+      --line-strong: rgba(10, 10, 12, 0.16);
+      --shadow-xs: 0 1px 2px rgba(10, 10, 12, 0.04);
+      --shadow-pill: 0 1px 3px rgba(10, 10, 12, 0.08), 0 0 0 1px rgba(10, 10, 12, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
+      background: var(--bg);
     }
 
     body {
       margin: 0;
       font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
       color: var(--ink);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, rgba(213, 208, 197, 0.35) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(213, 208, 197, 0.35) 1px, transparent 1px);
-      background-size: 32px 32px;
-      line-height: 1.55;
+      background: var(--bg);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       overflow-x: clip;
     }
 
@@ -106,55 +162,74 @@
       left: -9999px;
       top: 12px;
       z-index: 40;
-      background: var(--ink);
-      color: var(--bg);
-      padding: 10px 16px;
-      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-pill);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
       font-size: 14px;
       font-weight: 500;
       text-decoration: none;
     }
 
-    .skip-link:focus {
-      left: 16px;
-    }
+    .skip-link:focus { left: 16px; }
 
-    section[id],
-    #install {
-      scroll-margin-top: 84px;
-    }
+    section[id] { scroll-margin-top: 80px; }
 
     .container {
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
-    @media (max-width: 480px) {
-      .container { padding: 0 16px; }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
     }
 
-    /* Header — refined frosted floating chrome (caliper-craft Liquid Glass) */
+    /* Inline code */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Header — pure white floating Liquid Glass chrome */
     header {
-      border-bottom: 1px solid rgba(17, 19, 24, 0.08);
-      background: rgba(246, 244, 239, 0.80);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms ease;
+    }
+
+    header.is-scrolled {
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom-color: var(--line);
     }
 
     @media (prefers-reduced-transparency: reduce) {
-      header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      header,
+      header.is-scrolled {
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 60px;
+      min-height: 64px;
       gap: 16px;
     }
 
@@ -162,54 +237,60 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
+      line-height: 1;
       text-decoration: none;
       color: var(--ink);
       font-weight: 600;
-      font-size: 19px;
-      letter-spacing: -0.03em;
+      font-size: 16px;
+      letter-spacing: -0.025em;
       white-space: nowrap;
-      min-height: 44px;
       flex-shrink: 0;
-      transition: opacity 140ms ease;
+      transition: opacity 140ms ease, transform 100ms var(--ease-out);
     }
 
     @media (hover: hover) and (pointer: fine) {
-      .brand:hover { opacity: 0.85; }
+      .brand:hover { opacity: 0.72; }
     }
 
+    .brand:active { transform: scale(0.98); }
+
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 28px;
+      height: 28px;
       display: block;
+      border-radius: 7px;
       flex-shrink: 0;
-      border-radius: 9px;
-      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.14);
+    }
+
+    .brand span {
+      display: block;
+      line-height: 1;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 6px;
-      min-width: 0;
+      gap: 4px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 2px;
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
     }
 
     .nav-links a {
-      color: var(--ink-2);
-      text-decoration: none;
-      min-height: 40px;
-      padding: 0 12px;
-      border-radius: 8px;
       display: inline-flex;
       align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 450;
+      line-height: 1;
+      color: var(--ink-2);
+      text-decoration: none;
       white-space: nowrap;
       touch-action: manipulation;
       transition: color 140ms ease, background-color 140ms ease;
@@ -218,69 +299,56 @@
     @media (hover: hover) and (pointer: fine) {
       .nav-links a:hover {
         color: var(--ink);
-        background: rgba(17, 19, 24, 0.05);
+        background: var(--surface-2);
       }
     }
 
-    .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-      text-decoration: none;
-      font-size: 13.5px;
-      letter-spacing: -0.01em;
-      padding: 0 15px;
-      margin-left: 10px;
-      border-radius: 8px;
-      font-weight: 500;
-      min-height: 40px;
+    .btn-github {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
+      min-height: 36px;
+      padding: 0 14px;
+      margin-left: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-decoration: none;
       white-space: nowrap;
       user-select: none;
       touch-action: manipulation;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 1px 2px rgba(17, 19, 24, 0.14);
-      transition:
-        transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 140ms ease,
-        box-shadow 140ms ease;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms var(--ease-out);
     }
 
-    .btn-primary svg {
+    .btn-github svg {
       width: 15px;
       height: 15px;
       display: block;
       flex-shrink: 0;
-      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(-0.5px);
+    }
+
+    .btn-github span {
+      display: block;
+      line-height: 1;
     }
 
     @media (hover: hover) and (pointer: fine) {
-      .btn-primary:hover {
-        background: #20242c;
-        color: #ffffff;
-        transform: translateY(-1px);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.16),
-          0 6px 14px rgba(17, 19, 24, 0.18),
-          0 2px 4px rgba(17, 19, 24, 0.10);
+      .btn-github:hover {
+        background: #22242a;
+        border-color: #22242a;
       }
-      .btn-primary:hover svg { transform: scale(1.06); }
     }
 
-    .btn-primary:active {
-      background: #0d0f13;
-      transform: translateY(0) scale(0.96);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
-      transition-duration: 90ms;
-    }
-
-    @media (pointer: coarse) {
-      .nav-links a,
-      .btn-primary { min-height: 44px; }
+    .btn-github:active {
+      background: #000000;
+      transform: scale(0.96);
     }
 
     .menu-toggle {
@@ -289,17 +357,20 @@
       height: 44px;
       padding: 0;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg-raised);
+      border-radius: var(--radius-md);
+      background: var(--bg);
       color: var(--ink);
       align-items: center;
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
-      flex-shrink: 0;
+      transition: transform 90ms var(--ease-out), background-color 140ms ease;
     }
 
-    .menu-toggle:active { transform: scale(0.96); }
+    .menu-toggle:active {
+      transform: scale(0.95);
+      background: var(--surface-2);
+    }
 
     .mobile-nav {
       display: none;
@@ -311,7 +382,7 @@
     .mobile-nav.is-open {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .mobile-nav a {
@@ -319,288 +390,905 @@
       align-items: center;
       min-height: 44px;
       padding: 0 12px;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       color: var(--ink-2);
       text-decoration: none;
       font-size: 15px;
       font-weight: 500;
     }
 
-    .mobile-nav a:active { background: rgba(13, 110, 103, 0.08); }
+    .mobile-nav a:active { background: var(--surface-2); }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .nav-links { display: none; }
-      .btn-primary { margin-left: 0; }
+      .btn-github { margin-left: 4px; min-height: 40px; padding: 0 12px; }
       .menu-toggle { display: inline-flex; }
+    }
+
+    @media (pointer: coarse) {
+      .nav-links a,
+      .btn-github { min-height: 44px; }
     }
 
     /* Hero */
     .hero {
-      padding: 56px 0 48px;
-      border-top: none;
+      padding: 84px 0 64px;
     }
 
-    @media (max-width: 480px) {
-      .hero { padding: 36px 0 32px; }
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 44px; }
     }
 
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
-      margin: 0 0 16px;
-      letter-spacing: 0.02em;
+    .hero-enter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-enter {
+        animation: heroRise 560ms var(--ease-out) both;
+      }
+      .hero-enter-d1 { animation-delay: 45ms; }
+      .hero-enter-d2 { animation-delay: 95ms; }
+      .hero-enter-d3 { animation-delay: 150ms; }
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(32px, 5.2vw, 54px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      font-size: clamp(36px, 5.2vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
       font-weight: 500;
-      max-width: 16ch;
+      color: var(--ink);
+      max-width: 22ch;
       text-wrap: balance;
     }
 
     .lead {
-      margin: 0 0 28px;
-      font-size: clamp(16px, 1.8vw, 18px);
-      line-height: 1.6;
+      margin: 0 0 36px;
+      font-size: clamp(16px, 1.7vw, 18px);
+      line-height: 1.55;
+      letter-spacing: -0.012em;
       color: var(--ink-2);
-      max-width: 68ch;
+      max-width: 56ch;
     }
 
-    .lead code {
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      background: var(--bg-muted);
-      border: 1px solid var(--line-soft);
-      padding: 1px 6px;
-      border-radius: 5px;
-      color: var(--ink);
-    }
-
-    .install-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+    /* Precision Segmented Control with gliding white spring pill */
+    .install-widget {
+      max-width: 540px;
       margin-bottom: 16px;
     }
 
-    .cmd-box {
+    .seg-row {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      align-items: center;
+      padding: 4px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+    }
+
+    .seg-indicator {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      box-shadow: var(--shadow-pill);
+      pointer-events: none;
+      transform: translateX(4px);
+      width: 0;
+      opacity: 0;
+      transition: transform 260ms var(--ease-spring), width 260ms var(--ease-spring), opacity 140ms ease;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      min-height: 32px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      touch-action: manipulation;
+      transition: color 150ms ease, transform 90ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .seg-btn:hover { color: var(--ink); }
+    }
+
+    .seg-btn:active { transform: scale(0.96); }
+
+    .seg-btn[aria-selected="true"] {
+      color: var(--ink);
+    }
+
+    /* White command instrument */
+    .cmd-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--code-bg);
-      color: var(--code-fg);
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      padding: 0 6px 0 14px;
-      min-height: 48px;
-      border-radius: 8px;
-      width: 100%;
-      max-width: 440px;
-      min-width: 0;
+      min-height: 52px;
+      padding: 6px 6px 6px 16px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-xs);
+      transition: border-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cmd-bar:hover { border-color: rgba(10, 10, 12, 0.28); }
     }
 
     .cmd-text {
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     .cmd-text::-webkit-scrollbar { display: none; }
 
-    .cmd-prompt { color: var(--pin); user-select: none; }
+    .cmd-prompt {
+      color: var(--ink-3);
+      user-select: none;
+      flex-shrink: 0;
+    }
 
+    #hero-cmd {
+      display: inline-block;
+      transition: opacity 160ms ease, transform 180ms var(--ease-out);
+    }
+
+    #hero-cmd.is-swapping {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+
+    /* Tactile white copy button */
     .copy-btn {
-      background: rgba(255, 255, 255, 0.10);
-      color: var(--code-fg);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      min-width: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       min-height: 36px;
-      padding: 0 10px;
+      min-width: 84px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
       user-select: none;
       touch-action: manipulation;
-      transition: background-color 140ms ease, transform 100ms ease-out;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 90ms var(--ease-out);
     }
 
-    .copy-btn:active { transform: scale(0.96); }
+    .copy-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+      color: var(--ink-3);
+      transition: color 140ms ease, transform 180ms var(--ease-spring);
+    }
+
+    .copy-btn .copy-label {
+      display: block;
+      line-height: 1;
+    }
+
     @media (hover: hover) and (pointer: fine) {
-      .copy-btn:hover { background: rgba(255, 255, 255, 0.20); }
+      .copy-btn:hover {
+        background: var(--surface);
+        border-color: var(--line-strong);
+      }
+      .copy-btn:hover svg { color: var(--ink); }
     }
 
-    .btn-ghost {
+    .copy-btn:active {
+      transform: scale(0.95);
+      background: var(--surface-2);
+    }
+
+    .copy-btn.is-copied {
+      color: var(--accent);
+      border-color: rgba(13, 110, 103, 0.32);
+      background: var(--bg);
+    }
+
+    .copy-btn.is-copied svg {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* Compact white icon copy button */
+    .copy-icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0 18px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--line);
-      background: var(--bg-raised);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
+      background: var(--bg);
+      color: var(--ink-3);
+      cursor: pointer;
+      flex-shrink: 0;
       user-select: none;
       touch-action: manipulation;
-      transition: border-color 140ms ease, color 140ms ease, transform 100ms ease-out;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, transform 90ms var(--ease-out);
     }
 
-    .btn-ghost:active { transform: scale(0.97); }
+    .copy-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      transition: transform 180ms var(--ease-spring);
+    }
+
     @media (hover: hover) and (pointer: fine) {
-      .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+      .copy-icon-btn:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
+        background: var(--surface);
+      }
     }
 
-    @media (max-width: 560px) {
-      .cmd-box { max-width: 100%; }
-      .btn-ghost { width: 100%; }
+    .copy-icon-btn:active {
+      transform: scale(0.92);
+      background: var(--surface-2);
     }
 
-    .hosts {
+    .copy-icon-btn.is-copied {
+      color: var(--accent);
+      border-color: rgba(13, 110, 103, 0.35);
+    }
+
+    .copy-icon-btn.is-copied svg {
+      transform: scale(1.08);
+    }
+
+    @media (pointer: coarse) {
+      .seg-btn { min-height: 44px; padding: 0 14px; }
+      .copy-btn { min-height: 44px; }
+      .copy-icon-btn { width: 44px; height: 44px; }
+    }
+
+    .hero-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
       margin: 0;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-3);
-      line-height: 1.7;
     }
 
-    /* Visual showcase */
-    .preview-frame {
-      margin: 32px 0 0;
+    .hero-sub a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero-sub a:hover { color: var(--accent); }
+    }
+
+    /* Architectural Plate with subtle drafting crosshairs (Vercel / Caliper signature) */
+    .figure {
+      margin: 56px 0 0;
+    }
+
+    .plate-wrap {
+      position: relative;
+      padding: 0;
+    }
+
+    .crosshair {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 2;
+      color: rgba(10, 10, 12, 0.28);
+    }
+
+    .crosshair::before,
+    .crosshair::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+    }
+
+    .crosshair::before {
+      top: 5px;
+      left: 0;
+      width: 11px;
+      height: 1px;
+    }
+
+    .crosshair::after {
+      left: 5px;
+      top: 0;
+      width: 1px;
+      height: 11px;
+    }
+
+    .ch-tl { top: -6px; left: -6px; }
+    .ch-tr { top: -6px; right: -6px; }
+    .ch-bl { bottom: -6px; left: -6px; }
+    .ch-br { bottom: -6px; right: -6px; }
+
+    .plate {
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background: var(--bg-muted);
-      aspect-ratio: 2 / 1;
+      background: var(--bg);
     }
 
-    .preview-frame img {
+    .plate-2x1 { aspect-ratio: 2 / 1; }
+    .plate-4x1 { aspect-ratio: 4 / 1; }
+
+    .plate img {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
     }
 
+    .plate-4x1 img { object-fit: contain; }
+
+    figcaption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+    }
+
+    /* Hairline Spec Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 48px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-item {
+      padding: 24px 24px 24px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-item + .spec-item {
+      padding-left: 24px;
+      border-left: 1px solid var(--line-soft);
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .spec-item span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 680px) {
+      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-item { padding: 16px 12px 16px 0; }
+      .spec-item + .spec-item { padding-left: 0; border-left: none; }
+      .spec-item:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line-soft); }
+      .spec-item:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+    }
+
     /* Sections */
     section {
-      padding: 48px 0;
-      border-top: 1px solid var(--line);
+      padding: 72px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .hero { border-top: none; }
+
+    @media (max-width: 640px) {
+      section { padding: 52px 0; }
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    .js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 32px;
+      margin-bottom: 36px;
     }
 
     h2 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: clamp(26px, 3vw, 34px);
       font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--ink);
     }
 
     .section-lead {
-      margin: 0 0 28px;
+      margin: 0;
+      font-size: 15px;
       color: var(--ink-2);
-      max-width: 60ch;
+      max-width: 48ch;
+      letter-spacing: -0.008em;
     }
 
-    .grid-3 {
+    /* Interactive Router Workbench (OpenRouter / Cursor style — pure white) */
+    .workbench {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.35fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    .wb-list {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .wb-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid var(--line-soft);
+      background: var(--bg);
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      touch-action: manipulation;
+      transition: background-color 140ms ease, transform 90ms var(--ease-out);
+    }
+
+    .wb-item:last-child { border-bottom: none; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .wb-item:hover { background: var(--surface); }
+    }
+
+    .wb-item:active { transform: scale(0.99); }
+
+    .wb-item[aria-selected="true"] {
+      background: var(--surface);
+      box-shadow: inset 2px 0 0 var(--ink);
+    }
+
+    .wb-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .wb-item[aria-selected="true"] .wb-num {
+      color: var(--accent);
+    }
+
+    .wb-meta h3 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .wb-meta p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.45;
+    }
+
+    .wb-panel {
+      padding: 28px 32px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+      transition: opacity 180ms ease, transform 200ms var(--ease-out);
+    }
+
+    .wb-panel.is-swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .wb-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .wb-panel-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .wb-panel-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .wb-panel-link:hover { text-decoration: underline; }
+    }
+
+    .wb-desc {
+      margin: 10px 0 20px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .wb-label {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.01em;
+    }
+
+    .module-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .module-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .wb-prompt-box {
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .wb-prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .wb-prompt-text {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      min-width: 0;
+      line-height: 1.5;
     }
 
     @media (max-width: 820px) {
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+      .wb-list {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .wb-item { padding: 16px 20px; }
+      .wb-panel { padding: 24px 20px; }
     }
 
-    .card {
-      background: var(--bg-raised);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
+    /* Reinforcement loop */
+    .loop-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 32px;
+      margin-top: 32px;
     }
 
-    .card-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
+    .loop-col {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .loop-col h3 {
       margin: 0 0 8px;
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      letter-spacing: -0.01em;
-      font-weight: 600;
       font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
     }
 
-    .card p {
+    .loop-col p {
       margin: 0;
       font-size: 14px;
       color: var(--ink-2);
     }
 
-    .card code {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      background: var(--bg-muted);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: var(--ink);
+    @media (max-width: 760px) {
+      .loop-cols { grid-template-columns: 1fr; gap: 20px; }
     }
 
-    .metrics {
+    /* CLI Checkers */
+    .checker-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .checker-row {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 24px;
+      grid-template-columns: minmax(210px, 0.95fr) minmax(0, 1.35fr) minmax(240px, 1.25fr);
+      gap: 12px 24px;
+      align-items: center;
+      padding: 20px 8px;
+      margin: 0 -8px;
+      border-bottom: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: background-color 140ms ease;
     }
 
-    @media (max-width: 680px) {
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (hover: hover) and (pointer: fine) {
+      .checker-row:hover { background: var(--surface); }
     }
 
-    .metric {
-      background: var(--bg-muted);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 16px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .checker-row h3 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
       color: var(--ink);
     }
 
-    .metric span {
-      font-family: var(--font-mono);
+    .checker-row p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .inline-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
+      padding: 4px 4px 4px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xs);
+      min-width: 0;
+      transition: border-color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .inline-cmd:hover { border-color: var(--line-strong); }
+    }
+
+    .inline-cmd code {
+      background: transparent;
+      border: none;
+      padding: 0;
       font-size: 12px;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+
+    .inline-cmd code::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 900px) {
+      .checker-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 20px 0;
+        margin: 0;
+      }
+    }
+
+    .section-note {
+      margin: 20px 0 0;
+      font-size: 13.5px;
       color: var(--ink-3);
+    }
+
+    .section-note a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .section-note a:hover { color: var(--accent); }
+    }
+
+    /* Install section */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 48px;
+    }
+
+    @media (max-width: 780px) {
+      .install-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .install-group h3 {
+      margin: 0 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .cmd-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cmd-labeled label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .cmd-labeled .inline-cmd { min-height: 44px; }
+    .cmd-labeled .inline-cmd code { font-size: 12.5px; }
+
+    /* FAQ — crisp rotating plus icon */
+    .faq-list {
+      max-width: 68ch;
+      border-top: 1px solid var(--line);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    summary {
+      cursor: pointer;
+      min-height: 54px;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+      list-style: none;
+      transition: opacity 120ms ease;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary:active { opacity: 0.7; }
+
+    summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--ink-3);
+      flex-shrink: 0;
+      display: inline-block;
+      transition: transform 220ms var(--ease-spring), color 160ms ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+      color: var(--ink);
+    }
+
+    details p {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 40px;
+      border-top: 1px solid var(--line-soft);
+      padding: 28px 0 44px;
       font-size: 13px;
       color: var(--ink-3);
     }
@@ -610,14 +1298,14 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 12px 24px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 4px 20px;
     }
 
     footer a {
@@ -626,45 +1314,56 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      footer a:hover { color: var(--accent); text-decoration: underline; }
+      transition: color 140ms ease;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
+    @media (hover: hover) and (pointer: fine) {
+      footer a:hover { color: var(--ink); }
     }
 
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-enter,
+      .js-reveal .reveal {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      *, *::before, *::after { transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header>
+
+  <header id="site-header">
     <div class="container">
       <div class="nav">
         <a class="brand" href="./">
-          <img src="./assets/logo.svg" alt="" width="36" height="36" />
+          <img src="./assets/mark.svg" alt="" width="28" height="28" />
           <span>Caliper</span>
         </a>
         <div class="nav-right">
           <nav class="nav-links" aria-label="Primary">
             <a href="#routers">Routers</a>
-            <a href="#checkers">CLI Checkers</a>
+            <a href="#loop">Workflow</a>
+            <a href="#checkers">Checkers</a>
             <a href="#install">Install</a>
+            <a href="#faq">FAQ</a>
           </nav>
-          <a class="btn-primary" href="https://github.com/monaalpatel/caliper">
+          <a class="btn-github" href="https://github.com/monaalpatel/caliper">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
             </svg>
             <span>GitHub</span>
           </a>
-          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <line x1="4" y1="7" x2="20" y2="7"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="17" x2="20" y2="17"></line>
@@ -674,83 +1373,339 @@
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <a href="#routers">Routers</a>
-        <a href="#checkers">CLI Checkers</a>
+        <a href="#loop">Workflow</a>
+        <a href="#checkers">Checkers</a>
         <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
 
   <main class="container" id="main">
     <section class="hero">
-      <p class="eyebrow">Open-source plugin · v2.5.0 · MIT License</p>
-      <h1>Precision skills for AI coding agents.</h1>
-      <p class="lead">
-        Stop dumping 60+ overlapping skill folders into every repo. <strong>Caliper</strong> ships three conflict-free routers covering <strong>Design</strong>, <strong>Backend</strong>, and <strong>Security</strong>, backed by four zero-dependency Python CLI checkers and continuous <code>.caliper/</code> reinforcement loops.
+      <h1 class="hero-enter">Agent Skills for AI coding agents, measured before you ship</h1>
+      <p class="lead hero-enter hero-enter-d1">
+        Three conflict-free routers covering design, backend, and security engineering. Backed by four Python standard-library CLI checkers and a <code>.caliper/</code> feedback loop.
       </p>
 
-      <div class="install-row" id="install">
-        <div class="cmd-box">
-          <span class="cmd-text"><span class="cmd-prompt">$</span> <span id="install-cmd">npx skills add monaalpatel/caliper</span></span>
-          <button type="button" class="copy-btn" id="copy-btn" aria-label="Copy install command" aria-live="polite">Copy</button>
+      <div class="install-widget hero-enter hero-enter-d2">
+        <div class="seg-row" role="tablist" aria-label="Install method">
+          <span class="seg-indicator" id="seg-indicator" aria-hidden="true"></span>
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-cmd="npx skills add monaalpatel/caliper">Project</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cmd="npx skills add monaalpatel/caliper --global">Global</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cmd="gh skill install monaalpatel/caliper">GitHub CLI</button>
         </div>
-        <a class="btn-ghost" href="https://github.com/monaalpatel/caliper#install">All install options</a>
+        <div class="cmd-bar">
+          <span class="cmd-text">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <span id="hero-cmd">npx skills add monaalpatel/caliper</span>
+          </span>
+          <button type="button" class="copy-btn" id="hero-copy" data-copy="npx skills add monaalpatel/caliper" aria-label="Copy install command" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
       </div>
-      <p class="hosts">Claude Code · Cursor · OpenAI Codex · GitHub Copilot · OpenCode · Devin AI · Antigravity</p>
 
-      <figure class="preview-frame">
-        <img src="./assets/social-preview.svg" width="1280" height="640" alt="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" />
+      <p class="hero-sub hero-enter hero-enter-d2">
+        <span>Claude Code · Cursor · Codex · GitHub Copilot · OpenCode · Devin AI · Antigravity</span>
+        <a href="#install">All install options →</a>
+      </p>
+
+      <figure class="figure hero-enter hero-enter-d3">
+        <div class="plate-wrap">
+          <span class="crosshair ch-tl" aria-hidden="true"></span>
+          <span class="crosshair ch-tr" aria-hidden="true"></span>
+          <span class="crosshair ch-bl" aria-hidden="true"></span>
+          <span class="crosshair ch-br" aria-hidden="true"></span>
+          <div class="plate plate-2x1">
+            <img src="./assets/why-caliper.svg" width="1280" height="640" alt="One standard, not a pile of skills: overlapping skill files replaced by Caliper's 3 focused routers — caliper-design (6 modules), caliper-backend (6 modules), and caliper-security (7 modules) — with a Read, Build, Verify, Learn loop." />
+          </div>
+        </div>
+        <figcaption>
+          <span>Fig. 01 — Three focused routers replacing overlapping skill folders</span>
+          <span>1280 × 640</span>
+        </figcaption>
       </figure>
 
-      <div class="metrics" aria-label="Repository highlights">
-        <div class="metric"><strong>3</strong><span>focused routers</span></div>
-        <div class="metric"><strong>22</strong><span>Agent Skills</span></div>
-        <div class="metric"><strong>0</strong><span>dependencies</span></div>
-        <div class="metric"><strong>4</strong><span>CLI checkers</span></div>
+      <div class="spec-strip reveal" aria-label="Package summary">
+        <div class="spec-item"><strong>3</strong><span>focused routers</span></div>
+        <div class="spec-item"><strong>22</strong><span>Agent Skills (19 modules)</span></div>
+        <div class="spec-item"><strong>0</strong><span>runtime dependencies</span></div>
+        <div class="spec-item"><strong>4</strong><span>core CLI checkers</span></div>
       </div>
     </section>
 
     <section id="routers">
-      <h2>Three conflict-free routers</h2>
-      <p class="section-lead">Your agent loads only the narrow module a task needs — keeping context crisp, fast, and consistent across every project.</p>
-      <div class="grid-3">
-        <article class="card">
-          <p class="card-kicker">01 / Design</p>
-          <h3>caliper-design</h3>
-          <p>Apple HIG, Liquid Glass chrome discipline, 4px grid, 120fps compositor-only motion, UX copy, WCAG 2.2 AA contrast auditing, and Mantine MCP component patterns.</p>
-        </article>
-        <article class="card">
-          <p class="card-kicker">02 / Backend</p>
-          <h3>caliper-backend</h3>
-          <p>Spec-first planning (<code>SPEC.md</code>), strict API validation, durable writes, rolling migrations, idempotency, delayed-AI guards, and blast-radius PR reviews.</p>
-        </article>
-        <article class="card">
-          <p class="card-kicker">03 / Security</p>
-          <h3>caliper-security</h3>
-          <p>OWASP Top 10:2025, API Security Top 10, modern crypto, STRIDE threat modeling, Rust memory safety, authorized pentest triage, pre-push overwatch, and Ship Gate.</p>
-        </article>
+      <div class="section-head reveal">
+        <h2>Three conflict-free routers</h2>
+        <p class="section-lead">Inspect each router to see the exact modules loaded and a ready-to-copy prompt recipe.</p>
+      </div>
+
+      <div class="workbench reveal" role="region" aria-label="Router explorer">
+        <div class="wb-list" role="tablist" aria-orientation="vertical" aria-label="Caliper routers">
+          <button type="button" class="wb-item" role="tab" aria-selected="true" data-router="design">
+            <span class="wb-num">01</span>
+            <span class="wb-meta">
+              <h3>caliper-design</h3>
+              <p>6 specialist modules</p>
+            </span>
+          </button>
+          <button type="button" class="wb-item" role="tab" aria-selected="false" data-router="backend">
+            <span class="wb-num">02</span>
+            <span class="wb-meta">
+              <h3>caliper-backend</h3>
+              <p>6 specialist modules</p>
+            </span>
+          </button>
+          <button type="button" class="wb-item" role="tab" aria-selected="false" data-router="security">
+            <span class="wb-num">03</span>
+            <span class="wb-meta">
+              <h3>caliper-security</h3>
+              <p>7 specialist modules</p>
+            </span>
+          </button>
+        </div>
+
+        <div class="wb-panel" id="wb-panel" role="tabpanel">
+          <div>
+            <div class="wb-panel-head">
+              <h3 class="wb-panel-title" id="wb-title">caliper-design</h3>
+              <a class="wb-panel-link" id="wb-link" href="https://github.com/monaalpatel/caliper/blob/main/skills/caliper-design/SKILL.md">View SKILL.md →</a>
+            </div>
+            <p class="wb-desc" id="wb-desc">Apple HIG, Liquid Glass chrome discipline, 4px grid, compositor-only motion, UX copy, WCAG 2.2 AA contrast auditing, and Mantine MCP patterns.</p>
+            <p class="wb-label">Loaded modules</p>
+            <div class="module-pills" id="wb-modules">
+              <span class="module-pill">craft</span>
+              <span class="module-pill">motion</span>
+              <span class="module-pill">copy</span>
+              <span class="module-pill">audit</span>
+              <span class="module-pill">systems</span>
+              <span class="module-pill">prototype</span>
+            </div>
+          </div>
+
+          <div class="wb-prompt-box">
+            <p class="wb-label">Prompt recipe</p>
+            <div class="wb-prompt-bar">
+              <span class="wb-prompt-text" id="wb-prompt">Use caliper-design to build this screen following .caliper/DESIGN.md.</span>
+              <button type="button" class="copy-icon-btn" id="wb-copy" data-copy="Use caliper-design to build this screen following .caliper/DESIGN.md." aria-label="Copy prompt recipe" aria-live="polite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop">
+      <div class="section-head reveal">
+        <h2>Reinforcement loop</h2>
+        <p class="section-lead">Project memory lives inside a single <code>.caliper/</code> directory so confirmed fixes stay fixed on the next session.</p>
+      </div>
+      <figure class="figure reveal" style="margin-top: 0;">
+        <div class="plate plate-4x1">
+          <img src="./assets/loop-light.svg" width="960" height="240" loading="lazy" alt="Caliper continuous reinforcement loop: Read project rules in .caliper/, Build with the matching module, Verify with CLI checkers, and Learn by writing back confirmed lessons." />
+        </div>
+        <figcaption>
+          <span>Fig. 02 — Read, build, verify, and record reusable project rules</span>
+          <span>960 × 240</span>
+        </figcaption>
+      </figure>
+      <div class="loop-cols reveal">
+        <div class="loop-col">
+          <h3>.caliper/DESIGN.md</h3>
+          <p>Visual direction, neutral ramp, spacing tokens, voice chart, and learned design corrections.</p>
+        </div>
+        <div class="loop-col">
+          <h3>.caliper/RUNBOOK.md</h3>
+          <p>Architecture invariants, migration notes, and verified backend lessons recorded with dates.</p>
+        </div>
+        <div class="loop-col">
+          <h3>.caliper/SECURITY.md</h3>
+          <p>Threat boundaries, trust assumptions, and recurring pre-push or static scan findings.</p>
+        </div>
       </div>
     </section>
 
     <section id="checkers">
-      <h2>Zero-dependency Python CLI checkers</h2>
-      <p class="section-lead">Deterministic verification beats eyeballing. Every checker runs offline with Python 3 standard library only.</p>
-      <div class="grid-2">
-        <article class="card">
+      <div class="section-head reveal">
+        <h2>Zero-dependency CLI checkers</h2>
+        <p class="section-lead">Run deterministic checks offline with the Python 3 standard library only.</p>
+      </div>
+      <div class="checker-list reveal">
+        <article class="checker-row">
           <h3>check_hig.py</h3>
-          <p>Measures WCAG text contrast ratios (4.5:1 normal, 3.0:1 large) and platform tap-target sizes across web, iOS, and macOS with JSON batch scorecards.</p>
+          <p>Measures WCAG contrast ratios (4.5:1 normal, 3.0:1 large) and tap-target sizes across web, iOS, and macOS.</p>
+          <div class="inline-cmd">
+            <code>python3 skills/caliper-design/caliper-audit/check_hig.py contrast "#111318" "#FFFFFF"</code>
+            <button type="button" class="copy-icon-btn" data-copy="python3 skills/caliper-design/caliper-audit/check_hig.py contrast &quot;#111318&quot; &quot;#FFFFFF&quot;" aria-label="Copy check_hig.py command" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
         </article>
-        <article class="card">
+        <article class="checker-row">
           <h3>check_security.py</h3>
-          <p>Static scanner covering Python, JS/TS, Rust, SQL, YAML, Shell, Dockerfiles, and <code>.env</code> hygiene with coverage reporting and JSON output for CI.</p>
+          <p>Static scanner covering Python, JS/TS, Rust, SQL, YAML, Shell, Dockerfiles, and <code>.env</code> hygiene with JSON output.</p>
+          <div class="inline-cmd">
+            <code>python3 skills/caliper-security/caliper-preprod/check_security.py .</code>
+            <button type="button" class="copy-icon-btn" data-copy="python3 skills/caliper-security/caliper-preprod/check_security.py ." aria-label="Copy check_security.py command" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
         </article>
-        <article class="card">
+        <article class="checker-row">
           <h3>check_prepush.py</h3>
-          <p>Pre-push overwatch guard checking outgoing commits for secret files, conflict markers, large binaries, debugger breakpoints, and security findings.</p>
+          <p>Pre-push guard checking outgoing commits for secret files, conflict markers, binaries, breakpoints, and security issues.</p>
+          <div class="inline-cmd">
+            <code>python3 skills/caliper-security/caliper-overwatch/check_prepush.py</code>
+            <button type="button" class="copy-icon-btn" data-copy="python3 skills/caliper-security/caliper-overwatch/check_prepush.py" aria-label="Copy check_prepush.py command" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
         </article>
-        <article class="card">
+        <article class="checker-row">
           <h3>check_release_evidence.py</h3>
-          <p>Validates 8-category Ship Gate release evidence ledgers (<code>SEC</code>, <code>DB</code>, <code>CODE</code>, <code>DEP</code>, <code>AI</code>, <code>DEPLOY</code>, <code>FE</code>, <code>OBS</code>) against exact commit SHAs.</p>
+          <p>Validates 8-category Ship Gate evidence ledgers (<code>SEC</code>, <code>DB</code>, <code>CODE</code>, <code>DEP</code>, <code>AI</code>, <code>DEPLOY</code>, <code>FE</code>, <code>OBS</code>) against commit SHAs.</p>
+          <div class="inline-cmd">
+            <code>python3 skills/caliper-security/caliper-preprod/recipes/check_release_evidence.py</code>
+            <button type="button" class="copy-icon-btn" data-copy="python3 skills/caliper-security/caliper-preprod/recipes/check_release_evidence.py" aria-label="Copy check_release_evidence.py command" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
         </article>
+      </div>
+      <p class="section-note reveal">
+        Optional adapters included: <code>check_ui.py</code> for web UI rule scanning and <code>design_tokens.py</code> for machine-readable token exports.
+      </p>
+    </section>
+
+    <section id="install">
+      <div class="section-head reveal">
+        <h2>Install Caliper</h2>
+        <p class="section-lead">Works across macOS, Linux, and Windows via the open Agent Skills CLI, GitHub CLI, or Antigravity plugin installers.</p>
+      </div>
+      <div class="install-grid reveal">
+        <div class="install-group">
+          <h3>Cross-agent CLI</h3>
+          <div class="cmd-stack">
+            <div class="cmd-labeled">
+              <label for="cmd-project">Single project</label>
+              <div class="inline-cmd">
+                <code id="cmd-project">npx skills add monaalpatel/caliper</code>
+                <button type="button" class="copy-icon-btn" data-copy="npx skills add monaalpatel/caliper" aria-label="Copy single project install command" aria-live="polite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="cmd-labeled">
+              <label for="cmd-global">All projects (global)</label>
+              <div class="inline-cmd">
+                <code id="cmd-global">npx skills add monaalpatel/caliper --global</code>
+                <button type="button" class="copy-icon-btn" data-copy="npx skills add monaalpatel/caliper --global" aria-label="Copy global install command" aria-live="polite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="cmd-labeled">
+              <label for="cmd-gh">GitHub CLI</label>
+              <div class="inline-cmd">
+                <code id="cmd-gh">gh skill install monaalpatel/caliper</code>
+                <button type="button" class="copy-icon-btn" data-copy="gh skill install monaalpatel/caliper" aria-label="Copy GitHub CLI install command" aria-live="polite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-group">
+          <h3>Antigravity global plugin</h3>
+          <div class="cmd-stack">
+            <div class="cmd-labeled">
+              <label for="cmd-sh">macOS / Linux</label>
+              <div class="inline-cmd">
+                <code id="cmd-sh">curl -fsSL https://raw.githubusercontent.com/monaalpatel/caliper/main/scripts/install.sh | sh</code>
+                <button type="button" class="copy-icon-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/monaalpatel/caliper/main/scripts/install.sh | sh" aria-label="Copy macOS and Linux install command" aria-live="polite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="cmd-labeled">
+              <label for="cmd-ps">Windows (PowerShell)</label>
+              <div class="inline-cmd">
+                <code id="cmd-ps">irm https://raw.githubusercontent.com/monaalpatel/caliper/main/scripts/install.ps1 | iex</code>
+                <button type="button" class="copy-icon-btn" data-copy="irm https://raw.githubusercontent.com/monaalpatel/caliper/main/scripts/install.ps1 | iex" aria-label="Copy Windows PowerShell install command" aria-live="polite">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="section-note">
+            <a href="https://github.com/monaalpatel/caliper#install">Manual clone and single-repository setup →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head reveal">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>What is Caliper?</summary>
+          <p>An open-source (MIT) engineering plugin and Agent Skills pack with three routers (<code>caliper-design</code>, <code>caliper-backend</code>, and <code>caliper-security</code>), 19 focused modules, and zero-dependency Python CLI checkers.</p>
+        </details>
+        <details>
+          <summary>Which AI coding agents does it work with?</summary>
+          <p>Claude Code, Cursor, OpenAI Codex, GitHub Copilot, OpenCode, Devin AI, and Antigravity.</p>
+        </details>
+        <details>
+          <summary>Does Caliper have runtime dependencies?</summary>
+          <p>No. The core CLI checkers use only the Python 3 standard library and run offline. Optional integrations such as Mantine MCP or the Impeccable detector are opt-in.</p>
+        </details>
+        <details>
+          <summary><span>How does the <code>.caliper/</code> reinforcement loop work?</span></summary>
+          <p>Your project stores evolving rules inside <code>.caliper/DESIGN.md</code>, <code>.caliper/RUNBOOK.md</code>, and <code>.caliper/SECURITY.md</code>. On each task the agent reads project rules, loads only the matching module, verifies with CLI checkers, and records confirmed lessons for next time.</p>
+        </details>
+        <details>
+          <summary>Does Caliper replace a security audit?</summary>
+          <p>No. The static checkers catch specific high-signal patterns. They do not prove that code is secure, and they do not replace human review or penetration testing.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -769,38 +1724,262 @@
 
   <script>
     (function () {
-      var btn = document.getElementById("copy-btn");
-      var cmd = document.getElementById("install-cmd");
-      if (btn && cmd) {
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var COPY_ICON_PATH = '<rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+      var CHECK_ICON_PATH = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+      function haptic(ms) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms || 8); } catch (_) {}
+        }
+      }
+
+      /* Scroll header hairline */
+      var header = document.getElementById("site-header");
+      if (header) {
+        var onScroll = function () {
+          header.classList.toggle("is-scrolled", window.scrollY > 8);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+
+      /* Copy buttons with tactile feedback & icon morph */
+      var copyTimers = new WeakMap();
+      function copyText(text, btn) {
+        haptic(10);
+        var isLabeled = btn.classList.contains("copy-btn");
+        var labelEl = btn.querySelector(".copy-label");
+        if (copyTimers.has(btn)) {
+          window.clearTimeout(copyTimers.get(btn));
+        }
+        var setIcon = function (svgEl, ok) {
+          if (!svgEl) return;
+          svgEl.setAttribute("stroke-width", ok ? "1.75" : "1.5");
+          svgEl.innerHTML = ok ? CHECK_ICON_PATH : COPY_ICON_PATH;
+        };
+        var showState = function (ok) {
+          btn.classList.toggle("is-copied", ok);
+          setIcon(btn.querySelector("svg"), ok);
+          if (isLabeled && labelEl) labelEl.textContent = ok ? "Copied" : "Select";
+          var t = window.setTimeout(function () {
+            btn.classList.remove("is-copied");
+            setIcon(btn.querySelector("svg"), false);
+            if (isLabeled && labelEl) labelEl.textContent = "Copy";
+          }, 1600);
+          copyTimers.set(btn, t);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showState(true); },
+            function () { showState(false); }
+          );
+        } else {
+          showState(false);
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var text = cmd.textContent.trim();
-          var done = function (label) {
-            btn.textContent = label;
-            window.setTimeout(function () { btn.textContent = "Copy"; }, 1800);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(
-              function () { done("Copied"); },
-              function () { done("Failed"); }
-            );
+          copyText(btn.getAttribute("data-copy") || "", btn);
+        });
+      });
+
+      /* Gliding segmented control for hero install command */
+      var segTabs = Array.prototype.slice.call(document.querySelectorAll(".seg-btn[role='tab']"));
+      var segIndicator = document.getElementById("seg-indicator");
+      var heroCmd = document.getElementById("hero-cmd");
+      var heroCopy = document.getElementById("hero-copy");
+      var cmdSwapTimer = null;
+
+      function moveIndicator(tab) {
+        if (!segIndicator || !tab) return;
+        segIndicator.style.width = tab.offsetWidth + "px";
+        segIndicator.style.transform = "translateX(" + tab.offsetLeft + "px)";
+        segIndicator.style.opacity = "1";
+      }
+
+      function selectSegTab(tab, animateSwap) {
+        var cmd = tab.getAttribute("data-cmd") || "";
+        segTabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.tabIndex = active ? 0 : -1;
+        });
+        moveIndicator(tab);
+        if (heroCopy) heroCopy.setAttribute("data-copy", cmd);
+        if (heroCmd && heroCmd.textContent !== cmd) {
+          if (cmdSwapTimer) window.clearTimeout(cmdSwapTimer);
+          if (!animateSwap || reducedMotion) {
+            heroCmd.textContent = cmd;
+            heroCmd.classList.remove("is-swapping");
           } else {
-            done("Select");
+            heroCmd.classList.add("is-swapping");
+            cmdSwapTimer = window.setTimeout(function () {
+              heroCmd.textContent = cmd;
+              heroCmd.classList.remove("is-swapping");
+            }, 90);
           }
+        }
+      }
+
+      if (segTabs.length) {
+        moveIndicator(segTabs[0]);
+        window.addEventListener("resize", function () {
+          var active = document.querySelector(".seg-btn[aria-selected='true']");
+          if (active) moveIndicator(active);
+        }, { passive: true });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            var active = document.querySelector(".seg-btn[aria-selected='true']");
+            if (active) moveIndicator(active);
+          });
+        }
+      }
+
+      segTabs.forEach(function (tab, idx) {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener("click", function () {
+          haptic(6);
+          selectSegTab(tab, true);
+        });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var dir = e.key === "ArrowRight" ? 1 : -1;
+            var next = segTabs[(idx + dir + segTabs.length) % segTabs.length];
+            selectSegTab(next, true);
+            next.focus();
+          }
+        });
+      });
+
+      /* Interactive Router Explorer */
+      var ROUTERS = {
+        design: {
+          title: "caliper-design",
+          link: "https://github.com/monaalpatel/caliper/blob/main/skills/caliper-design/SKILL.md",
+          desc: "Apple HIG, Liquid Glass chrome discipline, 4px grid, compositor-only motion, UX copy, WCAG 2.2 AA contrast auditing, and Mantine MCP patterns.",
+          modules: ["craft", "motion", "copy", "audit", "systems", "prototype"],
+          prompt: "Use caliper-design to build this screen following .caliper/DESIGN.md."
+        },
+        backend: {
+          title: "caliper-backend",
+          link: "https://github.com/monaalpatel/caliper/blob/main/skills/caliper-backend/SKILL.md",
+          desc: "Spec-first planning with SPEC.md, strict API validation, durable writes, rolling migrations, idempotency, delayed-AI guards, and blast-radius PR reviews.",
+          modules: ["spec", "api", "data", "runtime", "verify", "review"],
+          prompt: "Write a compact spec for this endpoint and migration using caliper-spec."
+        },
+        security: {
+          title: "caliper-security",
+          link: "https://github.com/monaalpatel/caliper/blob/main/skills/caliper-security/SKILL.md",
+          desc: "OWASP Top 10:2025, API Security Top 10, modern crypto, STRIDE threat modeling, Rust memory safety, authorized pentest triage, pre-push overwatch, and Ship Gate.",
+          modules: ["secure-code", "crypto", "threat", "hardening", "pentest", "overwatch", "preprod"],
+          prompt: "Run caliper-preprod with check_security.py before deploying this repo."
+        }
+      };
+
+      var wbTabs = Array.prototype.slice.call(document.querySelectorAll(".wb-item[data-router]"));
+      var wbPanel = document.getElementById("wb-panel");
+      var wbTitle = document.getElementById("wb-title");
+      var wbLink = document.getElementById("wb-link");
+      var wbDesc = document.getElementById("wb-desc");
+      var wbModules = document.getElementById("wb-modules");
+      var wbPrompt = document.getElementById("wb-prompt");
+      var wbCopy = document.getElementById("wb-copy");
+      var wbSwapTimer = null;
+
+      function renderRouter(key) {
+        var data = ROUTERS[key];
+        if (!data || !wbPanel) return;
+        wbTabs.forEach(function (t) {
+          var active = t.getAttribute("data-router") === key;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.tabIndex = active ? 0 : -1;
+        });
+
+        var commit = function () {
+          if (wbTitle) wbTitle.textContent = data.title;
+          if (wbLink) wbLink.href = data.link;
+          if (wbDesc) wbDesc.textContent = data.desc;
+          if (wbModules) {
+            wbModules.textContent = "";
+            data.modules.forEach(function (m) {
+              var pill = document.createElement("span");
+              pill.className = "module-pill";
+              pill.textContent = m;
+              wbModules.appendChild(pill);
+            });
+          }
+          if (wbPrompt) wbPrompt.textContent = data.prompt;
+          if (wbCopy) wbCopy.setAttribute("data-copy", data.prompt);
+          wbPanel.classList.remove("is-swapping");
+        };
+
+        if (wbSwapTimer) window.clearTimeout(wbSwapTimer);
+        if (reducedMotion) {
+          commit();
+        } else {
+          wbPanel.classList.add("is-swapping");
+          wbSwapTimer = window.setTimeout(commit, 90);
+        }
+      }
+
+      wbTabs.forEach(function (tab, idx) {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener("click", function () {
+          if (tab.getAttribute("aria-selected") === "true") return;
+          haptic(6);
+          renderRouter(tab.getAttribute("data-router"));
+        });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            var dir = e.key === "ArrowDown" ? 1 : -1;
+            var next = wbTabs[(idx + dir + wbTabs.length) % wbTabs.length];
+            renderRouter(next.getAttribute("data-router"));
+            next.focus();
+          }
+        });
+      });
+
+      /* Scroll-reveal choreography (subtle, once, reduced-motion safe) */
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal");
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          observer.observe(el);
         });
       }
 
+      /* Mobile navigation drawer */
       var toggle = document.getElementById("menu-toggle");
       var mobileNav = document.getElementById("mobile-nav");
       if (toggle && mobileNav) {
-        toggle.addEventListener("click", function () {
-          var open = mobileNav.classList.toggle("is-open");
+        var setOpen = function (open) {
+          mobileNav.classList.toggle("is-open", open);
           toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        };
+        toggle.addEventListener("click", function () {
+          haptic(6);
+          setOpen(!mobileNav.classList.contains("is-open"));
         });
         mobileNav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            mobileNav.classList.remove("is-open");
-            toggle.setAttribute("aria-expanded", "false");
-          });
+          link.addEventListener("click", function () { setOpen(false); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
+            setOpen(false);
+            toggle.focus();
+          }
         });
       }
     })();
