@@ -6,6 +6,12 @@
   </picture>
 </p>
 
+<h1 align="center">Caliper — AI Coding Agent Plugin &amp; Agent Skills</h1>
+
+<p align="center">
+  <strong>Design (Apple HIG, WCAG 2.2) · Backend (APIs, DB, migrations) · Security (OWASP 2025, STRIDE, pre-push)</strong>
+</p>
+
 <p align="center">
   <a href="https://github.com/monaalpatel/caliper/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/monaalpatel/caliper/ci.yml?branch=main&style=flat-square&label=CI&color=0D6E67" alt="CI" /></a>
   <a href="https://github.com/monaalpatel/caliper/releases/latest"><img src="https://img.shields.io/github/v/release/monaalpatel/caliper?style=flat-square&color=1E293B" alt="Latest release" /></a>
@@ -28,9 +34,9 @@
 
 ---
 
-**Caliper** is a lightweight, open-source **engineering plugin for AI coding agents** — built around one unified standard spanning **Design**, **Backend**, and **Security**.
+**Caliper** is a lightweight, open-source **engineering plugin and Agent Skills pack for AI coding agents** — including **Claude Code, Cursor, OpenAI Codex, GitHub Copilot, OpenCode, Devin AI, and Antigravity** — built around one unified standard spanning **Design**, **Backend**, and **Security**.
 
-Instead of dumping 60+ overlapping skill folders into every repository, Caliper ships three compact, conflict-free routers (**`caliper-design`**, **`caliper-backend`**, and **`caliper-security`**, **19 focused modules / 22 skills total**), four zero-dependency CLI checkers, CI validation, and continuous `.caliper/` reinforcement loops.
+Instead of dumping 60+ overlapping skill folders into every repository, Caliper ships three compact, conflict-free routers (**`caliper-design`**, **`caliper-backend`**, and **`caliper-security`**, **19 focused modules / 22 skills total**), four zero-dependency Python CLI checkers (`check_hig.py`, `check_security.py`, `check_prepush.py`, `check_release_evidence.py`), CI validation, and continuous `.caliper/` reinforcement loops.
 
 <p align="center">
   <img src="assets/logo.svg?v=2" alt="Caliper emblem — Design caliper beam, Security shield cavity, Backend modular stack" width="64" height="64" />
@@ -41,6 +47,10 @@ Instead of dumping 60+ overlapping skill folders into every repository, Caliper 
 ---
 
 ## Why Caliper
+
+<p align="center">
+  <img src="assets/social-preview.svg?v=5" alt="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" width="100%" />
+</p>
 
 | Typical Skill Pile | Caliper |
 | :--- | :--- |
