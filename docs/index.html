@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#f6f4ef" />
   <link rel="canonical" href="https://monaalpatel.github.io/caliper/" />
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/monaalpatel/caliper/main/assets/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
   <meta property="og:title" content="Caliper — AI Coding Agent Plugin &amp; Agent Skills" />
   <meta property="og:description" content="Replace 60+ overlapping skill folders with 3 conflict-free routers (Design, Backend, Security) and 4 zero-dependency Python CLI checkers." />
   <meta property="og:url" content="https://monaalpatel.github.io/caliper/" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/monaalpatel/caliper/main/assets/social-preview.png" />
+  <meta property="og:image" content="https://monaalpatel.github.io/caliper/assets/social-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta property="og:image:alt" content="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" />
@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Caliper — AI Coding Agent Plugin &amp; Agent Skills" />
   <meta name="twitter:description" content="Unified Design (Apple HIG, WCAG 2.2), Backend (APIs, DB, migrations), and Security (OWASP 2025, STRIDE, pre-push &amp; Ship Gate) for AI coding agents." />
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/monaalpatel/caliper/main/assets/social-preview.png" />
+  <meta name="twitter:image" content="https://monaalpatel.github.io/caliper/assets/social-preview.png" />
 
   <!-- Structured Data: SoftwareSourceCode -->
   <script type="application/ld+json">
@@ -209,7 +209,8 @@
       color: var(--bg);
       text-decoration: none;
       font-size: 14px;
-      padding: 0 16px;
+      padding: 0 18px;
+      margin-left: 8px;
       border-radius: 8px;
       font-weight: 500;
       min-height: 44px;
@@ -274,6 +275,7 @@
 
     @media (max-width: 720px) {
       .nav-links { display: none; }
+      .btn-primary { margin-left: 0; }
       .menu-toggle { display: inline-flex; }
     }
 
@@ -307,9 +309,20 @@
 
     .lead {
       margin: 0 0 28px;
-      font-size: clamp(16px, 2vw, 19px);
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.6;
       color: var(--ink-2);
-      max-width: 60ch;
+      max-width: 64ch;
+    }
+
+    .lead code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-muted);
+      border: 1px solid var(--line-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--ink);
     }
 
     .install-row {
@@ -580,7 +593,7 @@
     <div class="container">
       <div class="nav">
         <a class="brand" href="./">
-          <img src="https://raw.githubusercontent.com/monaalpatel/caliper/main/assets/logo.svg" alt="" width="28" height="28" />
+          <img src="./assets/logo.svg" alt="" width="28" height="28" />
           <span>Caliper</span>
         </a>
         <div class="nav-right">
@@ -625,7 +638,7 @@
       <p class="hosts">Claude Code · Cursor · OpenAI Codex · GitHub Copilot · OpenCode · Devin AI · Antigravity</p>
 
       <figure class="preview-frame">
-        <img src="https://raw.githubusercontent.com/monaalpatel/caliper/main/assets/social-preview.svg" width="1280" height="640" alt="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" />
+        <img src="./assets/social-preview.svg" width="1280" height="640" alt="Before vs After: 60+ overlapping skill folders replaced by Caliper's 3 focused routers — caliper-design, caliper-backend, and caliper-security" />
       </figure>
 
       <div class="metrics" aria-label="Repository highlights">
