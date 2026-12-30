@@ -11,6 +11,9 @@
   <meta name="theme-color" content="#f6f4ef" />
   <link rel="canonical" href="https://monaalpatel.github.io/caliper/" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -160,19 +163,26 @@
       gap: 10px;
       text-decoration: none;
       color: var(--ink);
-      font-weight: 500;
-      font-size: 20px;
+      font-weight: 600;
+      font-size: 19px;
       letter-spacing: -0.03em;
       white-space: nowrap;
       min-height: 44px;
       flex-shrink: 0;
+      transition: opacity 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .brand:hover { opacity: 0.85; }
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       display: block;
       flex-shrink: 0;
+      border-radius: 9px;
+      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.14);
     }
 
     .brand-version {
@@ -235,7 +245,7 @@
       text-decoration: none;
       font-size: 13.5px;
       letter-spacing: -0.01em;
-      padding: 0 14px;
+      padding: 0 15px;
       margin-left: 10px;
       border-radius: 8px;
       font-weight: 500;
@@ -247,19 +257,47 @@
       user-select: none;
       touch-action: manipulation;
       flex-shrink: 0;
-      transition: transform 100ms ease-out, background-color 140ms ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 1px 2px rgba(17, 19, 24, 0.14);
+      transition:
+        transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 140ms ease,
+        box-shadow 140ms ease;
     }
 
-    .btn-primary svg { width: 15px; height: 15px; display: block; flex-shrink: 0; }
+    .btn-primary svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
+      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: #20242c;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 6px 14px rgba(17, 19, 24, 0.18),
+          0 2px 4px rgba(17, 19, 24, 0.10);
+      }
+      .btn-primary:hover svg { transform: scale(1.06); }
+    }
+
+    .btn-primary:active {
+      background: #0d0f13;
+      transform: translateY(0) scale(0.96);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
+      transition-duration: 90ms;
+    }
 
     @media (pointer: coarse) {
       .nav-links a,
       .btn-primary { min-height: 44px; }
-    }
-
-    .btn-primary:active { transform: scale(0.97); }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-primary:hover { background: var(--accent); color: var(--bg); }
     }
 
     .menu-toggle {
@@ -627,7 +665,7 @@
     <div class="container">
       <div class="nav">
         <a class="brand" href="./">
-          <img src="./assets/logo.svg" alt="" width="34" height="34" />
+          <img src="./assets/logo.svg" alt="" width="36" height="36" />
           <span>Caliper</span>
           <span class="brand-version">v2.5</span>
         </a>
