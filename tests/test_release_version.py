@@ -49,8 +49,14 @@ class ReleaseVersionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             plugin = root / "plugin.json"
+            mkt = root / ".github" / "plugin" / "marketplace.json"
+            mkt.parent.mkdir(parents=True)
             changelog = root / "CHANGELOG.md"
             plugin.write_text(json.dumps({"name": "caliper", "version": "2.1.0"}, indent=2) + "\n", encoding="utf-8")
+            mkt.write_text(
+                json.dumps({"name": "caliper", "plugins": [{"name": "caliper", "version": "2.1.0"}]}, indent=2) + "\n",
+                encoding="utf-8",
+            )
             changelog.write_text("# Changelog\n\n## [2.1.0] - 2026-12-28\n\n### Added\n- Initial\n", encoding="utf-8")
             raw = "feat: add rule\x1efix: tighten check"
             rv.bump_files("2.2.0", plugin, changelog, raw, "2026-12-29")
@@ -58,6 +64,7 @@ class ReleaseVersionTests(unittest.TestCase):
             rv.bump_files("2.2.0", plugin, changelog, raw, "2026-12-29")
 
             self.assertEqual(json.loads(plugin.read_text(encoding="utf-8"))["version"], "2.2.0")
+            self.assertEqual(json.loads(mkt.read_text(encoding="utf-8"))["plugins"][0]["version"], "2.2.0")
             text = changelog.read_text(encoding="utf-8")
             self.assertEqual(text.count("## [2.2.0]"), 1)
             self.assertIn("- feat: add rule", text)
