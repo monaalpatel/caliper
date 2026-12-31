@@ -2,6 +2,14 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.8.0] - 2026-12-31
+
+### Added
+- feat(ci,evals): pin CI actions & install.sh, harden ZIP inventory, add trigger evals (#23)
+
+### Changed
+- fix(install): fix CALIPER_REF=main switch, pin install.ps1, label coverage check (#25)
+
 ## [2.7.0] - 2026-12-31
 
 ### Added
