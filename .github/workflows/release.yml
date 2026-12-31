@@ -72,7 +72,7 @@ jobs:
 
           git checkout -B "${BRANCH}"
           python3 scripts/release_version.py bump "${NEXT}" plugin.json CHANGELOG.md "${COMMITS_FILE}"
-          git add plugin.json CHANGELOG.md
+          git add plugin.json .github/plugin/marketplace.json CHANGELOG.md
           git commit -m "chore(release): v${NEXT}"
           git push -f origin "${BRANCH}"
 

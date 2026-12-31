@@ -53,6 +53,7 @@ REQUIRED_FILES = [
     "CHANGELOG.md",
     ".gitignore",
     "plugin.json",
+    ".github/plugin/marketplace.json",
     "assets/logo.svg",
     "assets/banner.svg",
     "rules/AGENTS.md",
@@ -171,6 +172,22 @@ def validate_plugin_json(errors: list[str]) -> None:
             errors.append("plugin.json 'suggestedPrompts' must contain 1 to 3 entries")
         elif any(not isinstance(p, str) or not p.strip() for p in prompts):
             errors.append("plugin.json 'suggestedPrompts' entries must be non-empty strings")
+
+    mkt_path = ROOT / ".github" / "plugin" / "marketplace.json"
+    if mkt_path.is_file():
+        try:
+            mkt = json.loads(mkt_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f".github/plugin/marketplace.json invalid JSON: {exc}")
+        else:
+            plugins = mkt.get("plugins")
+            match = [p for p in plugins if isinstance(p, dict) and p.get("name") == name] if isinstance(plugins, list) else []
+            if not match:
+                errors.append(".github/plugin/marketplace.json missing entry for plugin 'caliper'")
+            elif match[0].get("version") != version:
+                errors.append(
+                    f".github/plugin/marketplace.json version {match[0].get('version')!r} != plugin.json {version!r}"
+                )
 
 
 def validate_svgs(errors: list[str]) -> None:

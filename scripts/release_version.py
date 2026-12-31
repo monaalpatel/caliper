@@ -114,6 +114,14 @@ def bump_files(
     data["version"] = version
     plugin_json.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
+    marketplace_json = plugin_json.parent / ".github" / "plugin" / "marketplace.json"
+    if marketplace_json.is_file():
+        mdata = json.loads(marketplace_json.read_text(encoding="utf-8"))
+        for entry in mdata.get("plugins", []):
+            if entry.get("name") == data.get("name"):
+                entry["version"] = version
+        marketplace_json.write_text(json.dumps(mdata, indent=2) + "\n", encoding="utf-8")
+
     changelog = changelog_md.read_text(encoding="utf-8")
     if f"## [{version}]" in changelog:
         return
