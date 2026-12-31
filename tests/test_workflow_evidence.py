@@ -79,13 +79,16 @@ class ReleaseInventoryTests(unittest.TestCase):
             with zipfile.ZipFile(archive, "w") as out:
                 out.writestr("app/main.js", "export {}")
                 out.writestr("app/main.js.map", "{}")
+                out.writestr("app/.env", "KEY=value")
+                out.writestr("app/.env.example", "KEY=placeholder")
                 out.writestr("app/plugin.pack", "fixture")
             result = run_tool(self.tool, None, archive)
             self.assertEqual(result.returncode, 1, result.stderr)
             report = json.loads(result.stdout)
             self.assertEqual(report["digest"], "sha256:" + hashlib.sha256(archive.read_bytes()).hexdigest())
             self.assertEqual(report["inspector"]["version"], "1")
-            self.assertEqual(report["findings"][0]["member"], "app/main.js.map")
+            flagged = [item["member"] for item in report["findings"]]
+            self.assertEqual(flagged, ["app/.env", "app/main.js.map"])
             self.assertEqual(report["nested_coverage_gaps"][0]["member"], "app/plugin.pack")
             self.assertFalse(report["coverage"]["member_contents"])
             self.assertFalse(report["coverage"]["runtime"])

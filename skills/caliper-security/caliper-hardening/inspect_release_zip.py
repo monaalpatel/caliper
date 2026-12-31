@@ -16,6 +16,9 @@ MAX_BYTES = 128 * 1024 * 1024
 NESTED_SUFFIXES = {".zip", ".jar", ".apk", ".whl", ".tgz", ".gz", ".tar", ".7z", ".rar", ".pack",
                    ".asar", ".nupkg"}
 REVIEW_SUFFIXES = {".map", ".pdb", ".dwarf", ".debug"}
+SENSITIVE_SUFFIXES = {".pem", ".key"}
+SENSITIVE_NAMES = {"id_rsa", "id_ed25519"}
+ENV_ALLOWLIST = {".env.example", ".env.sample", ".env.template"}
 
 
 def member_path(name):
@@ -40,8 +43,15 @@ def inspect(path):
     for name in members:
         member = member_path(name)
         suffix = member.suffix.lower()
+        base = member.name.lower()
         if suffix in REVIEW_SUFFIXES or any(part.lower().endswith(".dsym") for part in member.parts):
             findings.append({"member": name, "reason": "possible source map or debugging artifact"})
+        elif (
+            base in SENSITIVE_NAMES
+            or suffix in SENSITIVE_SUFFIXES
+            or ((base == ".env" or base.startswith(".env.")) and base not in ENV_ALLOWLIST)
+        ):
+            findings.append({"member": name, "reason": "possible credential or environment file"})
         if suffix in NESTED_SUFFIXES:
             uncovered.append({"member": name, "reason": "nested contents were not inspected"})
     return {
