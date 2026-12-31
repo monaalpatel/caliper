@@ -1,0 +1,98 @@
+name: Publish VS Code Extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-vscode
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build & Publish Caliper VSIX (OIDC)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Stage extension package and publish via Trusted Publishing
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
+          STAGE="/tmp/caliper-vsix-build"
+          VSIX="/tmp/caliper-${VERSION}.vsix"
+
+          python3 - <<PY
+          import json, re, shutil
+          from pathlib import Path
+
+          src = Path(".")
+          stage = Path("${STAGE}")
+          if stage.exists():
+              shutil.rmtree(stage)
+          stage.mkdir(parents=True)
+
+          for name in ("skills", "assets", "rules", "hooks"):
+              shutil.copytree(src / name, stage / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+          for name in ("README.md", "LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "SECURITY.md"):
+              shutil.copy2(src / name, stage / name)
+
+          readme = stage / "README.md"
+          text = readme.read_text(encoding="utf-8")
+          text = re.sub(r'(assets/[A-Za-z0-9._-]+)\?v=[0-9]+', r'\1', text)
+          base = f"https://raw.githubusercontent.com/monaalpatel/caliper/v${VERSION}/assets"
+          text = text.replace("assets/banner-dark.svg", f"{base}/social-preview.png")
+          text = text.replace("assets/banner-light.svg", f"{base}/social-preview.png")
+          text = text.replace("assets/banner.svg", f"{base}/social-preview.png")
+          text = text.replace("assets/logo.svg", f"{base}/logo-128.png")
+          text = text.replace("assets/why-calipe.svg", f"{base}/why-caliper.png")
+          text = text.replace("assets/loop-dark.svg", f"{base}/why-caliper.png")
+          text = text.replace("assets/loop-light.svg", f"{base}/why-caliper.png")
+          readme.write_text(text, encoding="utf-8")
+
+          pkg = {
+              "name": "caliper",
+              "displayName": "Caliper Agent Skills",
+              "description": "Design (Apple HIG, WCAG 2.2), stack-agnostic backend (APIs, SQL/NoSQL/caches, migrations, verification), and defensive security (OWASP Top 10:2025, STRIDE, pre-push overwatch, Ship Gate) skills for AI coding agents.",
+              "version": "${VERSION}",
+              "publisher": "monaalpatel",
+              "license": "MIT",
+              "icon": "assets/logo-128.png",
+              "homepage": "https://monaalpatel.github.io/caliper/",
+              "repository": {"type": "git", "url": "https://github.com/monaalpatel/caliper.git"},
+              "bugs": {"url": "https://github.com/monaalpatel/caliper/issues"},
+              "engines": {"vscode": "^1.85.0"},
+              "categories": ["AI", "Chat"],
+              "keywords": ["agent-skills", "copilot", "design", "apple-hig", "wcag", "backend", "security", "owasp", "caliper"],
+              "galleryBanner": {"color": "#1E293B", "theme": "dark"},
+              "contributes": {
+                  "chatSkills": [
+                      {"path": "./skills/caliper-design/SKILL.md"},
+                      {"path": "./skills/caliper-backend/SKILL.md"},
+                      {"path": "./skills/caliper-security/SKILL.md"},
+                  ]
+              },
+          }
+          (stage / "package.json").write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+          (stage / ".vscodeignore").write_text("**/__pycache__/**\n**/*.pyc\n", encoding="utf-8")
+          PY
+
+          cd "${STAGE}"
+          npx --yes @vscode/vsce package \
+            --no-dependencies \
+            --baseContentUrl "https://github.com/monaalpatel/caliper/raw/v${VERSION}" \
+            --baseImagesUrl "https://github.com/monaalpatel/caliper/raw/v${VERSION}" \
+            -o "${VSIX}"
+          npx --yes @vscode/vsce publish --oidc --packagePath "${VSIX}"
