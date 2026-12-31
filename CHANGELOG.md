@@ -2,6 +2,15 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.9.0] - 2026-12-31
+
+### Added
+- feat(assets): add animated dark SVGs/PNGs and full dark/light README switching (#32)
+
+### Changed
+- fix(vscode): render current banner and loop SVGs as Marketplace PNGs (#31)
+- fix(ci): harden publish-vscode.yml workflow_run trigger and tag guard (#29)
+
 ## [2.8.1] - 2026-12-31
 
 ### Changed
