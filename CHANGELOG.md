@@ -2,6 +2,11 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.8.1] - 2026-12-31
+
+### Changed
+- fix(vscode): pin vsce 4.1.1 and add Marketplace badge to README (#27)
+
 ## [2.8.0] - 2026-12-31
 
 ### Added
