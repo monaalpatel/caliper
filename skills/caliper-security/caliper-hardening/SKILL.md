@@ -1,6 +1,6 @@
 ---
 name: caliper-hardening
-description: Harden owned software builds, CI/CD pipelines, containers, HTTP headers/CSP, supply chains, desktop/binary artifacts, and Rust/Python release packages — including defensive Counter-REA / BLA source-weave principles. Use when locking down builds, packaging releases, hardening CI, or defending owned IP against automated reverse engineering.
+description: Harden owned builds and review the actual contents and inspection coverage of shipping artifacts. Use for package hygiene, release provenance, CI/CD, containers, HTTP headers/CSP, desktop binaries, Rust/Python packages, or defensive Counter-REA and BLA packaging.
 ---
 
 # Caliper Hardening
@@ -45,7 +45,9 @@ When defending owned binaries/packages against automated AI reverse-engineering 
    - Keep plaintext secrets out of client bundles/source literals.
 2. **Respect obfuscator byte limits:** keep security-critical source modules safely below tool/trial size ceilings, and verify across multiple random seeds near the ceiling.
 3. **Always run full functional tests against the *hardened* output** (structural checks don't prove runtime equivalence). Keep clean originals outside build output so rollback is instant.
-4. **Owned-binary forensics (defensive only):** when inspecting owned Windows/Linux/macOS releases, verify no debug symbols, stray source maps, embedded credentials, or unexpected open ports/handles ship.
+4. **Inspect the shipping artifact.** Use local, read-only inspection against the owned final package in a disposable workspace. In the report, give the package digest and the inspector name and version. Identify any older result for a different digest as stale. List confirmed unwanted contents by member path, including any debug symbols, source maps, embedded credentials and development files that violate the release policy. Then list coverage gaps by member and reason, including unsupported nested packages. Record listener or handle checks only when the package was exercised in an isolated runtime. Carry confirmed blockers and required coverage gaps into the [Ship Gate](../caliper-preprod/SKILL.md).
+
+For ZIP-based releases, run `python3 inspect_release_zip.py <package>` using the [local inventory tool](./inspect_release_zip.py). It records the subject digest, tool version, member names, likely development artifacts and identified nested packages. Exit `0` reports inventoried names, `1` reports items to review, and `2` reports unreadable or unsupported input. It accepts regular ZIP files up to 128 MiB. Use separate authorized payload inspection for embedded secrets or unknown nested formats and separate isolated runtime evidence for listeners. Keep each check's scope and limitations with its result.
 
 ## 4. Rust Release Hardening Checklist
 
