@@ -1,6 +1,6 @@
 ---
 name: caliper-design
-description: Unified design-engineering router covering Apple HIG, Liquid Glass, visual craft and imagery, fluid motion, UX copy, accessibility and visual regression audits, reusable React component systems (with Mantine MCP), and UI prototyping. Start here and load the matching focused module below.
+description: Unified design-engineering router covering Apple HIG, Liquid Glass, visual craft, typography, color/AA contrast, imagery, anti-slop redesigns, behavior-preserving interaction checks, fluid motion, UX copy, accessibility and CLS/layout audits, reusable UI component systems (with design tokens and Mantine MCP), and reference-driven UI prototyping. Start here and load only the matching module below.
 ---
 
 # Caliper Design

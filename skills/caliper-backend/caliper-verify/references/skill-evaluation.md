@@ -7,4 +7,4 @@ Use this when changing a routing description, a skill workflow, or a kit whose v
 3. Score skill activation from trace evidence of a skill load or successful read. A self-report is insufficient. Treat a relevant skill read as positive evidence and a skill read on an unrelated task as a false positive. State which observation the harness can see.
 4. Score outcomes independently using observable results, execution evidence, artifacts, or a task-specific verifier. Keep tool failures and timeouts visible as incomplete trials and report the denominator. Report cases and differences directly. Treat a small evaluation as a pilot and use more tasks and repeated runs before generalizing.
 
-See the [Caliper SkillsBench-style pilot](../../../../evals/skillsbench/README.md) for a local runner, synthetic fixtures and holdout graders.
+See the [Caliper SkillsBench-style pilot](https://github.com/monaalpatel/caliper/blob/main/evals/skillsbench/README.md) for a local runner, synthetic fixtures and holdout graders.

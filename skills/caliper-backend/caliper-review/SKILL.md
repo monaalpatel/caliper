@@ -13,6 +13,10 @@ Review code like the senior engineer who gets paged when it breaks. Priority ord
 - **Whole-repo audit:** read README, build/deploy config, dependencies, entry points, and tests first; trace main flows (input, auth, money, writes, background jobs) end-to-end.
 - **State assumed load** (single-user desktop vs concurrent multi-user service) so scale findings stay calibrated.
 
+For a refactor, pick one rule that callers must currently enforce (such as write order or retry semantics). List the call sites that must know it and ask where that rule would move if the proposed abstraction were removed. A useful shared interface owns the rule and lets callers and tests exercise it through the public contract. If the same decisions still live in every caller, simplify the design before adding another layer. Keep independently useful boundaries such as authorization, adapters for real dependencies, and transaction ownership.
+
+For a proposal spanning several callers, apply the [shared interface review](./interface-review.md) before recommending a new layer.
+
 ## 2. Six Check Categories (Plus Surgical Diff Gate)
 
 1. **Bug:** wrong result, crash, missed edge case (empty, zero, rounding, time zones, last item), broken caller, partial fix.
@@ -58,7 +62,7 @@ Make every backend session smarter than the last (mirroring `.caliper/DESIGN.md`
 
 Use when asked about downstream breakage or when a change crosses a shared boundary and its safety depends on behavior outside the diff.
 
-1. **Trace the effect.** Identify the changed contract and the affected entry points and consumers. Follow it through configuration, serialized data, persistent state, external effects and timing when relevant. Inspect the installed dependency version and local patches if the change relies on dependency behavior.
+1. **Trace the effect.** Identify the changed contract and the affected entry points and consumers. Follow it through configuration, serialized data, persistent state, external effects and timing when relevant. Use [Source-backed codebase mapping](../caliper-spec/references/codebase-mapping.md) when callers or runtime bindings are uncertain. Inspect the installed dependency version and local patches if the change relies on dependency behavior.
 2. **Name the critical assumption.** Write one falsifiable sentence about the fact the change depends on. Add a second only for an independent failure mode. Name the input or state that could violate each assumption and the user-visible consequence. Rank plausible risks by impact and likelihood.
 3. **Design a check that can fail.** Write down what you expect when the assumption holds and what observation would refute it. Reuse the closest existing harness and drive the real public entry point or the exact production code. Use disposable state and stub only external boundaries that cannot safely be exercised. In a read-only review, keep new probes in temporary storage. When feasible, verify the check rejects a broken fixture or covers both sides of the boundary.
 4. **Run it and inspect effects.** Record the command, relevant version and inputs, observed result, and side effects. Query the state the real consumer sees, such as a database row, Git ref, file, queued job or response. A successful exit or screen alone may miss breakage. Use [Caliper Verify](../caliper-verify/SKILL.md) for evidence quality and cleanup.

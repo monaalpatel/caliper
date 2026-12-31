@@ -1,6 +1,6 @@
 ---
 name: caliper-spec
-description: Write backend specifications, data and API contracts, statecharts, edge-case failure matrices, and codebase maps. Use for multi-table mutations, new endpoints, schema migrations, lifecycle or transition diagrams, and unfamiliar code where hidden assumptions would be costly.
+description: Write backend specifications, data and API contracts, statecharts, edge-case failure matrices, and source-backed codebase maps. Use for multi-table mutations, new endpoints, schema migrations, lifecycle diagrams, or tracing how a dependency change affects callers under different runtime configurations.
 ---
 
 # Caliper Spec
@@ -16,6 +16,8 @@ Before proposing a plan or writing code on an existing repository:
    - `[INFERRED]` — reasoned from surrounding code; confirm before depending on it.
    - `[UNKNOWN]` — missing information; inspect or ask before mutating.
 3. **Resolve the 5 essentials** when a request is ambiguous (ask once in one message): end state, stack/runtime, touched existing code, hard constraints, and how "done" will be verified.
+
+For an impact question with supplied source excerpts or graph output, **put the evidence in the answer before the deployment recommendation**. Begin with the index's revision versus the source revision and any relevant exclusions. Then give one line per environment with the selected path, the exact binding `file:line`, the exact configuration `file:line`, and whether the path was observed running. If either location or the selection is unknown, say which one. Use the [mapping workflow](./references/codebase-mapping.md) and [`check_impact_trace.py`](./check_impact_trace.py) for multi-hop or repeated checks.
 
 ## 2. Adaptive Planning Depth
 

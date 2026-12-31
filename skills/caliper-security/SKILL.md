@@ -1,6 +1,6 @@
 ---
 name: caliper-security
-description: Unified security-engineering, pre-push overwatch, and pre-production router covering OWASP Top 10:2025, CodeGuard secure coding, Rust memory safety, modern cryptography & key hygiene, STRIDE threat modeling, authorized pentest/triage loops (Strix/Shannon), defensive hardening/Counter-REA, pre-push checks (`check_prepush.py`), and Ship-Gate pre-production audits. Start here and load only the narrow module needed.
+description: Defensive security, pre-push, and pre-production router covering OWASP Top 10:2025, API security, secure coding (Node/Python/Go/Rust/C), cryptography & key hygiene, STRIDE threat modeling, RBAC/multi-tenant auth, AI/LLM security, authorized pentest/triage loops, supply-chain/CI hardening, release artifact inventory, pre-push overwatch (`check_prepush.py`), and Ship-Gate audits (`check_security.py`). Load only the narrow module needed.
 ---
 
 # Caliper Security

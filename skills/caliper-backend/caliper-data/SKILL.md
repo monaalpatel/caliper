@@ -1,6 +1,6 @@
 ---
 name: caliper-data
-description: Design reliable relational schemas, idempotent rolling migrations, single-snapshot reads, soft-delete lifecycles, durable database commits and file replacement, and fast indexed queries. Use for database models, SQL, migrations, transactions, balances, and storage write paths.
+description: Design reliable relational SQL, NoSQL/document, and cache storage layers with idempotent rolling migrations, single-snapshot reads, soft-delete lifecycles, durable commits and file replacement, and fast indexed queries. Use for any database engine (PostgreSQL, MySQL, SQLite, MongoDB, Redis), schemas, migrations, transactions, balances, and storage write paths.
 ---
 
 # Caliper Data
@@ -44,3 +44,11 @@ Never hard-delete financial, operational, or auditable business records in produ
 - **Paginate everything unbounded:** cap page sizes and prefer keyset/cursor pagination on large append-only tables (`OFFSET` degrades linearly on deep pages).
 - **Verify with `EXPLAIN` / `EXPLAIN QUERY PLAN`** before tuning blindly — fix full table scans and temp sorts at the query or index, not with random caching.
 - **Parameterized SQL everywhere:** never interpolate user input into SQL strings.
+
+## 5. Multi-Engine Guide (SQL, NoSQL & Caches)
+
+- **PostgreSQL:** default `READ COMMITTED` takes a new snapshot per statement — use `REPEATABLE READ` for multi-statement derived reports. Use `CREATE INDEX CONCURRENTLY` on hot production tables to avoid write locks.
+- **MySQL / InnoDB:** default `REPEATABLE READ` uses gap/next-key locks; keep transactions short and verify index coverage to prevent unnecessary lock contention and deadlocks.
+- **SQLite:** enable `PRAGMA foreign_keys = ON` per connection and WAL mode for concurrent reads; match `synchronous` (`FULL` vs `NORMAL`) to your crash-durability promise.
+- **Document / NoSQL (e.g., MongoDB):** include a `schema_version` field for safe online evolution, cap unbounded embedded arrays, rely on atomic single-document updates where possible, and use explicit projections instead of fetching whole documents.
+- **Caches / Key-Value (e.g., Redis):** treat caches strictly as reconstructable accelerators, never primary truth; set explicit TTLs, guard against cache stampedes (single-flight / jittered expiry), and include every behavior-changing input (tenant, role, locale, page size) in the key.

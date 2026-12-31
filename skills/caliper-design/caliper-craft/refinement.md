@@ -15,6 +15,33 @@ Evaluate the experience in use. Walk the primary task and one realistic failure 
 
 Use [Caliper Copy](../caliper-copy/SKILL.md) for interface language, [Caliper Motion](../caliper-motion/SKILL.md) for feedback and transitions, and [Caliper Systems](../caliper-systems/SKILL.md) for shared primitives. Keep the scope of the correction at the affected component or shared system level justified by the evidence.
 
+## Verify a redesign preserves the product behavior
+
+When a visual change rewrites markup or moves controls across components, capture the live baseline before editing. Record the primary route, actions and destinations, form submission and validation, keyboard and focus behavior, and selectors used by code or tests. Include the content, brand and layout constraints the brief makes part of the contract. Use a screenshot for visual comparison and an interaction check for wiring.
+
+After the change, replay the affected journeys with the same data, viewport and input method. Check the destination or resulting state as well as what renders. For example, tab through a restyled settings form, submit it and confirm the intended values reach the existing save action. In the review, give the expected and actual value or destination for each regression. For a keyboard check, name the resulting focus target when observed. Record intentional changes and any checks that could not run.
+
+### Compare behavior snapshots
+
+Use project browser tests or recorded journeys to capture the baseline and candidate. Include stable check names for link destinations, form payload and persisted state, keyboard focus and test hooks when relevant. Group values that change together into a single observed object. Normalize only deliberate transient values and remove credentials or personal data before storing an observation.
+
+Pass a JSON file to `python3 compare_interactions.py <file>` or pipe JSON to the same script:
+
+```json
+{
+  "before": {"scope": "settings / desktop / test account", "checks": {
+    "cancel destination": {"observed": "/account"},
+    "escape focus": {"observed": "timezone-trigger"}
+  }},
+  "after": {"scope": "settings / desktop / test account", "checks": {
+    "cancel destination": {"observed": "/dashboard"},
+    "escape focus": {"observed": "timezone-trigger"}
+  }}
+}
+```
+
+Use `{"gap":"screen reader run unavailable"}` for an unobserved check. Exit `0` means all supplied observations match, `1` means a changed observation needs review, and `2` means incomplete coverage or invalid input. Read the structured rows even when the exit is nonzero. Explain intentional changes with their scope and rationale. The comparison covers the supplied checks. Exercise the UI to establish evidence for additional claims.
+
 ## Craft Floor Checks
 
 When refining or finishing a surface, catch these common default-slop habits unless the project brief explicitly calls for them:

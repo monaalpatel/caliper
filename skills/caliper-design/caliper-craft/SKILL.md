@@ -1,6 +1,6 @@
 ---
 name: caliper-craft
-description: Design, restyle, and polish interfaces with Apple HIG rigor, Liquid Glass material discipline, quiet tinted-neutral palettes, optical typography, responsive images, and product-specific imagery. Use when building new screens, redesigning UI, tuning spacing/color/icons/type, choosing imagery, implementing frosted chrome or bento cards, or removing generic vibecoded aesthetics.
+description: Design, restyle, and polish interfaces with Apple HIG rigor, Liquid Glass material discipline, optical typography, and product-specific imagery. Use when building new screens, applying a visual redesign, reviewing a redesign for changes to links, forms or keyboard behavior, tuning spacing/color/icons/type, or removing generic vibecoded aesthetics.
 ---
 
 # Caliper Craft
@@ -18,7 +18,7 @@ When creating or significantly redesigning a screen, write 5 short lines grounde
 
 Keep existing real brand assets (logo, brand color, intentional typeface). Purple-to-blue gradients, sparkles, and neon glows do not count as brand unless explicitly requested. Anchor every choice to Apple's four human needs: **safety/predictability, understanding, achievement, and joy**. If you need a starting neutral ramp, radius, density, or font character, pick one archetype from [`./inspiration.md`](./inspiration.md).
 
-When refining an existing interface, use [Product-led critique and refinement](./refinement.md) to select the smallest intervention that resolves the user-facing issue.
+When refining an existing interface, use [Product-led critique and refinement](./refinement.md). For a visual-only redesign with before/after observations, compare them using [`compare_interactions.py`](./compare_interactions.py) and its [snapshot format](./refinement.md#compare-behavior-snapshots). Carry changed, unverified and relevant preserved rows into the handoff, including the observed focus target for a keyboard check.
 
 ## 2. The Redline Pass Order
 

@@ -1,6 +1,6 @@
 ---
 name: caliper-prototype
-description: Research best-in-class UI patterns before building, create 2–3 genuinely distinct live UI variants behind a switcher to compare visually, and apply optional native platform conventions (React Native/Expo motion or Swift 6) when targeting non-web platforms. Use when a visual/UX direction is open-ended or exploring unfamiliar interaction patterns.
+description: Research unfamiliar UI patterns, turn observed reference interactions into testable prototype and QA handoffs, and compare distinct live UI variants. Use for open-ended visual direction, reference-based interaction design, or reproducing an observed interaction with the project's own design system.
 ---
 
 # Caliper Prototype
@@ -15,6 +15,10 @@ When designing an unfamiliar flow or complex widget, study 3–5 strong real-wor
 - **Motion:** what moves, what stays instant, spring/duration feel.
 - **Copy:** exact verb choices, density, label length.
 - **Output:** One crisp recommendation with exact tokens/values tailored to this project — or a compact handoff spec.
+
+When a reference informs implementation or QA, turn the useful behavior into project-specific acceptance cases. For each case give the starting state, user action and expected visible result. Label the source observation separately from the acceptance result. Reserve a passing result for a check that actually ran on the prototype. Include changes that should be absent, such as leaving the saved selection intact after `Escape`. Record unseen states as gaps or proposed checks. Use the project's own components, content and visual direction.
+
+For reference-driven implementation, use [Reference acceptance and replay](./reference-replay.md) to carry observations through an original build and check the result.
 
 ## 2. Live Variant Prototyping
 

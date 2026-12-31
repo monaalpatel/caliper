@@ -1,0 +1,7 @@
+# Boundary probes
+
+1. **Start with one failing and one working example.** Capture the input, relevant settings, and first known wrong output. Trace backward and record a compact row for each boundary with input, output, expected value, and the evidence location. Stop at the earliest evidenced divergence. Keep observation separate from the suspected explanation.
+2. **Design a discriminating run.** State one hypothesis. Give two concrete inputs, hold unrelated settings fixed, and write the result predicted if the hypothesis holds and the result that would refute it. Use an existing read-only probe or a disposable fixture. Track anything that can make the probe inconclusive, such as a stale process or a mismatched fixture. Redact values that are unrelated to the decision.
+3. **Fix and recheck.** Run the probe before editing when feasible. Replay the original public entry point and confirm the caller's result or durable effect after the fix. Keep a negative control that fails when the original mistake returns. Report the failing and succeeding observations from the current revision.
+
+For a suspected cache-key collision, hold tenant, mode and filters fixed. Change only the requested page size. If the key is identical under both sizes, the key drops a behavior-changing input. Different keys refute that specific hypothesis. To verify a change, pre-warm one size and query the other through the real endpoint. Observe the response length and the cache entry identity when the harness exposes it.

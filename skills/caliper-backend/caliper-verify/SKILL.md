@@ -1,6 +1,6 @@
 ---
 name: caliper-verify
-description: Verify behavior through real CLI, UI or service entry points and check durable state and external effects. Use for regression evidence, delayed background jobs after deletion or revocation, boundary and migration tests, formal verification, model drift and project verification guides.
+description: Diagnose bugs and choose discriminating probes before editing. Verify behavior through real CLI, UI or service entry points and check durable state and external effects. Use for root-cause debugging, regression evidence, boundary and migration tests, delayed jobs, formal verification, model drift and project verification guides.
 ---
 
 # Caliper Verify
@@ -33,10 +33,12 @@ For formal verification summaries, end clearly with `VERDICT: PASS` or `VERDICT:
 ## 3. Root-Cause Debugging Loop
 
 1. **Reproduce minimally** (short timeout if a client/subprocess can hang).
-2. **Isolate the layer:** environment/sandbox vs import/config vs validation vs business logic vs persistence.
+2. **Find the first divergence.** On a failure that crosses layers, trace back from the symptom to the earliest boundary where the observed value, decision or state differs from the expected one. Compare a failing request with the closest working input or configuration. Inspect the input and output at the suspected boundary using redacted observations or a disposable fixture.
 3. **Check exact failure boundaries** — test both sides of every limit (`N` vs `N+1`, empty vs 1 vs many, `None` vs `0` vs `""`, `True` vs `1`, ASCII vs non-ASCII/Unicode).
-4. **Trace all callers** before patching; fix once at the root cause.
+4. **Test the cause before patching.** Give the two concrete probe inputs, the relevant conditions held fixed, and the observable outcome that would support or refute the hypothesis. Prefer the quickest existing probe that can distinguish the suspected boundary from its neighbor. Run it when available and distinguish a predicted result from one you observed. Trace callers before patching and fix the source of the divergence.
 5. **Keep one focused regression test** that fails if the bug returns (quality over coverage theater).
+
+Use [Boundary probes](./references/boundary-probes.md) when the symptom spans multiple components or the first proposed cause still fits both outcomes.
 
 ## 4. Testing Discipline
 
@@ -73,7 +75,7 @@ Drive the actual job, deletion or revocation, and dispatch entry points. Hold th
 
 Read storage through a separate connection after completion. Assert the record is still absent, unchanged, or contains only the newer result as appropriate. Check that no stale outbox entry was published and that dispatch made no stale transport call. Use a capture transport in place of external delivery, include a current-job control that commits and sends, and verify that the test detects a missing publication or delivery guard. Measure races and provider acceptance separately if the product promises anything about sends already in flight.
 
-The [delayed-result fixture](../../../evals/caliper-verify/delayed-results.md) runs this pattern with Python, SQLite and a capture transport.
+The [delayed-result fixture](https://github.com/monaalpatel/caliper/blob/main/evals/caliper-verify/delayed-results.md) runs this pattern with Python, SQLite and a capture transport.
 
 ## 9. Skill Evaluation
 

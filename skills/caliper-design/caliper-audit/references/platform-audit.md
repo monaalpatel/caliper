@@ -30,4 +30,4 @@ For Flutter or React Native on Apple OSes, evaluate the host's actual hit region
 
 Record the severity and result, platform and input mode, observed control and state, reproduction steps, measured and expected behavior, user impact, and a proposed fix in the current framework. Cite the primary title, section and URL. Attach a screenshot, trace or source location as evidence. Label the evidence as live behavior, measurement, source observation or unverified. A gap in access stays unverified.
 
-List exercised checks that passed alongside concrete findings. Calibrate the summary to the tested screens and devices. See the [rendered save flow audit](../../../../evals/caliper-verify/save-hig.md) for a before-and-after example.
+List exercised checks that passed alongside concrete findings. Calibrate the summary to the tested screens and devices. See the [rendered save flow audit](https://github.com/monaalpatel/caliper/blob/main/evals/caliper-verify/save-hig.md) for a before-and-after example.
