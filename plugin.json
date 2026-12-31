@@ -1,7 +1,7 @@
 {
   "name": "caliper",
   "displayName": "Caliper",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Caliper Agent Skills is an open-source design, backend, and security engineering plugin for AI coding agents: Apple HIG, Liquid Glass, 120fps motion, UX copy, WCAG 2.2 auditing, spec-driven APIs, data integrity, delayed-AI guards, OWASP Top 10:2025, Rust memory safety, modern crypto, STRIDE, authorized pentest triage, pre-push overwatch, Ship-Gate pre-prod scanning, and .caliper/ reinforcement loops.",
   "author": {
     "name": "monaalpatel",
