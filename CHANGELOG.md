@@ -2,6 +2,15 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.6.0] - 2026-12-31
+
+### Added
+- feat(assets): update hero banner, loop SVGs, and why-caliper animation (#15)
+- feat(seo): add GitHub search heading, animated social preview, and Pages site (#12)
+
+### Changed
+- fix(docs): fix mobile overflow, add mobile diagram, and match white palette (#17)
+
 ## [2.5.0] - 2026-12-29
 
 ### Added
