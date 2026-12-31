@@ -2,6 +2,11 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.7.0] - 2026-12-31
+
+### Added
+- feat: workflow evidence tools, stack-agnostic skills & standalone-install fixes (#21)
+
 ## [2.6.0] - 2026-12-31
 
 ### Added
