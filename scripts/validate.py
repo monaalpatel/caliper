@@ -71,10 +71,13 @@ REQUIRED_FILES = [
     "skills/caliper-design/templates/DESIGN.md",
     "skills/caliper-design/caliper-audit/check_hig.py",
     "skills/caliper-design/caliper-audit/check_ui.py",
+    "skills/caliper-design/caliper-craft/compare_interactions.py",
     "skills/caliper-backend/SKILL.md",
+    "skills/caliper-backend/caliper-spec/check_impact_trace.py",
     "skills/caliper-backend/templates/SPEC.md",
     "skills/caliper-backend/templates/RUNBOOK.md",
     "skills/caliper-security/SKILL.md",
+    "skills/caliper-security/caliper-hardening/inspect_release_zip.py",
     "skills/caliper-security/templates/SECURITY.md",
     "skills/caliper-security/caliper-preprod/check_security.py",
 ]
