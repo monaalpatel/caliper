@@ -12,8 +12,8 @@ One entry point for backend architecture, implementation, verification, and revi
 | Task | Load Module |
 | :--- | :--- |
 | New feature, schema/API contract, high-stakes multi-file plan, anti-hallucination mapping | [`./caliper-spec/SKILL.md`](./caliper-spec/SKILL.md) |
-| REST endpoints, API compatibility, FastAPI routers/services, Pydantic v2 validation, partial updates, body budgets, errors | [`./caliper-api/SKILL.md`](./caliper-api/SKILL.md) |
-| SQL/ORM modeling, soft-delete, transaction isolation, durable commits and file replacement, rolling migrations, batching, indexes, N+1 fixes | [`./caliper-data/SKILL.md`](./caliper-data/SKILL.md) |
+| HTTP/REST, GraphQL, gRPC/RPC endpoints, API compatibility, strict validation (any language), partial updates, body budgets, RFC 9457 / structured errors, tracing | [`./caliper-api/SKILL.md`](./caliper-api/SKILL.md) |
+| SQL/NoSQL/cache modeling, soft-delete, transaction isolation, durable commits and file replacement, rolling migrations, batching, indexes, N+1 fixes | [`./caliper-data/SKILL.md`](./caliper-data/SKILL.md) |
 | Lean YAGNI implementation, async/concurrency, idempotency, uncertain commits, retries, error propagation, `shortcut:` rules | [`./caliper-runtime/SKILL.md`](./caliper-runtime/SKILL.md) |
 | Verification hierarchy, root-cause debugging, reusable verification guides, migration tests, benchmark evidence | [`./caliper-verify/SKILL.md`](./caliper-verify/SKILL.md) |
 | Diff/PR review, blast-radius proof, issue triage, full-repo audit, debt ledger, runbook reinforcement loop | [`./caliper-review/SKILL.md`](./caliper-review/SKILL.md) |

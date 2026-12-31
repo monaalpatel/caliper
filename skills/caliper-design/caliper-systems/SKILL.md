@@ -1,6 +1,6 @@
 ---
 name: caliper-systems
-description: Architect reusable React UI components, design tokens, forms, comboboxes, data grids, calendars, toasts, and component tests using modern component-library patterns and Mantine MCP as a live API reference. Use when choosing a frontend library, building compound components, structuring themes/tokens, or designing complex data-entry/table UIs — even in Tailwind/Radix projects.
+description: Architect reusable UI components, design tokens, forms, comboboxes, data grids, calendars, toasts, and component tests across any frontend stack (React, Vue, Svelte, Angular, Web Components, plain HTML/CSS, Tailwind, or native). Uses Mantine MCP as a live component-API reference even in non-Mantine apps. Use when choosing a UI library, building compound components, structuring themes/tokens, or designing complex data-entry/table UIs.
 ---
 
 # Caliper Systems
@@ -11,7 +11,7 @@ For machine-readable design tokens or a DESIGN.md migration, use the [design tok
 
 ## 1. Using Mantine MCP as a Cross-Project Reference
 
-Even in projects that **don't install Mantine** (e.g., Tailwind + Radix apps), query `mantine` MCP (`list_items`, `get_item_doc`, `get_item_props`, `search_docs`, `get_api`) to check best-in-class React prop design, accessibility semantics, slots, and state patterns before designing your own component API.
+Even in projects that **don't install Mantine or React** (e.g., Tailwind + Radix, Vue, Svelte, Angular, or Web Components), query `mantine` MCP (`list_items`, `get_item_doc`, `get_item_props`, `search_docs`, `get_api`) to check best-in-class prop design, accessibility semantics, slots, and state patterns before designing your own component API.
 
 When a project *does* use Mantine:
 - Match exact prop names and sub-components from Mantine MCP.
@@ -35,7 +35,7 @@ When a project *does* use Mantine:
 ## 3. Picking Frontend Libraries (Bias to Lean)
 
 Before adding any dependency, check:
-1. Can native HTML/CSS or an already-installed dependency solve it cleanly?
+1. Can native HTML/CSS (`<dialog>`, `popover`, CSS `@layer`, container queries, `:has()`) or an already-installed dependency solve it cleanly?
 2. Is it accessible out of the box (focus, keyboard, ARIA)?
 3. Is it actively maintained, tree-shakeable, and compatible with the project's React/TS version?
 4. **Never** add a library for a few lines of code; **always** prefer battle-tested primitives for dialogs, popovers, comboboxes, drawers, command palettes, date pickers, OTP inputs, and list virtualization.
