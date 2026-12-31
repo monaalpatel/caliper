@@ -89,12 +89,13 @@ jobs:
           text = re.sub(r'(assets/[A-Za-z0-9._-]+)\?v=[0-9]+', r'\1', text)
           base = f"https://raw.githubusercontent.com/monaalpatel/caliper/{asset_ref}/assets"
           text = text.replace("assets/banner-dark.svg", f"{base}/banner-dark.png")
-          text = text.replace("assets/banner-light.svg", f"{base}/banner-light.png")
-          text = text.replace("assets/banner.svg", f"{base}/banner-light.png")
+          text = text.replace("assets/banner-light.svg", f"{base}/banner-dark.png")
+          text = text.replace("assets/banner.svg", f"{base}/banner-dark.png")
           text = text.replace("assets/logo.svg", f"{base}/logo-128.png")
-          text = text.replace("assets/why-calipe.svg", f"{base}/why-caliper.png")
+          text = text.replace("assets/why-caliper-dark.svg", f"{base}/why-caliper-dark.png")
+          text = text.replace("assets/why-calipe.svg", f"{base}/why-caliper-dark.png")
           text = text.replace("assets/loop-dark.svg", f"{base}/loop-dark.png")
-          text = text.replace("assets/loop-light.svg", f"{base}/loop-light.png")
+          text = text.replace("assets/loop-light.svg", f"{base}/loop-dark.png")
           readme.write_text(text, encoding="utf-8")
 
           pkg = {
