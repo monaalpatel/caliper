@@ -372,12 +372,12 @@ Three zero-dependency Python 3 helpers turn review observations into repeatable,
 
 ## Automated Quality Gates
 
-Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and **all 14 unit test suites (`82` tests)** across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
+Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and **all 15 unit test suites (`84` tests)** across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
 
 - **Manifest, hooks & assets:** strict `plugin.json` schema, all 6 agent hook JSON configs + `--host` smoke tests, XML validation (with `DOCTYPE`/`ENTITY` rejection) for every SVG in `assets/`.
 - **Agent Skills spec:** zero BOM, valid frontmatter, `name == folder`, `[a-z0-9-]`, length caps, `<= 500` lines.
 - **Link & leak hygiene:** every relative Markdown link resolves inside the repo; zero secrets or local paths.
-- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py`, `check_security.py`, update/release helpers, workflow evidence tools, standalone-install smoke tests, and all 82 unit tests pass.
+- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py`, `check_security.py`, update/release helpers, workflow evidence tools, standalone-install smoke tests, trigger eval checks, and all 84 unit tests pass.
 - **Automated releases on `main`:** [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically tags and publishes a GitHub Release when a merged PR bumps `plugin.json`, or opens a `chore(release): vX.Y.Z` PR from Conventional Commits (`feat:` / `fix:` / `BREAKING CHANGE:`) without bypassing branch protection.
 
 Run locally before opening a PR:
@@ -461,7 +461,7 @@ caliper/
 │   ├── caliper-design/       # Design router, 6 modules, DESIGN.md template, check_hig.py, check_ui.py & compare_interactions.py
 │   ├── caliper-backend/      # Backend router, 6 modules, SPEC.md & RUNBOOK.md templates & check_impact_trace.py
 │   └── caliper-security/     # Security router, 7 modules, SECURITY.md template, check_security.py, check_prepush.py & inspect_release_zip.py
-├── tests/                    # 14 offline unit test suites (82 tests)
+├── tests/                    # 15 offline unit test suites (84 tests)
 ├── hooks.json                # Antigravity SessionStart update hook (auto-active)
 ├── plugin.json               # Antigravity plugin manifest
 ├── LICENSE                   # MIT License

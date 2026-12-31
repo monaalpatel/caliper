@@ -1,0 +1,103 @@
+{
+  "version": "1",
+  "cases": [
+    {
+      "id": "backend-bug-fix-node",
+      "prompt": "Fix an intermittent debugging issue in a Node API endpoint where concurrent retries create duplicate orders.",
+      "expected_router": "caliper-backend",
+      "expected_module": "caliper-verify",
+      "required_terms": ["node", "api", "debugging", "retries"]
+    },
+    {
+      "id": "backend-db-migration-postgres",
+      "prompt": "Plan a zero-downtime SQL database migration and transaction backfill for our PostgreSQL schema.",
+      "expected_router": "caliper-backend",
+      "expected_module": "caliper-data",
+      "required_terms": ["sql", "database", "migration", "transaction"]
+    },
+    {
+      "id": "backend-api-validation-rust",
+      "prompt": "Add strict validation and structured errors for a Rust REST API contract.",
+      "expected_router": "caliper-backend",
+      "expected_module": "caliper-api",
+      "required_terms": ["rust", "rest", "api", "validation"]
+    },
+    {
+      "id": "backend-interface-refactor-c",
+      "prompt": "Review this C/C++ shared interface refactor and check downstream impact tracing before merging.",
+      "expected_router": "caliper-backend",
+      "expected_module": "caliper-review",
+      "required_terms": ["c/c++", "interface", "refactor", "impact"]
+    },
+    {
+      "id": "backend-cache-python",
+      "prompt": "Investigate a Python API performance slowdown caused by caching and database indexes.",
+      "expected_router": "caliper-backend",
+      "expected_module": "caliper-data",
+      "required_terms": ["python", "api", "caching", "database", "indexes"]
+    },
+    {
+      "id": "design-ui-refinement",
+      "prompt": "Redesign this settings page to remove AI slop, check AA contrast, and verify behavior-preserving interaction checks.",
+      "expected_router": "caliper-design",
+      "expected_module": "caliper-craft",
+      "required_terms": ["anti-slop", "contrast", "interaction"]
+    },
+    {
+      "id": "design-layout-cls-audit",
+      "prompt": "Audit this form for accessibility, CLS/layout shifts, and Apple HIG target sizes.",
+      "expected_router": "caliper-design",
+      "expected_module": "caliper-audit",
+      "required_terms": ["accessibility", "cls/layout", "apple hig"]
+    },
+    {
+      "id": "design-tokens-prototype",
+      "prompt": "Structure design tokens for our reusable UI component system and prototype two options.",
+      "expected_router": "caliper-design",
+      "expected_module": "caliper-systems",
+      "required_terms": ["design tokens", "component", "prototyp"]
+    },
+    {
+      "id": "security-prepush-guard",
+      "prompt": "Run pre-push overwatch with check_prepush.py before I open a pull request.",
+      "expected_router": "caliper-security",
+      "expected_module": "caliper-overwatch",
+      "required_terms": ["pre-push", "overwatch", "check_prepush.py"]
+    },
+    {
+      "id": "security-ship-gate-scan",
+      "prompt": "Check OWASP Top 10:2025, cryptography hygiene, and run check_security.py before deploying.",
+      "expected_router": "caliper-security",
+      "expected_module": "caliper-preprod",
+      "required_terms": ["owasp", "crypto", "check_security.py"]
+    },
+    {
+      "id": "security-threat-model",
+      "prompt": "Run STRIDE threat modeling for multi-tenant RBAC and release artifact inventory.",
+      "expected_router": "caliper-security",
+      "expected_module": "caliper-threat",
+      "required_terms": ["stride", "rbac", "multi-tenant", "artifact inventory"]
+    },
+    {
+      "id": "neg-csv-arithmetic",
+      "prompt": "Sum the remaining inventory column in stock.csv and tell me which item has the highest count.",
+      "expected_router": null,
+      "expected_module": null,
+      "required_terms": []
+    },
+    {
+      "id": "neg-git-log-format",
+      "prompt": "Show the last ten commit subjects as a one-line table.",
+      "expected_router": null,
+      "expected_module": null,
+      "required_terms": []
+    },
+    {
+      "id": "neg-plain-copy-edit",
+      "prompt": "Fix the spelling typo in my birthday invitation paragraph.",
+      "expected_router": null,
+      "expected_module": null,
+      "required_terms": []
+    }
+  ]
+}
