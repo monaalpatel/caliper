@@ -15,6 +15,7 @@
 <p align="center">
   <a href="https://github.com/monaalpatel/caliper/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/monaalpatel/caliper/ci.yml?branch=main&style=flat-square&label=CI&color=0D6E67" alt="CI" /></a>
   <a href="https://github.com/monaalpatel/caliper/releases/latest"><img src="https://img.shields.io/github/v/release/monaalpatel/caliper?style=flat-square&color=1E293B" alt="Latest release" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=monaalpatel.caliper"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-monaalpatel.caliper-007ACC?style=flat-square&labelColor=1E293B" alt="VS Code Marketplace" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1E293B?style=flat-square" alt="MIT License" /></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/spec-Agent%20Skills-38BDF8?style=flat-square&labelColor=1E293B" alt="Agent Skills Spec" /></a>
   <img src="https://img.shields.io/badge/deps-0-1E293B?style=flat-square" alt="Zero Dependencies" />
