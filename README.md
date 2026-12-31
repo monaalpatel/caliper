@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h1 align="center">Caliper Agent Skills for AI Coding Agents</h1>
+<h1 align="center">Caliper Agent Skills</h1>
 
 <p align="center">
   <strong>Design (Apple HIG, WCAG 2.2) · Backend (APIs, DB, migrations) · Security (OWASP 2025, STRIDE, pre-push)</strong>
