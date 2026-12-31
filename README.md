@@ -51,7 +51,11 @@ Instead of dumping 60+ overlapping skill folders into every repository, Caliper 
 ## Why Caliper
 
 <p align="center">
-  <img src="assets/why-calipe.svg?v=2" alt="Why Caliper: overlapping skill files replaced by three routers for design, backend and security, with a read, build, verify, learn loop." width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/why-caliper-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/why-calipe.svg?v=2" />
+    <img src="assets/why-calipe.svg?v=2" alt="Why Caliper: overlapping skill files replaced by three routers for design, backend and security, with a read, build, verify, learn loop." width="100%" />
+  </picture>
 </p>
 
 | Typical Skill Pile | Caliper |

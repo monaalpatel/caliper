@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Caliper — Replace 60+ overlapping AI skill folders with one precision Design, Backend, and Security plugin">
+  <defs>
+    <pattern id="grid-ac" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1F2530" stroke-width="0.75"/>
+    </pattern>
+    <linearGradient id="tile-ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E222A"/>
+      <stop offset="100%" stop-color="#0D0F13"/>
+    </linearGradient>
+    <linearGradient id="metal-ac" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="198">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C2CBD8"/>
+    </linearGradient>
+    <linearGradient id="carriage-ac" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="198">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#A8B3C4"/>
+    </linearGradient>
+    <radialGradient id="pin-ac" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="60%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /* Purpose: Explanation — living drafting diagram showing chaos → precision */
+
+    /* Loose skill pills gently float (inner group so SVG translate/rotate is preserved) */
+    .drift-a { animation: floatA 6.2s ease-in-out infinite; }
+    .drift-b { animation: floatB 7.0s ease-in-out -1.4s infinite; }
+    .drift-c { animation: floatC 5.8s ease-in-out -2.8s infinite; }
+
+    /* Live caliper dimension arrows — crisp CAD draw-out from center to fixed ticks (zero poking shaft!) */
+    .dim-draw-h {
+      stroke-dasharray: 48 48;
+      stroke-dashoffset: 0;
+      animation: drawOut 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .dim-draw-v {
+      stroke-dasharray: 32 32;
+      stroke-dashoffset: 0;
+      animation: drawOutV 4.8s cubic-bezier(0.16, 1, 0.3, 1) -0.4s infinite;
+    }
+    .dim-head-h { animation: headFade 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .dim-head-v { animation: headFade 4.8s cubic-bezier(0.16, 1, 0.3, 1) -0.4s infinite; }
+    .dim-badge  { animation: badgePulse 4.8s ease-in-out -0.4s infinite; }
+
+    /* Calm focus cycle across the 3 aligned Caliper routers (opacity ONLY — never overrides SVG translate) */
+    .router-1 { animation: focusR1 9s ease-in-out infinite; }
+    .router-2 { animation: focusR2 9s ease-in-out infinite; }
+    .router-3 { animation: focusR3 9s ease-in-out infinite; }
+
+    /* Subtle center arrow nudge */
+    .arrow-drift { animation: arrowNudge 3s ease-in-out infinite; }
+
+    @keyframes floatA {
+      0%, 100% { transform: translate(0px, -2.5px); }
+      50%      { transform: translate(1.5px, 2.5px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translate(-1.5px, 2px); }
+      50%      { transform: translate(1.5px, -3px); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translate(1px, 2.5px); }
+      50%      { transform: translate(-2px, -2px); }
+    }
+
+    @keyframes drawOut {
+      0%        { stroke-dashoffset: 48; opacity: 0.4; }
+      18%, 82%  { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 48; opacity: 0.4; }
+    }
+    @keyframes drawOutV {
+      0%        { stroke-dashoffset: 32; opacity: 0.4; }
+      18%, 82%  { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 32; opacity: 0.4; }
+    }
+    @keyframes headFade {
+      0%, 12%   { opacity: 0; }
+      22%, 82%  { opacity: 1; }
+      92%, 100% { opacity: 0; }
+    }
+    @keyframes badgePulse {
+      0%, 12%   { opacity: 0.65; }
+      24%, 82%  { opacity: 1; }
+      94%, 100% { opacity: 0.65; }
+    }
+
+    @keyframes focusR1 {
+      0%, 28%   { opacity: 1; }
+      34%, 94%  { opacity: 0.56; }
+      100%      { opacity: 1; }
+    }
+    @keyframes focusR2 {
+      0%, 28%   { opacity: 0.56; }
+      34%, 61%  { opacity: 1; }
+      67%, 100% { opacity: 0.56; }
+    }
+    @keyframes focusR3 {
+      0%, 61%   { opacity: 0.56; }
+      67%, 94%  { opacity: 1; }
+      100%      { opacity: 0.56; }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(-1px); }
+      50%      { transform: translateX(2.5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drift-a, .drift-b, .drift-c,
+      .dim-draw-h, .dim-draw-v, .dim-head-h, .dim-head-v, .dim-badge,
+      .router-1, .router-2, .router-3,
+      .arrow-drift {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+
+  <!-- Warm bone paper drafting canvas + subtle architectural grid -->
+  <rect x="0" y="0" width="1280" height="640" fill="#0C0F14"/>
+  <rect x="0" y="0" width="1280" height="640" fill="url(#grid-ac)" opacity="0.65"/>
+  <rect x="0.5" y="0.5" width="1279" height="639" fill="none" stroke="#2D3542" stroke-width="1"/>
+
+  <!-- Subtle drafting crosshair corner marks -->
+  <g stroke="#2DD4BF" stroke-width="1" opacity="0.42">
+    <line x1="48" y1="36" x2="48" y2="56"/><line x1="38" y1="46" x2="58" y2="46"/>
+    <line x1="1232" y1="36" x2="1232" y2="56"/><line x1="1222" y1="46" x2="1242" y2="46"/>
+    <line x1="48" y1="584" x2="48" y2="604"/><line x1="38" y1="594" x2="58" y2="594"/>
+    <line x1="1232" y1="584" x2="1232" y2="604"/><line x1="1222" y1="594" x2="1242" y2="594"/>
+  </g>
+
+  <!-- Subtle tinted surface for the chaotic "Before" panel -->
+  <rect x="0" y="0" width="540" height="640" fill="#141820" opacity="0.65"/>
+
+  <!-- Vertical drafting divider + center arrow badge -->
+  <line x1="540" y1="0" x2="540" y2="640" stroke="#333D4E" stroke-width="1" stroke-dasharray="6 5"/>
+  <circle cx="540" cy="316" r="22" fill="#0C0F14" stroke="#2DD4BF" stroke-width="1.5"/>
+  <g class="arrow-drift">
+    <text x="540" y="322" text-anchor="middle" fill="#2DD4BF" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="18">→</text>
+  </g>
+
+  <!-- LEFT: Before (Multiple loose overlapping skills — gentle live float) -->
+  <g transform="translate(64, 0)">
+    <text x="0" y="72" fill="#94A3B8" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="12" letter-spacing="0.4">Before</text>
+    <text x="0" y="124" fill="#AEB8C8" font-family="'Inter', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="38" font-weight="500" letter-spacing="-1">60+ overlapping</text>
+    <text x="0" y="168" fill="#AEB8C8" font-family="'Inter', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="38" font-weight="500" letter-spacing="-1">skill folders.</text>
+
+    <!-- Scattered tilted loose skill files (outer = position+rotate, inner = gentle float) -->
+    <g font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="13">
+      <g transform="translate(4, 224) rotate(-5)">
+        <g class="drift-a">
+          <rect x="0" y="0" width="174" height="38" rx="6" fill="#1A202B" stroke="#3B4659" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="16" y="24" fill="#94A3B8">ui-polish-v2.md</text>
+        </g>
+      </g>
+      <g transform="translate(198, 212) rotate(6)">
+        <g class="drift-b">
+          <rect x="0" y="0" width="184" height="38" rx="6" fill="#1A202B" stroke="#3B4659" stroke-width="1"/>
+          <text x="16" y="24" fill="#94A3B8">tailwind-old.md</text>
+        </g>
+      </g>
+      <g transform="translate(88, 282) rotate(4)">
+        <g class="drift-c">
+          <rect x="0" y="0" width="194" height="38" rx="6" fill="#181D26" stroke="#3B4659" stroke-width="1"/>
+          <text x="16" y="24" fill="#AEB8C8">sec-checklist.md</text>
+        </g>
+      </g>
+      <g transform="translate(0, 342) rotate(-7)">
+        <g class="drift-b">
+          <rect x="0" y="0" width="164" height="38" rx="6" fill="#1A202B" stroke="#3B4659" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="16" y="24" fill="#94A3B8">react-rules.md</text>
+        </g>
+      </g>
+      <g transform="translate(216, 336) rotate(-4)">
+        <g class="drift-a">
+          <rect x="0" y="0" width="184" height="38" rx="6" fill="#181D26" stroke="#3B4659" stroke-width="1"/>
+          <text x="16" y="24" fill="#AEB8C8">api-best-prac.md</text>
+        </g>
+      </g>
+      <g transform="translate(52, 412) rotate(5)">
+        <g class="drift-c">
+          <rect x="0" y="0" width="178" height="38" rx="6" fill="#1A202B" stroke="#3B4659" stroke-width="1"/>
+          <text x="16" y="24" fill="#94A3B8">motion-copy.md</text>
+        </g>
+      </g>
+      <g transform="translate(254, 422) rotate(-6)">
+        <g class="drift-b">
+          <rect x="0" y="0" width="146" height="38" rx="6" fill="#181D26" stroke="#3B4659" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="16" y="24" fill="#94A3B8">hig-draft.md</text>
+        </g>
+      </g>
+    </g>
+
+    <line x1="0" y1="516" x2="416" y2="516" stroke="#2D3542" stroke-width="1"/>
+    <text x="0" y="556" fill="#94A3B8" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="13">Conflicting rules · No checks · Repeats errors</text>
+  </g>
+
+  <!-- RIGHT: After — With Caliper (Swiss Redline Blueprint) -->
+  <g transform="translate(604, 0)">
+    <g font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="12" letter-spacing="0.4">
+      <text x="0" y="72" fill="#2DD4BF">After  ·  With Caliper</text>
+      <text x="612" y="72" text-anchor="end" fill="#94A3B8">MIT License</text>
+    </g>
+
+    <!-- Live ISO/CAD horizontal dimension arrow aligned to exact emblem edges (x=9..104) -->
+    <text x="56.5" y="100" text-anchor="middle" fill="#2DD4BF" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="11" font-weight="500">44px</text>
+    <g stroke="#2DD4BF" stroke-width="1.2">
+      <!-- Fixed extension ticks pointing at emblem edges -->
+      <line x1="9" y1="103" x2="9" y2="128" opacity="0.55"/>
+      <line x1="104" y1="103" x2="104" y2="128" opacity="0.55"/>
+      <!-- Continuous shafts drawing outward symmetrically from exact center (x=56.5) -->
+      <line class="dim-draw-h" x1="56.5" y1="110" x2="11" y2="110" pathLength="48"/>
+      <line class="dim-draw-h" x1="56.5" y1="110" x2="102" y2="110" pathLength="48"/>
+      <!-- Crisp arrowheads locked inside fixed ticks -->
+      <g class="dim-head-h" fill="#2DD4BF" stroke="none">
+        <polygon points="9,110 17,106.5 17,113.5"/>
+        <polygon points="104,110 96,106.5 96,113.5"/>
+      </g>
+    </g>
+
+    <!-- Dashed cap-height (y=140) and baseline (y=204) drafting guides across wordmark -->
+    <g stroke="#2DD4BF" stroke-width="1" stroke-dasharray="4 4" opacity="0.34">
+      <line x1="0" y1="140" x2="612" y2="140"/>
+      <line x1="0" y1="204" x2="612" y2="204"/>
+    </g>
+
+    <!-- Live CAD vertical dimension arrow aligned to exact cap/baseline beside 4.5:1 AA badge -->
+    <g stroke="#2DD4BF" stroke-width="1.2">
+      <!-- Fixed boundary ticks -->
+      <line x1="497" y1="140" x2="515" y2="140"/>
+      <line x1="497" y1="204" x2="515" y2="204"/>
+      <!-- Animated shafts drawing outward from midpoint (y=172) -->
+      <line class="dim-draw-v" x1="506" y1="172" x2="506" y2="142" pathLength="32"/>
+      <line class="dim-draw-v" x1="506" y1="172" x2="506" y2="202" pathLength="32"/>
+      <!-- Crisp arrowheads locked exactly flush with fixed ticks -->
+      <g class="dim-head-v" fill="#2DD4BF" stroke="none">
+        <polygon points="506,140 502.5,148 509.5,148"/>
+        <polygon points="506,204 502.5,196 509.5,196"/>
+      </g>
+    </g>
+    <g class="dim-badge">
+      <rect x="524" y="157" width="88" height="30" rx="4" fill="#2DD4BF"/>
+      <text x="568" y="176.2" text-anchor="middle" fill="#0C0F14" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="12" font-weight="500">4.5:1 AA</text>
+    </g>
+
+    <!-- Caliper emblem + editorial wordmark -->
+    <g transform="translate(0, 126)">
+      <g transform="scale(0.44)">
+        <rect x="20" y="20" width="216" height="216" rx="50" fill="url(#tile-ac)"/>
+        <rect x="21" y="21" width="214" height="214" rx="49" fill="none" stroke="#141820" stroke-opacity="0.16" stroke-width="2"/>
+        <g transform="translate(0, -3)">
+          <path fill="url(#metal-ac)" d="M 59 68 H 197 A 7 7 0 0 1 204 75 V 93 A 7 7 0 0 1 197 100 H 86 V 146 L 124 180 V 201 L 72 162 A 10 10 0 0 1 68 154 V 100 H 59 A 7 7 0 0 1 52 93 V 75 A 7 7 0 0 1 59 68 Z"/>
+          <g fill="#141820" fill-opacity="0.72">
+            <rect x="98" y="84" width="3.5" height="16" rx="1.75"/>
+            <rect x="112" y="80" width="3.5" height="20" rx="1.75"/>
+            <rect x="126" y="84" width="3.5" height="16" rx="1.75"/>
+          </g>
+          <path fill="url(#carriage-ac)" d="M 157 65 H 184 A 7 7 0 0 1 191 72 V 154 A 10 10 0 0 1 187 162 L 132 201 V 180 L 170 146 V 100 H 157 Z"/>
+          <rect x="155" y="68" width="2" height="32" fill="#1F2937" fill-opacity="0.50"/>
+          <polygon points="128,116 153,128 128,140 103,128" fill="#F1F5F9"/>
+          <path d="M 103 139 L 128 151 L 153 139 L 153 146 L 128 158 L 103 146 Z" fill="#94A3B8"/>
+          <path d="M 103 154 L 128 166 L 153 154 L 153 161 L 128 173 L 103 161 Z" fill="#38BDF8"/>
+          <circle cx="174" cy="84" r="7.2" fill="url(#pin-ac)"/>
+        </g>
+      </g>
+      <text x="122" y="78" fill="#F1F5F9" font-family="'Inter', 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="88" font-weight="500" letter-spacing="-3.4">Caliper</text>
+    </g>
+
+    <!-- 3 razor-sharp aligned router rows (outer group locks Y position, inner group animates opacity ONLY) -->
+    <g transform="translate(0, 258)" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace">
+      <g transform="translate(0, 0)">
+        <g class="router-1">
+          <rect x="0" y="0" width="612" height="58" rx="8" fill="#141820" stroke="#2D3542" stroke-width="1"/>
+          <rect x="12" y="14" width="3" height="30" rx="1.5" fill="#2DD4BF"/>
+          <text x="28" y="34" fill="#F1F5F9" font-size="15" font-weight="500">caliper-design</text>
+          <text x="588" y="34" text-anchor="end" fill="#94A3B8" font-size="13">HIG · WCAG · Motion</text>
+        </g>
+      </g>
+
+      <g transform="translate(0, 72)">
+        <g class="router-2">
+          <rect x="0" y="0" width="612" height="58" rx="8" fill="#141820" stroke="#2D3542" stroke-width="1"/>
+          <rect x="12" y="14" width="3" height="30" rx="1.5" fill="#2DD4BF"/>
+          <text x="28" y="34" fill="#F1F5F9" font-size="15" font-weight="500">caliper-backend</text>
+          <text x="588" y="34" text-anchor="end" fill="#94A3B8" font-size="13">APIs · DB · Migrations</text>
+        </g>
+      </g>
+
+      <g transform="translate(0, 144)">
+        <g class="router-3">
+          <rect x="0" y="0" width="612" height="58" rx="8" fill="#141820" stroke="#2D3542" stroke-width="1"/>
+          <rect x="12" y="14" width="3" height="30" rx="1.5" fill="#2DD4BF"/>
+          <text x="28" y="34" fill="#F1F5F9" font-size="15" font-weight="500">caliper-security</text>
+          <text x="588" y="34" text-anchor="end" fill="#94A3B8" font-size="13">OWASP · Pre-push · Gate</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Bottom divider + install pill + specs -->
+    <line x1="0" y1="516" x2="612" y2="516" stroke="#2D3542" stroke-width="1"/>
+    <rect x="0" y="532" width="376" height="42" rx="8" fill="#F1F5F9"/>
+    <text x="18" y="558" fill="#0C0F14" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="13.5"><tspan fill="#38BDF8">$</tspan>  npx skills add monaalpatel/caliper</text>
+    <text x="612" y="558" text-anchor="end" fill="#2DD4BF" font-family="'JetBrains Mono', 'SF Mono', ui-monospace, monospace" font-size="12.5">22 skills · 0 deps · CI</text>
+  </g>
+</svg>
