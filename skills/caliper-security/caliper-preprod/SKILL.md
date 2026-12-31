@@ -15,17 +15,17 @@ When the user asks to `"deploy"`, `"ship it"`, `"push to production"`, or `"go l
 
 ## 2. Automated First Pass (`check_security.py`)
 
-Run the zero-dependency static scanner across Python, JS/TS, Rust, SQL, YAML, Dockerfiles, and Shell:
+Run the zero-dependency static scanner across Python, JS/TS, Rust, SQL, YAML, Dockerfiles, and Shell (invoke [`./check_security.py`](./check_security.py) using this module's installed path):
 
 ```bash
 # Human-readable findings and scan coverage
-python3 skills/caliper-security/caliper-preprod/check_security.py .
+python3 <caliper-preprod>/check_security.py .
 
 # Machine-readable JSON for CI
-python3 skills/caliper-security/caliper-preprod/check_security.py . --json
+python3 <caliper-preprod>/check_security.py . --json
 
 # Fail on Medium findings too (strict release mode)
-python3 skills/caliper-security/caliper-preprod/check_security.py . --fail-on medium
+python3 <caliper-preprod>/check_security.py . --fail-on medium
 ```
 
 - **Exit 0** means the scan completed with no findings at or above the configured threshold. **Exit 1** means findings met the threshold. **Exit 2** means invalid input or insufficient coverage. A scan with zero nonempty supported files or a selected input that could not be scanned is incomplete. When blocking findings and incomplete coverage coexist, exit 1 takes precedence and the report still flags incomplete coverage.

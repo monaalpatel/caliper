@@ -14,8 +14,8 @@ Keep the design contract readable for people and use typed values where the proj
 The optional [Caliper adapter](../design_tokens.py) uses a separately installed Google CLI. It accepts a project directory or an explicit design file. The commands below assume an executable `design.md` on the path. A local install of the tested `@google/design.md@0.5.0` can also be passed with `--cli PATH`.
 
 ```sh
-python3 skills/caliper-design/caliper-systems/design_tokens.py check /path/to/project
-python3 skills/caliper-design/caliper-systems/design_tokens.py export /path/to/project \
+python3 <caliper-systems>/design_tokens.py check /path/to/project
+python3 <caliper-systems>/design_tokens.py export /path/to/project \
   --require color.light.bg --format css-vars > generated-tokens.css
 ```
 

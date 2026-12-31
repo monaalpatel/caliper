@@ -69,7 +69,7 @@ Default to **critically damped** (no overshoot). Reserve slight bounce (`bounce:
 
 1. Name the user action and the intended state. Change semantic state on input (never disable the trigger or block clicks with `isAnimating` guards). For interactive motion, prefer a reversible transition or the existing library's live values over restarting fixed keyframes, and set `pointer-events: none` immediately on closing overlays so clicks pass through. If a completion handler controls cleanup, cancel or invalidate it on every new intent.
 2. Interrupt both directions at early and late progress (about 30% and 70%). Drive the actual control. Sample computed position and opacity immediately around the reversal. Repeat at normal speed and try several rapid toggles. Check that the latest input wins and that closed content releases focus and hit-testing when appropriate.
-3. Test Escape and focus return for dismissible overlays, pointer re-grab and velocity transfer for draggable controls, and reduced-motion behavior. Separate sampled continuity from hardware timing and gesture results. Keep the exact interaction, observed jump or final state, and a rerun command. See the [interactive Notes evaluation](../../../evals/caliper-design/motion-layout.md).
+3. Test Escape and focus return for dismissible overlays, pointer re-grab and velocity transfer for draggable controls, and reduced-motion behavior. Separate sampled continuity from hardware timing and gesture results. Keep the exact interaction, observed jump or final state, and a rerun command. See the [interactive Notes evaluation](https://github.com/monaalpatel/caliper/blob/main/evals/caliper-design/motion-layout.md).
 
 ## 6. Performance Diagnostic Table
 

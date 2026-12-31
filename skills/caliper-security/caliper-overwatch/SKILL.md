@@ -25,21 +25,23 @@ When the user asks to `"git push"`, `"push to GitHub"`, `"open PR"`, `"merge to 
 - **Full-repo scope (`--all` — before prod merge / release / onboarding):**
   Audits **all tracked files** already in the repository so pre-existing secrets, vulnerabilities, or drifted contracts are caught before they spread.
 
+Run [`./check_prepush.py`](./check_prepush.py) using this module's installed path:
+
 ```bash
 # Default fast guard on outgoing commits + working tree
-python3 skills/caliper-security/caliper-overwatch/check_prepush.py .
+python3 <caliper-overwatch>/check_prepush.py .
 
 # Machine-readable JSON (for CI / hooks)
-python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --json
+python3 <caliper-overwatch>/check_prepush.py . --json
 
 # Compare against an explicit base branch
-python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --base main
+python3 <caliper-overwatch>/check_prepush.py . --base main
 
 # Full tracked-repository audit (before release / production merge)
-python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --all
+python3 <caliper-overwatch>/check_prepush.py . --all
 
 # Strict mode (fail on Medium findings too)
-python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --fail-on medium
+python3 <caliper-overwatch>/check_prepush.py . --fail-on medium
 ```
 
 - **Exit `0`** = `PASS` · **Exit `1`** = `BLOCKED` · **Exit `2`** = `INCOMPLETE` / invalid input.

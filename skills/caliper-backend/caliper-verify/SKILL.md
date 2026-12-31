@@ -75,7 +75,7 @@ Drive the actual job, deletion or revocation, and dispatch entry points. Hold th
 
 Read storage through a separate connection after completion. Assert the record is still absent, unchanged, or contains only the newer result as appropriate. Check that no stale outbox entry was published and that dispatch made no stale transport call. Use a capture transport in place of external delivery, include a current-job control that commits and sends, and verify that the test detects a missing publication or delivery guard. Measure races and provider acceptance separately if the product promises anything about sends already in flight.
 
-The [delayed-result fixture](../../../evals/caliper-verify/delayed-results.md) runs this pattern with Python, SQLite and a capture transport.
+The [delayed-result fixture](https://github.com/monaalpatel/caliper/blob/main/evals/caliper-verify/delayed-results.md) runs this pattern with Python, SQLite and a capture transport.
 
 ## 9. Skill Evaluation
 

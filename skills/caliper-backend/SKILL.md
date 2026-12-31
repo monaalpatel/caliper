@@ -1,6 +1,6 @@
 ---
 name: caliper-backend
-description: Route backend work into task playbooks for investigation, feature delivery, bug fixes, refactors, performance, reviews, statecharts, and formal verification. Use the smallest relevant Caliper modules for contracts, data, runtime, verification and review.
+description: Stack-agnostic backend router for any language or runtime (Node, Python, Go, Rust, C/C++, Java). Covers specs, contracts, API design (REST/GraphQL/gRPC), validation, databases, SQL/NoSQL schemas, migrations, transactions, indexes, caching, queues, concurrency, idempotency, retries, debugging, boundary probes, testing, benchmarks, formal verification, statecharts, blast-radius/PR review, shared interface refactors, and source-backed impact tracing. Load only the relevant module below.
 ---
 
 # Caliper Backend
