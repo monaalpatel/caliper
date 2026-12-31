@@ -1,13 +1,15 @@
-# Router Trigger Evaluation Set
+# Router Description-Coverage Check & Prompt Set
 
-[`cases.json`](./cases.json) lists **11 positive** workflow prompts (bug fix, database migration, API validation, interface refactor, caching/performance, UI refinement, CLS/accessibility audit, design tokens/prototyping, pre-push guard, Ship Gate scan, and threat modeling across Node, Python, Rust, C/C++, and SQL) plus **3 near-miss negative controls** that should not trigger a Caliper router.
+[`cases.json`](./cases.json) holds **11 positive** workflow prompts across Node, Python, Rust, C/C++, SQL, design/UI, and security plus **3 near-miss negative controls**.
 
-## Offline Regression Check (Zero Dependencies)
+## Offline Description-Coverage Check (Zero Dependencies)
 
 ```sh
 python3 evals/triggers/check_triggers.py
 ```
 
-This checks deterministically that every expected module exists and that every positive case's required trigger terms remain present in its router's `SKILL.md` description.
+This is a **description-coverage check**, not a live trigger test: it verifies deterministically that each expected module exists and that each case's `required_terms` still appear in its router's `SKILL.md` description. It does **not** run a model against the prompts or detect over-triggering.
 
-> **Important:** Lexical term coverage prevents silent description regressions, **not** proof of model routing quality. To measure real activation rate, false positives, pass rate, tokens, and time on a specific model, run [`cases.json`](./cases.json) through a live runner (`claude plugin eval` for Claude Code, or `evals/skillsbench/run.py` for Codex) with matched **with-skill** vs. **without-skill** arms.
+## Measuring Real Triggering
+
+To measure actual activation rate, false positives/over-triggering, pass rate, tokens, and time on a live model, run [`cases.json`](./cases.json) (or [`evals/skillsbench/run.py`](../skillsbench/run.py)) through a live runner such as `claude plugin eval` or Codex CLI with matched **with-skill** vs. **without-skill** arms.

@@ -42,12 +42,12 @@ if [ -d "$INSTALL_DIR/.git" ]; then
   fi
   echo "Updating Caliper in $INSTALL_DIR to $REF..."
   if [ "$REF" = "main" ]; then
-    git -C "$INSTALL_DIR" checkout main
-    git -C "$INSTALL_DIR" pull --ff-only origin main
+    SPEC="refs/heads/main"
   else
-    git -C "$INSTALL_DIR" fetch --depth 1 origin "refs/tags/$REF:refs/tags/$REF"
-    git -C "$INSTALL_DIR" checkout --detach "refs/tags/$REF"
+    SPEC="refs/tags/$REF"
   fi
+  git -C "$INSTALL_DIR" fetch --depth 1 origin "$SPEC"
+  git -C "$INSTALL_DIR" checkout --detach FETCH_HEAD
 else
   if [ -e "$INSTALL_DIR" ]; then
     echo "Error: $INSTALL_DIR already exists and is not a git repo. Set CALIPER_DIR to choose another path." >&2
