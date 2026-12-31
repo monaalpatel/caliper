@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Offline router-description trigger coverage check (no model call).
+"""Offline router description-coverage check (no model call).
 
-Verifies that every positive case's required trigger terms are present in its
-expected router's frontmatter description, and that the expected module exists
-under that router. Negative controls are checked to ensure none of their words
-falsely collide with explicit tool names in the router descriptions.
+Verifies that every positive case's required trigger terms appear in its
+expected router's frontmatter description and that the expected module exists.
+It does NOT read or evaluate prompt text with a model — use a live runner
+(``claude plugin eval`` or ``evals/skillsbench/run.py``) to measure actual
+routing accuracy and false-positive/over-trigger rates.
 """
 
 from __future__ import annotations
@@ -74,6 +75,7 @@ def check_cases(cases_path: Path, skills_dir: Path = SKILLS_DIR) -> dict:
             failures.append({"id": cid, "reason": f"{router} description missing terms: {missing}"})
 
     return {
+        "kind": "description-coverage",
         "positive": positive,
         "negative": negative,
         "total": positive + negative,
