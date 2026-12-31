@@ -19,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout exact release ref
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.release.tag_name || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -28,31 +30,36 @@ jobs:
           node-version: "22"
 
       - name: Stage extension package and publish via Trusted Publishing
+        env:
+          CHECKOUT_SHA: ${{ github.sha }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
           VERSION="$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
+          ASSET_REF="${RELEASE_TAG:-$CHECKOUT_SHA}"
           STAGE="/tmp/caliper-vsix-build"
           VSIX="/tmp/caliper-${VERSION}.vsix"
 
-          python3 - <<PY
-          import json, re, shutil
+          python3 - <<'PY'
+          import json, os, re, shutil
           from pathlib import Path
 
-          src = Path(".")
-          stage = Path("${STAGE}")
+          version = json.loads(Path("plugin.json").read_text(encoding="utf-8"))["version"]
+          asset_ref = os.environ["RELEASE_TAG"] or os.environ["CHECKOUT_SHA"]
+          stage = Path("/tmp/caliper-vsix-build")
           if stage.exists():
               shutil.rmtree(stage)
           stage.mkdir(parents=True)
 
           for name in ("skills", "assets", "rules", "hooks"):
-              shutil.copytree(src / name, stage / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+              shutil.copytree(Path(name), stage / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
           for name in ("README.md", "LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "SECURITY.md"):
-              shutil.copy2(src / name, stage / name)
+              shutil.copy2(Path(name), stage / name)
 
           readme = stage / "README.md"
           text = readme.read_text(encoding="utf-8")
           text = re.sub(r'(assets/[A-Za-z0-9._-]+)\?v=[0-9]+', r'\1', text)
-          base = f"https://raw.githubusercontent.com/monaalpatel/caliper/v${VERSION}/assets"
+          base = f"https://raw.githubusercontent.com/monaalpatel/caliper/{asset_ref}/assets"
           text = text.replace("assets/banner-dark.svg", f"{base}/social-preview.png")
           text = text.replace("assets/banner-light.svg", f"{base}/social-preview.png")
           text = text.replace("assets/banner.svg", f"{base}/social-preview.png")
@@ -66,7 +73,7 @@ jobs:
               "name": "caliper",
               "displayName": "Caliper Agent Skills",
               "description": "Design (Apple HIG, WCAG 2.2), stack-agnostic backend (APIs, SQL/NoSQL/caches, migrations, verification), and defensive security (OWASP Top 10:2025, STRIDE, pre-push overwatch, Ship Gate) skills for AI coding agents.",
-              "version": "${VERSION}",
+              "version": version,
               "publisher": "monaalpatel",
               "license": "MIT",
               "icon": "assets/logo-128.png",
@@ -92,7 +99,7 @@ jobs:
           cd "${STAGE}"
           npx --yes @vscode/vsce package \
             --no-dependencies \
-            --baseContentUrl "https://github.com/monaalpatel/caliper/raw/v${VERSION}" \
-            --baseImagesUrl "https://github.com/monaalpatel/caliper/raw/v${VERSION}" \
+            --baseContentUrl "https://github.com/monaalpatel/caliper/raw/${ASSET_REF}" \
+            --baseImagesUrl "https://github.com/monaalpatel/caliper/raw/${ASSET_REF}" \
             -o "${VSIX}"
-          npx --yes @vscode/vsce publish --oidc --packagePath "${VSIX}"
+          npx --yes @vscode/vsce publish --oidc --skip-duplicate --packagePath "${VSIX}"
