@@ -86,6 +86,9 @@ jobs:
 
           readme = stage / "README.md"
           text = readme.read_text(encoding="utf-8")
+          # VS Code Marketplace does not support <picture>/<source> and renders them as raw text.
+          text = re.sub(r'[ \t]*<source\b[^>]*?/?>[ \t]*\r?\n?', '', text, flags=re.IGNORECASE)
+          text = re.sub(r'[ \t]*</?picture\b[^>]*>[ \t]*\r?\n?', '', text, flags=re.IGNORECASE)
           text = re.sub(r'(assets/[A-Za-z0-9._-]+)\?v=[0-9]+', r'\1', text)
           base = f"https://raw.githubusercontent.com/monaalpatel/caliper/{asset_ref}/assets"
           text = text.replace("assets/banner-dark.svg", f"{base}/banner-dark.png")
@@ -93,7 +96,7 @@ jobs:
           text = text.replace("assets/banner.svg", f"{base}/banner-dark.png")
           text = text.replace("assets/logo.svg", f"{base}/logo-128.png")
           text = text.replace("assets/why-caliper-dark.svg", f"{base}/why-caliper-dark.png")
-          text = text.replace("assets/why-calipe.svg", f"{base}/why-caliper-dark.png")
+          text = text.replace("assets/why-caliper.svg", f"{base}/why-caliper-dark.png")
           text = text.replace("assets/loop-dark.svg", f"{base}/loop-dark.png")
           text = text.replace("assets/loop-light.svg", f"{base}/loop-dark.png")
           readme.write_text(text, encoding="utf-8")
@@ -101,7 +104,7 @@ jobs:
           pkg = {
               "name": "caliper",
               "displayName": "Caliper Agent Skills",
-              "description": "Design (Apple HIG, WCAG 2.2), stack-agnostic backend (APIs, SQL/NoSQL/caches, migrations, verification), and defensive security (OWASP Top 10:2025, STRIDE, pre-push overwatch, Ship Gate) skills for AI coding agents.",
+              "description": "Design, backend, and security guardrails for AI coding agents: WCAG 2.2, APIs & migrations, OWASP 2025, pre-push & Ship Gate checks, plus .caliper/ memory.",
               "version": version,
               "publisher": "monaalpatel",
               "license": "MIT",
@@ -128,7 +131,11 @@ jobs:
           cd "${STAGE}"
           npx --yes @vscode/vsce@4.1.1 package \
             --no-dependencies \
-            --baseContentUrl "https://github.com/monaalpatel/caliper/raw/${CHECKOUT_SHA}" \
+            --baseContentUrl "https://github.com/monaalpatel/caliper/blob/${CHECKOUT_SHA}" \
             --baseImagesUrl "https://github.com/monaalpatel/caliper/raw/${CHECKOUT_SHA}" \
             -o "${VSIX}"
           npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "${VSIX}"
+          # Open VSX publishing is intentionally deferred until:
+          # 1. Namespace "monaalpatel" is claimed on https://open-vsx.org
+          # 2. Initial publish is completed (PAT) or Open VSX Trusted Publishing (OIDC) is configured
+          # 3. An exact ovsx CLI version is pinned and the VSIX is tested in Cursor/Windsurf/VSCodium

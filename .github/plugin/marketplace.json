@@ -10,7 +10,7 @@
         "source": "github",
         "repo": "monaalpatel/caliper"
       },
-      "description": "Design (Apple HIG, WCAG 2.2), stack-agnostic backend (APIs, SQL/NoSQL/caches, migrations, verification), and defensive security (OWASP Top 10:2025, STRIDE, pre-push overwatch, Ship Gate) skills for AI coding agents.",
+      "description": "Design, backend, and security guardrails for AI coding agents: WCAG 2.2, APIs & migrations, OWASP 2025, pre-push & Ship Gate checks, plus .caliper/ memory.",
       "version": "2.10.0"
     }
   ]

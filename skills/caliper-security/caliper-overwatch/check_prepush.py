@@ -63,9 +63,8 @@ CODE_SUFFIXES = {
     ".kt", ".rb", ".php", ".cs", ".c", ".h", ".cpp", ".hpp", ".sql",
 }
 
-SEC_SCAN_SUFFIXES = {
-    ".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".rs",
-    ".sql", ".sh", ".bash", ".yml", ".yaml", ".toml", ".json", ".env",
+SEC_SCAN_SUFFIXES = CODE_SUFFIXES | {
+    ".sh", ".bash", ".yml", ".yaml", ".toml", ".json", ".env",
 }
 SCOPED_SUBPROCESS_LIMIT = 10
 
@@ -253,9 +252,9 @@ def _normalize_location(raw: str, repo: Path, fallback: str) -> str:
 
 def _run_security_scanner(
     repo: Path, files: list[str], *, scan_all: bool, findings: list[dict[str, Any]]
-) -> tuple[bool, int]:
+) -> tuple[bool, int, int, bool]:
     if not SECURITY_SCANNER.is_file():
-        return False, 0
+        return False, 0, 0, True
 
     changed_set = set(files)
     eligible = [
@@ -264,7 +263,7 @@ def _run_security_scanner(
         and ((repo / rel).suffix.lower() in SEC_SCAN_SUFFIXES or (repo / rel).name.lower() == "dockerfile")
     ]
     if not scan_all and not eligible:
-        return True, 0
+        return True, 0, 0, False
 
     # Avoid O(N) Python subprocess startup overhead on large pushes:
     # scan the repo once when --all or more than SCOPED_SUBPROCESS_LIMIT files changed.
@@ -272,6 +271,8 @@ def _run_security_scanner(
     targets = [(str(repo), "")] if use_repo_scan else [(str(repo / rel), rel) for rel in eligible]
 
     total_scanned = 0
+    generic_only_count = 0
+    scanner_error = False
     all_ok = True
     for target, rel_hint in targets:
         try:
@@ -285,18 +286,38 @@ def _run_security_scanner(
             )
         except subprocess.TimeoutExpired:
             all_ok = False
+            scanner_error = True
             continue
         if proc.returncode not in (0, 1, 2) or not proc.stdout.strip():
             all_ok = False
+            scanner_error = True
             continue
         try:
             payload = json.loads(proc.stdout)
         except json.JSONDecodeError:
             all_ok = False
+            scanner_error = True
             continue
 
-        if proc.returncode == 2 or payload.get("incomplete_coverage"):
+        skipped = payload.get("skipped") if isinstance(payload.get("skipped"), dict) else {}
+        file_generic = int(skipped.get("generic_only_files", 0))
+        files_scanned = int(payload.get("files_scanned", payload.get("scanned_files", 0)))
+        generic_only_count += file_generic
+        real_error_keys = (
+            "unreadable_directories",
+            "unreadable_files",
+            "oversized_files",
+            "binary_files",
+            "undecodable_files",
+        )
+        if proc.returncode == 2 or payload.get("coverage_incomplete"):
             all_ok = False
+            if (
+                files_scanned == 0
+                or not file_generic
+                or any(skipped.get(k) for k in real_error_keys)
+            ):
+                scanner_error = True
 
         for item in payload.get("findings", []):
             raw_loc = str(item.get("file", item.get("location", "")))
@@ -306,14 +327,14 @@ def _run_security_scanner(
                 if loc_path not in changed_set:
                     continue
             findings.append({
-                "rule": item.get("rule", "SEC-SCAN"),
+                "rule": item.get("rule_id") or item.get("rule") or "SEC-SCAN",
                 "severity": str(item.get("severity", "medium")).lower(),
                 "category": item.get("category", "SEC"),
                 "location": loc,
                 "message": item.get("message", "Security scanner finding."),
             })
         total_scanned += int(payload.get("files_scanned", payload.get("scanned_files", 0)))
-    return all_ok, total_scanned
+    return all_ok, total_scanned, generic_only_count, scanner_error
 
 
 def _check_missing_tests(files: list[str], scan_all: bool) -> list[str]:
@@ -331,6 +352,85 @@ def _check_missing_tests(files: list[str], scan_all: bool) -> list[str]:
     if has_tests:
         return []
     return [f"{len(touched_code)} source file(s) changed with no matching test updates."]
+
+
+def _split_location(raw: str) -> tuple[str, int | None]:
+    if ":" in raw:
+        head, tail = raw.rsplit(":", 1)
+        if tail.isdigit() and head:
+            return head, int(tail)
+    return raw, None
+
+
+def _to_sarif(
+    findings: list[dict[str, Any]],
+    *,
+    scanner_error: bool,
+    generic_only_count: int,
+) -> dict[str, Any]:
+    rules_by_id: dict[str, dict[str, Any]] = {}
+    results: list[dict[str, Any]] = []
+    for item in findings:
+        rule_id = str(item.get("rule", "OW-CHECK"))
+        message = str(item.get("message", "Overwatch finding."))
+        severity = str(item.get("severity", "medium")).lower()
+        uri, line = _split_location(str(item.get("location", "")))
+        rules_by_id.setdefault(
+            rule_id,
+            {"id": rule_id, "shortDescription": {"text": message}},
+        )
+        phys: dict[str, Any] = {"artifactLocation": {"uri": uri}}
+        if line is not None and line >= 1:
+            phys["region"] = {"startLine": line}
+        results.append(
+            {
+                "ruleId": rule_id,
+                "level": "error" if severity in {"critical", "high"} else "warning",
+                "message": {"text": message},
+                "locations": [{"physicalLocation": phys}],
+            }
+        )
+    notifications: list[dict[str, Any]] = []
+    if generic_only_count:
+        notifications.append(
+            {
+                "level": "warning",
+                "message": {
+                    "text": (
+                        f"Partial coverage: {generic_only_count} source file(s) checked for "
+                        "secrets/credentials/markers only; language-specific security rules are not implemented."
+                    )
+                },
+            }
+        )
+    if scanner_error:
+        notifications.append(
+            {
+                "level": "error",
+                "message": {"text": "check_security.py did not complete; security scan coverage is incomplete."},
+            }
+        )
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "caliper-overwatch",
+                        "rules": [rules_by_id[k] for k in sorted(rules_by_id)],
+                    }
+                },
+                "invocations": [
+                    {
+                        "executionSuccessful": not scanner_error,
+                        "toolExecutionNotifications": notifications,
+                    }
+                ],
+                "results": results,
+            }
+        ],
+    }
 
 
 def _format_human(report: dict[str, Any]) -> str:
@@ -357,7 +457,14 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--base", default=None, help="Base Git ref to diff against (default: upstream/main)")
     parser.add_argument("--all", action="store_true", dest="scan_all", help="Scan all tracked files")
     parser.add_argument("--fail-on", choices=("critical", "high", "medium"), default="high")
-    parser.add_argument("--json", action="store_true", help="Emit JSON report")
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Exit 0 with verdict PARTIAL when the only gap is generic-only language coverage (still fails on findings and real scan errors)",
+    )
+    fmt_group = parser.add_mutually_exclusive_group()
+    fmt_group.add_argument("--json", action="store_true", help="Emit JSON report")
+    fmt_group.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 report")
     args = parser.parse_args(argv[1:])
 
     repo = Path(args.repo).resolve()
@@ -384,9 +491,16 @@ def main(argv: list[str]) -> int:
     for rel in files:
         _check_file(repo, rel, findings)
 
-    sec_ok, _ = _run_security_scanner(repo, files, scan_all=args.scan_all, findings=findings)
+    sec_ok, _, generic_only_count, scanner_error = _run_security_scanner(
+        repo, files, scan_all=args.scan_all, findings=findings
+    )
     notes = _check_missing_tests(files, args.scan_all)
-    if not sec_ok:
+    if generic_only_count:
+        notes.append(
+            f"{generic_only_count} source file(s) checked for secrets/credentials/markers only; "
+            "language-specific security rules are not implemented for those extensions."
+        )
+    if scanner_error:
         notes.append("check_security.py did not complete; security scan coverage is incomplete.")
 
     threshold = SEVERITY_RANK[args.fail_on]
@@ -395,9 +509,16 @@ def main(argv: list[str]) -> int:
     if blocking:
         verdict = "BLOCKED"
         exit_code = 1
-    elif not sec_ok:
+    elif scanner_error:
         verdict = "INCOMPLETE"
         exit_code = 2
+    elif generic_only_count:
+        if args.allow_partial:
+            verdict = "PARTIAL"
+            exit_code = 0
+        else:
+            verdict = "INCOMPLETE"
+            exit_code = 2
     else:
         verdict = "PASS"
         exit_code = 0
@@ -409,12 +530,16 @@ def main(argv: list[str]) -> int:
         "fail_on": args.fail_on,
         "files_checked": len(files),
         "security_scan_ok": sec_ok,
+        "partial_coverage": bool(generic_only_count),
+        "partial_allowed": args.allow_partial,
         "blocking_count": len(blocking),
         "findings": findings,
         "notes": notes,
     }
     if args.json:
         print(json.dumps(report, indent=2))
+    elif args.sarif:
+        print(json.dumps(_to_sarif(findings, scanner_error=scanner_error, generic_only_count=generic_only_count), indent=2))
     else:
         print(_format_human(report))
     return exit_code

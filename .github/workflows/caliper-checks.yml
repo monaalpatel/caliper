@@ -1,0 +1,94 @@
+name: Caliper Checks (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      caliper_ref:
+        description: "Commit SHA or release tag of monaalpatel/caliper to run"
+        required: true
+        type: string
+      fail_on:
+        description: "Minimum severity that fails the check (critical, high, medium)"
+        required: false
+        type: string
+        default: "high"
+      python_version:
+        description: "Python version for running Caliper checkers"
+        required: false
+        type: string
+        default: "3.12"
+      run_overwatch:
+        description: "Also run check_prepush.py --all on the caller repository"
+        required: false
+        type: boolean
+        default: false
+      allow_partial:
+        description: "Allow generic-only language coverage (exit 0 with PARTIAL; still fails on findings and real scan errors)"
+        required: false
+        type: boolean
+        default: false
+      sarif_output:
+        description: "Optional path to write SARIF 2.1.0 report for check_security.py (e.g. caliper-security.sarif)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Caliper Security & Hygiene Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: target
+          persist-credentials: false
+
+      - name: Checkout Caliper checkers
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: monaalpatel/caliper
+          ref: ${{ inputs.caliper_ref }}
+          path: caliper
+          persist-credentials: false
+
+      - name: Set up Python ${{ inputs.python_version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ inputs.python_version }}
+
+      - name: Run check_security.py
+        env:
+          FAIL_ON: ${{ inputs.fail_on }}
+          ALLOW_PARTIAL: ${{ inputs.allow_partial }}
+          SARIF_OUTPUT: ${{ inputs.sarif_output }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${ALLOW_PARTIAL}" = "true" ]; then
+            EXTRA_ARGS+=(--allow-partial)
+          fi
+          if [ -n "${SARIF_OUTPUT}" ]; then
+            python3 caliper/skills/caliper-security/caliper-preprod/check_security.py \
+              target --fail-on "${FAIL_ON}" "${EXTRA_ARGS[@]}" --sarif > "${SARIF_OUTPUT}"
+          else
+            python3 caliper/skills/caliper-security/caliper-preprod/check_security.py \
+              target --fail-on "${FAIL_ON}" "${EXTRA_ARGS[@]}"
+          fi
+
+      - name: Run check_prepush.py (--all)
+        if: ${{ inputs.run_overwatch }}
+        env:
+          FAIL_ON: ${{ inputs.fail_on }}
+          ALLOW_PARTIAL: ${{ inputs.allow_partial }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${ALLOW_PARTIAL}" = "true" ]; then
+            EXTRA_ARGS+=(--allow-partial)
+          fi
+          python3 caliper/skills/caliper-security/caliper-overwatch/check_prepush.py \
+            target --all --fail-on "${FAIL_ON}" "${EXTRA_ARGS[@]}"

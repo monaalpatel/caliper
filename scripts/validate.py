@@ -69,6 +69,7 @@ REQUIRED_FILES = [
     "scripts/session_update_hook.py",
     "scripts/update.py",
     "skills/caliper-design/SKILL.md",
+    "skills/caliper-design/init.py",
     "skills/caliper-design/templates/DESIGN.md",
     "skills/caliper-design/caliper-audit/check_hig.py",
     "skills/caliper-design/caliper-audit/check_ui.py",

@@ -45,7 +45,27 @@ SKIP_DIRS = {
 }
 
 MAX_FILE_BYTES = 2 * 1024 * 1024
-SCAN_ERRORS = {"unreadable_directories", "unreadable_files", "oversized_files", "binary_files", "undecodable_files"}
+REAL_SCAN_ERRORS = {
+    "unreadable_directories",
+    "unreadable_files",
+    "oversized_files",
+    "binary_files",
+    "undecodable_files",
+}
+SCAN_ERRORS = REAL_SCAN_ERRORS | {"generic_only_files"}
+
+GENERIC_CODE_EXTS = {
+    ".go",
+    ".java",
+    ".kt",
+    ".rb",
+    ".php",
+    ".cs",
+    ".c",
+    ".h",
+    ".cpp",
+    ".hpp",
+}
 
 CODE_EXTS = {
     ".py",
@@ -64,7 +84,7 @@ CODE_EXTS = {
     ".toml",
     ".json",
     ".env",
-}
+} | GENERIC_CODE_EXTS
 
 TEST_DIR_NAMES = {"tests", "test", "__tests__", "spec", "benches", "fixtures"}
 
@@ -95,6 +115,10 @@ CRED_ASSIGN_RE = re.compile(
     (["'])([^"'\r\n]{8,})\1
     """
 )
+DB_URL_CRED_RE = re.compile(
+    r"""(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?)://"""
+    r"""[^/\s:@"'`]*:([^/\s@"'`]{4,})@[^/\s"'`]+"""
+)
 
 PY_EXTS = {".py"}
 JS_EXTS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
@@ -113,6 +137,8 @@ SUBPROCESS_SHELL_RE = re.compile(r"""subprocess\.\w+\([^)]*shell\s*=\s*True""")
 OS_SYSTEM_RE = re.compile(r"""\bos\.system\s*\(""")
 EVAL_EXEC_PY_RE = re.compile(r"""(?<![.\w])(?:eval|exec)\s*\(""")
 EVAL_JS_RE = re.compile(r"""(?<![.\w])(?:eval|new\s+Function)\s*\(""")
+NODE_CHILD_PROC_RE = re.compile(r"""\bchild_process\.(?:exec|execSync)\s*\(""")
+NODE_EXEC_CALL_RE = re.compile(r"""(?<![.\w])(?:exec|execSync)\s*\(""")
 PICKLE_LOAD_RE = re.compile(r"""\b(?:pickle|marshal|cPickle)\.loads?\s*\(""")
 XSS_SINK_RE = re.compile(r"""(?:dangerouslySetInnerHTML|\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\()""")
 JS_URI_SINK_RE = re.compile(r"""(?:insertAdjacentHTML\s*\(|["']javascript:\s*[^"']*["'])""", re.I)
@@ -153,8 +179,16 @@ class ScanCoverage:
     skipped: Counter[str] = field(default_factory=Counter)
 
     @property
+    def has_real_errors(self) -> bool:
+        return self.files_scanned == 0 or bool(REAL_SCAN_ERRORS.intersection(self.skipped))
+
+    @property
+    def has_generic_only(self) -> bool:
+        return bool(self.skipped.get("generic_only_files"))
+
+    @property
     def incomplete(self) -> bool:
-        return self.files_scanned == 0 or bool(SCAN_ERRORS.intersection(self.skipped))
+        return self.has_real_errors or self.has_generic_only
 
 
 def _is_test_path(rel_path: Path) -> bool:
@@ -164,7 +198,7 @@ def _is_test_path(rel_path: Path) -> bool:
     name = rel_path.name.lower()
     return (
         name.startswith("test_")
-        or name.endswith(("_test.py", "_test.rs", ".test.js", ".test.ts", ".test.tsx", ".spec.js", ".spec.ts", ".spec.tsx"))
+        or name.endswith(("_test.py", "_test.rs", "_test.go", ".test.js", ".test.ts", ".test.tsx", ".spec.js", ".spec.ts", ".spec.tsx"))
     )
 
 
@@ -178,9 +212,11 @@ def _line_ignored(line: str, rule_id: str) -> bool:
 
 def _is_comment_line(line: str, ext: str) -> bool:
     stripped = line.lstrip()
-    if ext in PY_EXTS or ext in SHELL_EXTS or ext in YAML_EXTS or ext == ".toml":
+    if ext in PY_EXTS or ext in SHELL_EXTS or ext in YAML_EXTS or ext in {".toml", ".rb"}:
         return stripped.startswith("#")
-    if ext in JS_EXTS or ext in RS_EXTS:
+    if ext == ".php":
+        return stripped.startswith(("//", "/*", "*", "#"))
+    if ext in JS_EXTS or ext in RS_EXTS or ext in GENERIC_CODE_EXTS:
         return stripped.startswith(("//", "/*", "*"))
     if ext == ".sql":
         return stripped.startswith("--")
@@ -333,6 +369,9 @@ def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Findin
             continue
 
         ext = path.suffix.lower()
+        if ext in GENERIC_CODE_EXTS:
+            # Generic rules run (secrets, credentials, markers), but language-specific rules do not.
+            coverage.skipped["generic_only_files"] += 1
         is_test = _is_test_path(rel)
         is_self = path.resolve() == Path(__file__).resolve()
         lines = text.splitlines()
@@ -380,6 +419,11 @@ def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Findin
                     val = cred_match.group(2)
                     if not _PLACEHOLDER_WORDS.search(val) and not val.startswith(("$", "{", "os.", "env")):
                         _add(findings, line, "SEC003", "critical", "SEC", rel_str, lineno, "Possible hardcoded credential or secret assignment")
+                db_match = DB_URL_CRED_RE.search(line)
+                if db_match:
+                    pwd = db_match.group(1)
+                    if not _PLACEHOLDER_WORDS.search(pwd) and not pwd.startswith(("$", "{", "%", "<")):
+                        _add(findings, line, "SEC011", "critical", "SEC", rel_str, lineno, "Possible hardcoded credentials in connection URL")
 
             # SQL string formatting / interpolation
             for exts, sql_re in SQL_INTERP_PATTERNS:
@@ -407,6 +451,8 @@ def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Findin
                     _add(findings, line, "SEC009", "critical", "SEC", rel_str, lineno, "insertAdjacentHTML or javascript: URI XSS sink")
                 if not is_test and EVAL_JS_RE.search(line):
                     _add(findings, line, "SEC006", "critical", "SEC", rel_str, lineno, "Dynamic code execution via eval()/new Function()")
+                if NODE_CHILD_PROC_RE.search(line) or ("child_process" in text and NODE_EXEC_CALL_RE.search(line)):
+                    _add(findings, line, "SEC005", "critical", "SEC", rel_str, lineno, "Shell command execution via child_process exec/execSync (use execFile/spawn with argument array)")
 
             # Rust checks
             if ext in RS_EXTS:
@@ -459,17 +505,93 @@ def _summarize(findings: list[Finding]) -> dict[str, int]:
     return counts
 
 
+def _to_sarif(findings: list[Finding], coverage: ScanCoverage) -> dict[str, object]:
+    rules_by_id: dict[str, dict[str, object]] = {}
+    results: list[dict[str, object]] = []
+    for f in findings:
+        rules_by_id.setdefault(
+            f.rule_id,
+            {"id": f.rule_id, "shortDescription": {"text": f.message}},
+        )
+        results.append(
+            {
+                "ruleId": f.rule_id,
+                "level": "error" if f.severity in {"critical", "high"} else "warning",
+                "message": {"text": f.message},
+                "locations": [
+                    {
+                        "physicalLocation": {
+                            "artifactLocation": {"uri": f.file},
+                            "region": {"startLine": max(1, f.line)},
+                        }
+                    }
+                ],
+            }
+        )
+    notifications: list[dict[str, object]] = []
+    if coverage.has_generic_only:
+        notifications.append(
+            {
+                "level": "warning",
+                "message": {
+                    "text": (
+                        f"Partial coverage: {coverage.skipped['generic_only_files']} file(s) checked for "
+                        "secrets, credentials, and markers only; language-specific rules are not implemented."
+                    )
+                },
+            }
+        )
+    if coverage.has_real_errors:
+        detail = ", ".join(
+            f"{k}={coverage.skipped[k]}" for k in sorted(REAL_SCAN_ERRORS) if coverage.skipped.get(k)
+        )
+        text = (
+            f"Scan incomplete ({detail})."
+            if detail
+            else "Scan incomplete: no nonempty source files scanned."
+        )
+        notifications.append({"level": "error", "message": {"text": text}})
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "caliper-security",
+                        "rules": [rules_by_id[k] for k in sorted(rules_by_id)],
+                    }
+                },
+                "invocations": [
+                    {
+                        "executionSuccessful": not coverage.has_real_errors,
+                        "toolExecutionNotifications": notifications,
+                    }
+                ],
+                "results": results,
+            }
+        ],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Caliper zero-dependency static security & pre-production scanner."
     )
     parser.add_argument("path", help="File or directory to scan")
-    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    fmt_group = parser.add_mutually_exclusive_group()
+    fmt_group.add_argument("--json", action="store_true", help="Emit JSON output")
+    fmt_group.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 output")
     parser.add_argument(
         "--fail-on",
         choices=("critical", "high", "medium"),
         default="high",
         help="Minimum severity that triggers exit code 1 (default: high)",
+    )
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Exit 0 with status PARTIAL when the only gap is generic-only language coverage (still fails on findings and real scan errors)",
     )
     args = parser.parse_args(argv)
 
@@ -488,8 +610,13 @@ def main(argv: list[str] | None = None) -> int:
     blocking = [f for f in findings if SEVERITY_RANK[f.severity] >= threshold]
     if blocking:
         status, exit_code = "BLOCKED", 1
-    elif coverage.incomplete:
+    elif coverage.has_real_errors:
         status, exit_code = "INCOMPLETE", 2
+    elif coverage.has_generic_only:
+        if args.allow_partial:
+            status, exit_code = "PARTIAL", 0
+        else:
+            status, exit_code = "INCOMPLETE", 2
     else:
         status, exit_code = "PASS", 0
 
@@ -503,9 +630,13 @@ def main(argv: list[str] | None = None) -> int:
             "files_scanned": coverage.files_scanned,
             "skipped": dict(coverage.skipped),
             "coverage_incomplete": coverage.incomplete,
+            "partial_allowed": args.allow_partial,
             "findings": [asdict(f) for f in findings],
         }
         print(json.dumps(payload, indent=2))
+        return exit_code
+    if args.sarif:
+        print(json.dumps(_to_sarif(findings, coverage), indent=2))
         return exit_code
 
     print(
@@ -515,7 +646,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     if coverage.skipped:
         print("Skipped: " + ", ".join(f"{reason}={count}" for reason, count in sorted(coverage.skipped.items())))
-    if coverage.incomplete:
+    if coverage.has_generic_only:
+        print(
+            f"Partial coverage: {coverage.skipped['generic_only_files']} file(s) checked for "
+            "secrets/credentials/markers only (no language-specific rules)."
+        )
+    if coverage.has_real_errors:
         print("Coverage incomplete: no nonempty source files scanned or some selected inputs could not be scanned.")
     if findings:
         for f in findings:
