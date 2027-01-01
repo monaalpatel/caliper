@@ -11,7 +11,7 @@
         "repo": "monaalpatel/caliper"
       },
       "description": "Design, backend, and security guardrails for AI coding agents: WCAG 2.2, APIs & migrations, OWASP 2025, pre-push & Ship Gate checks, plus .caliper/ memory.",
-      "version": "2.10.0"
+      "version": "2.11.0"
     }
   ]
 }
