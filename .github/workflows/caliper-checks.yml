@@ -22,6 +22,11 @@ on:
         required: false
         type: boolean
         default: false
+      allow_partial:
+        description: "Allow generic-only language coverage (exit 0 with PARTIAL; still fails on findings and real scan errors)"
+        required: false
+        type: boolean
+        default: false
       sarif_output:
         description: "Optional path to write SARIF 2.1.0 report for check_security.py (e.g. caliper-security.sarif)"
         required: false
@@ -58,22 +63,32 @@ jobs:
       - name: Run check_security.py
         env:
           FAIL_ON: ${{ inputs.fail_on }}
+          ALLOW_PARTIAL: ${{ inputs.allow_partial }}
           SARIF_OUTPUT: ${{ inputs.sarif_output }}
         run: |
           set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${ALLOW_PARTIAL}" = "true" ]; then
+            EXTRA_ARGS+=(--allow-partial)
+          fi
           if [ -n "${SARIF_OUTPUT}" ]; then
             python3 caliper/skills/caliper-security/caliper-preprod/check_security.py \
-              target --fail-on "${FAIL_ON}" --sarif > "${SARIF_OUTPUT}"
+              target --fail-on "${FAIL_ON}" "${EXTRA_ARGS[@]}" --sarif > "${SARIF_OUTPUT}"
           else
             python3 caliper/skills/caliper-security/caliper-preprod/check_security.py \
-              target --fail-on "${FAIL_ON}"
+              target --fail-on "${FAIL_ON}" "${EXTRA_ARGS[@]}"
           fi
 
       - name: Run check_prepush.py (--all)
         if: ${{ inputs.run_overwatch }}
         env:
           FAIL_ON: ${{ inputs.fail_on }}
+          ALLOW_PARTIAL: ${{ inputs.allow_partial }}
         run: |
           set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${ALLOW_PARTIAL}" = "true" ]; then
+            EXTRA_ARGS+=(--allow-partial)
+          fi
           python3 caliper/skills/caliper-security/caliper-overwatch/check_prepush.py \
-            target --all --fail-on "${FAIL_ON}"
+            target --all --fail-on "${FAIL_ON}" "${EXTRA_ARGS[@]}"
