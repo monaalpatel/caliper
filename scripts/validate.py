@@ -64,6 +64,7 @@ REQUIRED_FILES = [
     "hooks/cursor/hooks.json",
     "hooks/codex/hooks.json",
     "scripts/check_update.py",
+    "scripts/init.py",
     "scripts/notify_update.py",
     "scripts/release_version.py",
     "scripts/session_update_hook.py",
