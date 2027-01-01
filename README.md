@@ -53,8 +53,8 @@ Instead of dumping 60+ overlapping skill folders into every repository, Caliper 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/why-caliper-dark.svg?v=1" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/why-calipe.svg?v=2" />
-    <img src="assets/why-calipe.svg?v=2" alt="Why Caliper: overlapping skill files replaced by three routers for design, backend and security, with a read, build, verify, learn loop." width="100%" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/why-caliper.svg?v=2" />
+    <img src="assets/why-caliper.svg?v=2" alt="Why Caliper: overlapping skill files replaced by three routers for design, backend and security, with a read, build, verify, learn loop." width="100%" />
   </picture>
 </p>
 
@@ -129,8 +129,9 @@ Clones into `$HOME\tools\caliper` and copies into `$HOME\.gemini\config\plugins\
 git clone https://github.com/monaalpatel/caliper.git .agents/plugins/caliper
 
 # Or copy only the skill pack into any Agent Skills folder
+# (Install all 3 routers together: caliper-design has 1 link and caliper-security has 9 links to sibling pillars; only caliper-backend has 0.)
 git clone --depth 1 https://github.com/monaalpatel/caliper.git /tmp/caliper
-mkdir -p .agents/skills && cp -r /tmp/caliper/skills/caliper-design .agents/skills/caliper-design
+mkdir -p .agents/skills && cp -r /tmp/caliper/skills/* .agents/skills/
 ```
 
 </details>
@@ -150,14 +151,13 @@ your-project/
     └── specs/                 # Per-feature contracts (e.g., billing-refunds.md)
 ```
 
-1. **Initialize `.caliper/`** in your project:
+1. **Initialize `.caliper/`** in your project (safe template copier — creates `.caliper/specs/` and never overwrites existing files):
    ```bash
-   mkdir -p .caliper/specs
-   cp ~/tools/caliper/skills/caliper-design/templates/DESIGN.md .caliper/DESIGN.md
-   cp ~/tools/caliper/skills/caliper-backend/templates/RUNBOOK.md .caliper/RUNBOOK.md
-   cp ~/tools/caliper/skills/caliper-security/templates/SECURITY.md .caliper/SECURITY.md
+   python3 path/to/caliper/scripts/init.py .
+   # Preview first without writing files:
+   python3 path/to/caliper/scripts/init.py . --dry-run
    ```
-   *(Existing projects using root `DESIGN.md` or `RUNBOOK.md` continue to work automatically as fallbacks.)*
+   *(If you installed via Antigravity `install.sh` / `install.ps1`, `path/to/caliper` is `~/tools/caliper`. Existing projects using root `DESIGN.md` or `RUNBOOK.md` continue to work automatically as fallbacks.)*
 2. **Set your direction in 6 short lines** inside `.caliper/DESIGN.md` (archetype from [`inspiration.md`](skills/caliper-design/caliper-craft/inspiration.md), character, world, moments, signature, single accent).
 3. **Prompt your agent** using one of the recipes below. It reads `.caliper/`, loads only the narrow module needed, verifies contrast/tests, and writes recurring lessons back.
 
@@ -291,6 +291,16 @@ The [skill evaluation pilot](evals/skillsbench/README.md) compares a pinned Cali
 
 The [Notes browser evaluation](evals/caliper-design/motion-layout.md) exercises Caliper's motion interruption and layout-shift checks. Its [design contract](evals/caliper-design/DESIGN.md) shows how to keep a measured correction as a project rule with a rerunnable check.
 
+#### Verified Evaluation Status
+
+| Evaluation | Kind | Recorded Result |
+| :--- | :--- | :--- |
+| [Notes motion & layout](evals/caliper-design/motion-layout.md) | Real Chrome regression fixture | Late-status shift: `32 CSS px` → `0 CSS px` · CLS `390px`: `~0.0097` → `0` · CLS `1440px`: `~0.0022` → `0` |
+| [Router description coverage](evals/triggers/check_triggers.py) | Offline deterministic check (not a live model test) | `14/14` pass (`11` positive prompts, `3` near-miss negatives) |
+| [SkillsBench pilot](evals/skillsbench/README.md) | Live Codex CLI model eval | Harness included; **no live LLM pass-rate or activation numbers published yet** |
+
+> Before/after UI redesign screenshot pairs and live LLM benchmark tables are not yet published — we only list measured outcomes verified in this repository.
+
 ### `check_hig.py` (WCAG & HIG)
 
 [`check_hig.py`](skills/caliper-design/caliper-audit/check_hig.py) checks WCAG text contrast and platform target measurements with Python 3. Use the [platform audit guide](skills/caliper-design/caliper-audit/references/platform-audit.md) for scope and source-backed findings. Exit `0` means the measured checks passed, `1` flags a missed threshold, and `2` indicates invalid input.
@@ -338,8 +348,9 @@ List named rules, scan selected or Git-changed web files, and inspect active and
 # Default scan (blocks on Critical & High)
 python3 skills/caliper-security/caliper-preprod/check_security.py .
 
-# Machine-readable JSON for CI
+# Machine-readable JSON or SARIF 2.1.0 for CI / Code Scanning
 python3 skills/caliper-security/caliper-preprod/check_security.py . --json
+python3 skills/caliper-security/caliper-preprod/check_security.py . --sarif > caliper-security.sarif
 
 # Strict release mode (blocks on Medium too)
 python3 skills/caliper-security/caliper-preprod/check_security.py . --fail-on medium
@@ -358,9 +369,45 @@ python3 skills/caliper-security/caliper-overwatch/check_prepush.py .
 # Full tracked-repository audit (before release / production merge)
 python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --all
 
-# Strict JSON output for CI or lefthook
+# Strict JSON or SARIF 2.1.0 output for CI or lefthook
 python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --fail-on medium --json
+python3 skills/caliper-security/caliper-overwatch/check_prepush.py . --all --sarif > caliper-overwatch.sarif
 ```
+
+### CI & Git Hook Enforcement (Deterministic, Not Prompt-Only)
+
+Run Caliper's checkers automatically in CI or Git hooks so enforcement does not depend on an agent remembering to invoke them:
+
+- **Reusable GitHub Actions workflow** ([`.github/workflows/caliper-checks.yml`](.github/workflows/caliper-checks.yml)):
+  ```yaml
+  jobs:
+    caliper:
+      uses: monaalpatel/caliper/.github/workflows/caliper-checks.yml@<commit-sha>
+      with:
+        caliper_ref: <commit-sha>
+        fail_on: high
+        run_overwatch: true
+        sarif_output: caliper-security.sarif
+  ```
+- **`.pre-commit-config.yaml`** *(local hook referencing your Caliper checkout)*:
+  ```yaml
+  repos:
+    - repo: local
+      hooks:
+        - id: caliper-overwatch
+          name: Caliper Overwatch pre-push guard
+          entry: python3 ~/tools/caliper/skills/caliper-security/caliper-overwatch/check_prepush.py .
+          language: system
+          pass_filenames: false
+          stages: [pre-push]
+  ```
+- **`lefthook.yml`**:
+  ```yaml
+  pre-push:
+    commands:
+      caliper-overwatch:
+        run: python3 ~/tools/caliper/skills/caliper-security/caliper-overwatch/check_prepush.py .
+  ```
 
 ### `check_release_evidence.py` (Release Evidence Ledger)
 
@@ -389,12 +436,12 @@ Three zero-dependency Python 3 helpers turn review observations into repeatable,
 
 ## Automated Quality Gates
 
-Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and **all 15 unit test suites (`85` tests)** across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
+Every push and pull request runs [`scripts/validate.py`](scripts/validate.py) and **all 16 unit test suites (`96` tests)** across **Python 3.11 & 3.12** via [GitHub Actions](.github/workflows/ci.yml) (`permissions: contents: read`):
 
 - **Manifest, hooks & assets:** strict `plugin.json` schema, all 6 agent hook JSON configs + `--host` smoke tests, XML validation (with `DOCTYPE`/`ENTITY` rejection) for every SVG in `assets/`.
 - **Agent Skills spec:** zero BOM, valid frontmatter, `name == folder`, `[a-z0-9-]`, length caps, `<= 500` lines.
 - **Link & leak hygiene:** every relative Markdown link resolves inside the repo; zero secrets or local paths.
-- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py`, `check_security.py`, update/release helpers, workflow evidence tools, standalone-install smoke tests, description-coverage checks, and all 85 unit tests pass.
+- **Design & security checks:** `DESIGN.md` & `SECURITY.md` 10-rule caps enforced; **16 default light/dark/warm-ledger color pairs** pass WCAG AA (`>= 4.5:1`); `check_hig.py`, `check_security.py`, update/release helpers, workflow evidence tools, standalone-install smoke tests, description-coverage checks, and all 96 unit tests pass.
 - **Automated releases on `main`:** [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically tags and publishes a GitHub Release when a merged PR bumps `plugin.json`, or opens a `chore(release): vX.Y.Z` PR from Conventional Commits (`feat:` / `fix:` / `BREAKING CHANGE:`) without bypassing branch protection.
 
 Run locally before opening a PR:
@@ -466,6 +513,7 @@ caliper/
 ├── hooks/                    # Optional SessionStart configs (claude, vscode, devin, cursor, codex)
 ├── rules/AGENTS.md           # Always-on invariants while plugin is enabled
 ├── scripts/
+│   ├── init.py               # Safe .caliper/ template copier (no overwrite, --dry-run)
 │   ├── install.sh            # One-command macOS/Linux Antigravity installer
 │   ├── install.ps1           # One-command Windows PowerShell Antigravity installer
 │   ├── check_update.py       # Zero-dep, 24h ETag-cached GitHub Release checker
@@ -478,7 +526,7 @@ caliper/
 │   ├── caliper-design/       # Design router, 6 modules, DESIGN.md template, check_hig.py, check_ui.py & compare_interactions.py
 │   ├── caliper-backend/      # Backend router, 6 modules, SPEC.md & RUNBOOK.md templates & check_impact_trace.py
 │   └── caliper-security/     # Security router, 7 modules, SECURITY.md template, check_security.py, check_prepush.py & inspect_release_zip.py
-├── tests/                    # 15 offline unit test suites (85 tests)
+├── tests/                    # 16 offline unit test suites (96 tests)
 ├── hooks.json                # Antigravity SessionStart update hook (auto-active)
 ├── plugin.json               # Antigravity plugin manifest
 ├── LICENSE                   # MIT License

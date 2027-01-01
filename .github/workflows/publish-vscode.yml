@@ -96,7 +96,7 @@ jobs:
           text = text.replace("assets/banner.svg", f"{base}/banner-dark.png")
           text = text.replace("assets/logo.svg", f"{base}/logo-128.png")
           text = text.replace("assets/why-caliper-dark.svg", f"{base}/why-caliper-dark.png")
-          text = text.replace("assets/why-calipe.svg", f"{base}/why-caliper-dark.png")
+          text = text.replace("assets/why-caliper.svg", f"{base}/why-caliper-dark.png")
           text = text.replace("assets/loop-dark.svg", f"{base}/loop-dark.png")
           text = text.replace("assets/loop-light.svg", f"{base}/loop-dark.png")
           readme.write_text(text, encoding="utf-8")
@@ -135,3 +135,7 @@ jobs:
             --baseImagesUrl "https://github.com/monaalpatel/caliper/raw/${CHECKOUT_SHA}" \
             -o "${VSIX}"
           npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "${VSIX}"
+          # Open VSX publishing is intentionally deferred until:
+          # 1. Namespace "monaalpatel" is claimed on https://open-vsx.org
+          # 2. Initial publish is completed (PAT) or Open VSX Trusted Publishing (OIDC) is configured
+          # 3. An exact ovsx CLI version is pinned and the VSIX is tested in Cursor/Windsurf/VSCodium
