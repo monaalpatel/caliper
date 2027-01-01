@@ -9,7 +9,7 @@
 <h1 align="center">Caliper Agent Skills</h1>
 
 <p align="center">
-  <strong>Design (Apple HIG, WCAG 2.2) · Backend (APIs, DB, migrations) · Security (OWASP 2025, STRIDE, pre-push)</strong>
+  <strong>Design (WCAG 2.2, HIG, motion) · Backend (APIs, DB, migrations) · Security (OWASP 2025, pre-push, Ship Gate)</strong>
 </p>
 
 <p align="center">
@@ -65,6 +65,18 @@ Instead of dumping 60+ overlapping skill folders into every repository, Caliper 
 | Mistakes repeated on every new chat | **`.caliper/` Learned Rules writeback loop** |
 | Eyeballed contrast, targets, push & security checks | **`check_hig.py`, `check_security.py`, `check_prepush.py`, `check_release_evidence.py` & workflow evidence tools** |
 | Broken links, BOMs, and silent truncation | **GitHub Actions validating every PR (Python 3.11 & 3.12)** |
+
+### Context & Token Budget
+
+Measured from the repository (`~4 chars/token` estimate; `skills/**/*.md` totals 42 files / 29,010 words / `~52.4k` tokens, never loaded all at once):
+
+| Load Layer | Words | Est. Tokens |
+| :--- | ---: | ---: |
+| Always-on invariants (`rules/AGENTS.md`) | 770 | `~1.5k` |
+| Router only — `caliper-design` / `caliper-security` / `caliper-backend` | 329 / 353 / 760 | `~0.8k` / `~0.8k` / `~1.5k` |
+| Typical task (router + 1 avg module) — Design | ~1,399 | `~2.7k` |
+| Typical task (router + 1 avg module) — Backend | ~1,835 | `~3.4k` |
+| Typical task (router + 1 avg module) — Security | ~1,139 | `~2.3k` |
 
 ---
 
