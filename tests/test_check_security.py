@@ -263,6 +263,39 @@ class CheckSecurityTests(unittest.TestCase):
             for expected in ("SEC009", "SEC010", "SEC106", "SEC107", "SEC108", "SEC203"):
                 self.assertIn(expected, ids)
 
+    def test_generic_only_go_file_scans_secrets_and_reports_incomplete(self) -> None:
+        fake_gh = "gh" + "p_" + ("X1y2Z3w4" * 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "main.go").write_text(
+                "package main\n"
+                "// TODO: check comment ignored for secrets\n"
+                "func main() {}\n",
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["status"], "INCOMPLETE")
+            self.assertTrue(payload["coverage_incomplete"])
+            self.assertEqual(payload["files_scanned"], 1)
+            self.assertEqual(payload["skipped"]["generic_only_files"], 1)
+
+            human = _run(str(root))
+            self.assertEqual(human.returncode, 2)
+            self.assertIn("Partial coverage:", human.stdout)
+
+            (root / "main.go").write_text(
+                f'package main\nconst token = "{fake_gh}"\n',
+                encoding="utf-8",
+            )
+            blocked = _run(str(root), "--json")
+            self.assertEqual(blocked.returncode, 1)
+            b_payload = json.loads(blocked.stdout)
+            self.assertEqual(b_payload["status"], "BLOCKED")
+            self.assertTrue(b_payload["coverage_incomplete"])
+            self.assertIn("SEC002", {f["rule_id"] for f in b_payload["findings"]})
+
     def test_missing_path_exits_2(self) -> None:
         proc = _run("/nonexistent/caliper/target/path")
         self.assertEqual(proc.returncode, 2)

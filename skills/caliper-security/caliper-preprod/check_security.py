@@ -45,7 +45,27 @@ SKIP_DIRS = {
 }
 
 MAX_FILE_BYTES = 2 * 1024 * 1024
-SCAN_ERRORS = {"unreadable_directories", "unreadable_files", "oversized_files", "binary_files", "undecodable_files"}
+SCAN_ERRORS = {
+    "unreadable_directories",
+    "unreadable_files",
+    "oversized_files",
+    "binary_files",
+    "undecodable_files",
+    "generic_only_files",
+}
+
+GENERIC_CODE_EXTS = {
+    ".go",
+    ".java",
+    ".kt",
+    ".rb",
+    ".php",
+    ".cs",
+    ".c",
+    ".h",
+    ".cpp",
+    ".hpp",
+}
 
 CODE_EXTS = {
     ".py",
@@ -64,7 +84,7 @@ CODE_EXTS = {
     ".toml",
     ".json",
     ".env",
-}
+} | GENERIC_CODE_EXTS
 
 TEST_DIR_NAMES = {"tests", "test", "__tests__", "spec", "benches", "fixtures"}
 
@@ -164,7 +184,7 @@ def _is_test_path(rel_path: Path) -> bool:
     name = rel_path.name.lower()
     return (
         name.startswith("test_")
-        or name.endswith(("_test.py", "_test.rs", ".test.js", ".test.ts", ".test.tsx", ".spec.js", ".spec.ts", ".spec.tsx"))
+        or name.endswith(("_test.py", "_test.rs", "_test.go", ".test.js", ".test.ts", ".test.tsx", ".spec.js", ".spec.ts", ".spec.tsx"))
     )
 
 
@@ -178,9 +198,11 @@ def _line_ignored(line: str, rule_id: str) -> bool:
 
 def _is_comment_line(line: str, ext: str) -> bool:
     stripped = line.lstrip()
-    if ext in PY_EXTS or ext in SHELL_EXTS or ext in YAML_EXTS or ext == ".toml":
+    if ext in PY_EXTS or ext in SHELL_EXTS or ext in YAML_EXTS or ext in {".toml", ".rb"}:
         return stripped.startswith("#")
-    if ext in JS_EXTS or ext in RS_EXTS:
+    if ext == ".php":
+        return stripped.startswith(("//", "/*", "*", "#"))
+    if ext in JS_EXTS or ext in RS_EXTS or ext in GENERIC_CODE_EXTS:
         return stripped.startswith(("//", "/*", "*"))
     if ext == ".sql":
         return stripped.startswith("--")
@@ -333,6 +355,9 @@ def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Findin
             continue
 
         ext = path.suffix.lower()
+        if ext in GENERIC_CODE_EXTS:
+            # Generic rules run (secrets, credentials, markers), but language-specific rules do not.
+            coverage.skipped["generic_only_files"] += 1
         is_test = _is_test_path(rel)
         is_self = path.resolve() == Path(__file__).resolve()
         lines = text.splitlines()
@@ -516,7 +541,13 @@ def main(argv: list[str] | None = None) -> int:
     if coverage.skipped:
         print("Skipped: " + ", ".join(f"{reason}={count}" for reason, count in sorted(coverage.skipped.items())))
     if coverage.incomplete:
-        print("Coverage incomplete: no nonempty source files scanned or some selected inputs could not be scanned.")
+        if coverage.skipped.get("generic_only_files"):
+            print(
+                f"Partial coverage: {coverage.skipped['generic_only_files']} file(s) checked for "
+                "secrets/credentials/markers only (no language-specific rules)."
+            )
+        else:
+            print("Coverage incomplete: no nonempty source files scanned or some selected inputs could not be scanned.")
     if findings:
         for f in findings:
             print(f"  [{f.severity.upper():8s}] {f.rule_id} {f.file}:{f.line} — {f.message}")

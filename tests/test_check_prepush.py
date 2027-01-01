@@ -104,6 +104,43 @@ class CheckPrepushTests(unittest.TestCase):
             self.assertEqual(report["scope"], "all")
             self.assertTrue(any(f["rule"] == "OW-KEY-FILE" for f in report["findings"]))
 
+    def test_go_file_blocks_secrets_and_never_false_passes(self) -> None:
+        fake_gh = "gh" + "p_" + ("A1b2C3d4" * 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "main.go").write_text(
+                "package main\nfunc main() {}\n",
+                encoding="utf-8",
+            )
+            code_clean, report_clean = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code_clean, 2)
+            self.assertEqual(report_clean["verdict"], "INCOMPLETE")
+            self.assertFalse(report_clean["security_scan_ok"])
+            self.assertTrue(any("secrets/credentials/markers only" in n for n in report_clean["notes"]))
+
+            (repo / "main.go").write_text(
+                f'package main\nconst token = "{fake_gh}"\n',
+                encoding="utf-8",
+            )
+            code_secret, report_secret = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code_secret, 1)
+            self.assertEqual(report_secret["verdict"], "BLOCKED")
+            rules = {f["rule"] for f in report_secret["findings"]}
+            self.assertIn("SEC002", rules)
+            self.assertNotIn("SEC-SCAN", rules)
+
+    def test_binary_python_file_marks_overwatch_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "blob.py").write_bytes(b"\x00binary")
+            code, report = _run_overwatch(repo, "--base", "main")
+            self.assertEqual(code, 2)
+            self.assertEqual(report["verdict"], "INCOMPLETE")
+            self.assertFalse(report["security_scan_ok"])
+            self.assertTrue(any("did not complete" in n for n in report["notes"]))
+
     def test_invalid_flag_like_base_ref_exits_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
