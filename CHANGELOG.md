@@ -2,6 +2,11 @@
 
 All notable changes to Caliper follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.11.0] - 2027-01-01
+
+### Added
+- feat: fix Marketplace README, Overwatch Go coverage, init.py, SARIF & reusable CI (#36)
+
 ## [2.10.0] - 2026-12-31
 
 ### Added
