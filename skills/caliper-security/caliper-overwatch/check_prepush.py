@@ -345,6 +345,54 @@ def _check_missing_tests(files: list[str], scan_all: bool) -> list[str]:
     return [f"{len(touched_code)} source file(s) changed with no matching test updates."]
 
 
+def _split_location(raw: str) -> tuple[str, int | None]:
+    if ":" in raw:
+        head, tail = raw.rsplit(":", 1)
+        if tail.isdigit() and head:
+            return head, int(tail)
+    return raw, None
+
+
+def _to_sarif(findings: list[dict[str, Any]]) -> dict[str, Any]:
+    rules_by_id: dict[str, dict[str, Any]] = {}
+    results: list[dict[str, Any]] = []
+    for item in findings:
+        rule_id = str(item.get("rule", "OW-CHECK"))
+        message = str(item.get("message", "Overwatch finding."))
+        severity = str(item.get("severity", "medium")).lower()
+        uri, line = _split_location(str(item.get("location", "")))
+        rules_by_id.setdefault(
+            rule_id,
+            {"id": rule_id, "shortDescription": {"text": message}},
+        )
+        phys: dict[str, Any] = {"artifactLocation": {"uri": uri}}
+        if line is not None and line >= 1:
+            phys["region"] = {"startLine": line}
+        results.append(
+            {
+                "ruleId": rule_id,
+                "level": "error" if severity in {"critical", "high"} else "warning",
+                "message": {"text": message},
+                "locations": [{"physicalLocation": phys}],
+            }
+        )
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "caliper-overwatch",
+                        "rules": [rules_by_id[k] for k in sorted(rules_by_id)],
+                    }
+                },
+                "results": results,
+            }
+        ],
+    }
+
+
 def _format_human(report: dict[str, Any]) -> str:
     lines = [
         f"OVERWATCH: {report['verdict']} (scope: {report['scope']}, head: {report['head']})",
@@ -369,7 +417,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--base", default=None, help="Base Git ref to diff against (default: upstream/main)")
     parser.add_argument("--all", action="store_true", dest="scan_all", help="Scan all tracked files")
     parser.add_argument("--fail-on", choices=("critical", "high", "medium"), default="high")
-    parser.add_argument("--json", action="store_true", help="Emit JSON report")
+    fmt_group = parser.add_mutually_exclusive_group()
+    fmt_group.add_argument("--json", action="store_true", help="Emit JSON report")
+    fmt_group.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 report")
     args = parser.parse_args(argv[1:])
 
     repo = Path(args.repo).resolve()
@@ -434,6 +484,8 @@ def main(argv: list[str]) -> int:
     }
     if args.json:
         print(json.dumps(report, indent=2))
+    elif args.sarif:
+        print(json.dumps(_to_sarif(findings), indent=2))
     else:
         print(_format_human(report))
     return exit_code

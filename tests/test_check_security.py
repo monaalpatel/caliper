@@ -296,6 +296,22 @@ class CheckSecurityTests(unittest.TestCase):
             self.assertTrue(b_payload["coverage_incomplete"])
             self.assertIn("SEC002", {f["rule_id"] for f in b_payload["findings"]})
 
+    def test_sarif_output_is_valid_and_omits_source_text(self) -> None:
+        secret = "SYNTHETIC_SARIF_SECRET_4821"
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "cfg.py"
+            source.write_text(f'api_key = "{secret}"\n', encoding="utf-8")
+            proc = _run(str(source), "--sarif")
+            self.assertEqual(proc.returncode, 1)
+            self.assertNotIn(secret, proc.stdout + proc.stderr)
+            sarif = json.loads(proc.stdout)
+            self.assertEqual(sarif["version"], "2.1.0")
+            run = sarif["runs"][0]
+            self.assertEqual(run["tool"]["driver"]["name"], "caliper-security")
+            self.assertEqual(run["results"][0]["ruleId"], "SEC003")
+            self.assertEqual(run["results"][0]["level"], "error")
+            self.assertEqual(run["results"][0]["locations"][0]["physicalLocation"]["region"]["startLine"], 1)
+
     def test_missing_path_exits_2(self) -> None:
         proc = _run("/nonexistent/caliper/target/path")
         self.assertEqual(proc.returncode, 2)

@@ -484,12 +484,54 @@ def _summarize(findings: list[Finding]) -> dict[str, int]:
     return counts
 
 
+def _to_sarif(findings: list[Finding]) -> dict[str, object]:
+    rules_by_id: dict[str, dict[str, object]] = {}
+    results: list[dict[str, object]] = []
+    for f in findings:
+        rules_by_id.setdefault(
+            f.rule_id,
+            {"id": f.rule_id, "shortDescription": {"text": f.message}},
+        )
+        results.append(
+            {
+                "ruleId": f.rule_id,
+                "level": "error" if f.severity in {"critical", "high"} else "warning",
+                "message": {"text": f.message},
+                "locations": [
+                    {
+                        "physicalLocation": {
+                            "artifactLocation": {"uri": f.file},
+                            "region": {"startLine": max(1, f.line)},
+                        }
+                    }
+                ],
+            }
+        )
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "caliper-security",
+                        "rules": [rules_by_id[k] for k in sorted(rules_by_id)],
+                    }
+                },
+                "results": results,
+            }
+        ],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Caliper zero-dependency static security & pre-production scanner."
     )
     parser.add_argument("path", help="File or directory to scan")
-    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    fmt_group = parser.add_mutually_exclusive_group()
+    fmt_group.add_argument("--json", action="store_true", help="Emit JSON output")
+    fmt_group.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 output")
     parser.add_argument(
         "--fail-on",
         choices=("critical", "high", "medium"),
@@ -531,6 +573,9 @@ def main(argv: list[str] | None = None) -> int:
             "findings": [asdict(f) for f in findings],
         }
         print(json.dumps(payload, indent=2))
+        return exit_code
+    if args.sarif:
+        print(json.dumps(_to_sarif(findings), indent=2))
         return exit_code
 
     print(

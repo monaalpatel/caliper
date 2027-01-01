@@ -141,6 +141,32 @@ class CheckPrepushTests(unittest.TestCase):
             self.assertFalse(report["security_scan_ok"])
             self.assertTrue(any("did not complete" in n for n in report["notes"]))
 
+    def test_sarif_output_includes_line_and_file_level_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / ".env").write_text("SECRET_TOKEN=example\n", encoding="utf-8")
+            (repo / "app.py").write_text("<<<<<<< HEAD\nx = 1\n=======\nx = 2\n>>>>>>> feat\n", encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(repo), "--base", "main", "--sarif"],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            self.assertEqual(proc.returncode, 1)
+            sarif = json.loads(proc.stdout)
+            self.assertEqual(sarif["version"], "2.1.0")
+            run = sarif["runs"][0]
+            self.assertEqual(run["tool"]["driver"]["name"], "caliper-overwatch")
+            by_rule = {r["ruleId"]: r for r in run["results"]}
+            self.assertIn("OW-SECRET-FILE", by_rule)
+            self.assertNotIn("region", by_rule["OW-SECRET-FILE"]["locations"][0]["physicalLocation"])
+            self.assertEqual(
+                by_rule["OW-CONFLICT-MARKER"]["locations"][0]["physicalLocation"]["region"]["startLine"],
+                1,
+            )
+
     def test_invalid_flag_like_base_ref_exits_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
