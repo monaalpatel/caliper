@@ -85,6 +85,40 @@ class SkillInstallSmokeTests(unittest.TestCase):
                     escaped.append(f"{md.relative_to(self.installed)} -> missing {target}")
         self.assertEqual(escaped, [], f"Links broken in standalone install: {escaped}")
 
+    def test_cross_pillar_links_are_explicitly_tracked(self) -> None:
+        """Keep pillar dependencies visible so single-pillar installs stay honest."""
+        expected_cross_pillar = {
+            "caliper-design": {
+                ("caliper-design/caliper-copy/SKILL.md", "caliper-backend"),
+            },
+            "caliper-backend": set(),
+            "caliper-security": {
+                ("caliper-security/caliper-crypto/SKILL.md", "caliper-backend"),
+                ("caliper-security/caliper-overwatch/SKILL.md", "caliper-backend"),
+                ("caliper-security/caliper-overwatch/SKILL.md", "caliper-design"),
+                ("caliper-security/caliper-preprod/SKILL.md", "caliper-backend"),
+                ("caliper-security/caliper-preprod/SKILL.md", "caliper-design"),
+            },
+        }
+        actual: dict[str, set[tuple[str, str]]] = {r: set() for r in ROUTERS}
+        for router in ROUTERS:
+            for md in sorted((self.installed / router).rglob("*.md")):
+                text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.S)
+                for target in LINK_RE.findall(text):
+                    if target.startswith(("http://", "https://", "mailto:", "#")):
+                        continue
+                    target_path = target.split("#", 1)[0].split("?", 1)[0]
+                    if not target_path:
+                        continue
+                    resolved = (md.parent / target_path).resolve()
+                    try:
+                        rel = resolved.relative_to(self.installed)
+                    except ValueError:
+                        continue
+                    if rel.parts and rel.parts[0] in ROUTERS and rel.parts[0] != router:
+                        actual[router].add((md.relative_to(self.installed).as_posix(), rel.parts[0]))
+        self.assertEqual(actual, expected_cross_pillar)
+
     def test_no_repo_relative_python_skill_paths(self) -> None:
         hits: list[str] = []
         for md in sorted(self.installed.rglob("*.md")):
