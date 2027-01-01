@@ -308,9 +308,77 @@ class CheckSecurityTests(unittest.TestCase):
             self.assertEqual(sarif["version"], "2.1.0")
             run = sarif["runs"][0]
             self.assertEqual(run["tool"]["driver"]["name"], "caliper-security")
+            self.assertTrue(run["invocations"][0]["executionSuccessful"])
+            self.assertEqual(run["invocations"][0]["toolExecutionNotifications"], [])
             self.assertEqual(run["results"][0]["ruleId"], "SEC003")
             self.assertEqual(run["results"][0]["level"], "error")
             self.assertEqual(run["results"][0]["locations"][0]["physicalLocation"]["region"]["startLine"], 1)
+
+    def test_allow_partial_and_sarif_notifications(self) -> None:
+        fake_gh = "gh" + "p_" + ("P1q2R3s4" * 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "main.go").write_text("package main\nfunc main() {}\n", encoding="utf-8")
+
+            # Clean Go with --allow-partial exits 0 with PARTIAL (never PASS)
+            proc = _run(str(root), "--allow-partial", "--json")
+            self.assertEqual(proc.returncode, 0)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["status"], "PARTIAL")
+            self.assertTrue(payload["coverage_incomplete"])
+            self.assertTrue(payload["partial_allowed"])
+
+            # SARIF records warning notification even with zero results
+            sarif_proc = _run(str(root), "--allow-partial", "--sarif")
+            self.assertEqual(sarif_proc.returncode, 0)
+            inv = json.loads(sarif_proc.stdout)["runs"][0]["invocations"][0]
+            self.assertTrue(inv["executionSuccessful"])
+            self.assertEqual(inv["toolExecutionNotifications"][0]["level"], "warning")
+            self.assertIn("Partial coverage", inv["toolExecutionNotifications"][0]["message"]["text"])
+
+            # Real scan error still fails with INCOMPLETE (exit 2) and executionSuccessful=False
+            (root / "bad.py").write_bytes(b"\x00binary")
+            err_proc = _run(str(root), "--allow-partial", "--json")
+            self.assertEqual(err_proc.returncode, 2)
+            self.assertEqual(json.loads(err_proc.stdout)["status"], "INCOMPLETE")
+            err_sarif = json.loads(_run(str(root), "--allow-partial", "--sarif").stdout)["runs"][0]["invocations"][0]
+            self.assertFalse(err_sarif["executionSuccessful"])
+            self.assertTrue(any(n["level"] == "error" for n in err_sarif["toolExecutionNotifications"]))
+
+            # Secret in Go still blocks even with --allow-partial
+            (root / "main.go").write_text(f'package main\nconst t = "{fake_gh}"\n', encoding="utf-8")
+            blk = _run(str(root), "--allow-partial", "--json")
+            self.assertEqual(blk.returncode, 1)
+            self.assertEqual(json.loads(blk.stdout)["status"], "BLOCKED")
+
+    def test_db_url_credentials_and_node_child_process_exec(self) -> None:
+        fake_pwd = "S3cr3tDbPass99"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "db.go").write_text(
+                f'package main\nconst dsn = "postgres://admin:{fake_pwd}@db.internal:5432/app"\n'
+                'const safe = "postgres://user:example@localhost:5432/app"\n'
+                'const env = "redis://:${REDIS_PASSWORD}@localhost:6379"\n',
+                encoding="utf-8",
+            )
+            (root / "run.js").write_text(
+                "import { execSync } from 'node:child_process';\n"
+                "export function run(cmd) { return execSync(cmd); }\n"
+                "export function parse(re, s) { return re.exec(s); }\n",
+                encoding="utf-8",
+            )
+            (root / "direct.ts").write_text(
+                "const out = child_process.exec(userCmd);\n",
+                encoding="utf-8",
+            )
+            proc = _run(str(root), "--json")
+            self.assertEqual(proc.returncode, 1)
+            self.assertNotIn(fake_pwd, proc.stdout + proc.stderr)
+            findings = json.loads(proc.stdout)["findings"]
+            db_hits = [(f["file"], f["line"], f["rule_id"]) for f in findings if f["rule_id"] == "SEC011"]
+            self.assertEqual(db_hits, [("db.go", 2, "SEC011")])
+            exec_hits = {(f["file"], f["line"]) for f in findings if f["rule_id"] == "SEC005"}
+            self.assertEqual(exec_hits, {("run.js", 2), ("direct.ts", 1)})
 
     def test_missing_path_exits_2(self) -> None:
         proc = _run("/nonexistent/caliper/target/path")

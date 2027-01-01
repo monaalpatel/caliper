@@ -45,14 +45,14 @@ SKIP_DIRS = {
 }
 
 MAX_FILE_BYTES = 2 * 1024 * 1024
-SCAN_ERRORS = {
+REAL_SCAN_ERRORS = {
     "unreadable_directories",
     "unreadable_files",
     "oversized_files",
     "binary_files",
     "undecodable_files",
-    "generic_only_files",
 }
+SCAN_ERRORS = REAL_SCAN_ERRORS | {"generic_only_files"}
 
 GENERIC_CODE_EXTS = {
     ".go",
@@ -115,6 +115,10 @@ CRED_ASSIGN_RE = re.compile(
     (["'])([^"'\r\n]{8,})\1
     """
 )
+DB_URL_CRED_RE = re.compile(
+    r"""(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?)://"""
+    r"""[^/\s:@"'`]*:([^/\s@"'`]{4,})@[^/\s"'`]+"""
+)
 
 PY_EXTS = {".py"}
 JS_EXTS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
@@ -133,6 +137,8 @@ SUBPROCESS_SHELL_RE = re.compile(r"""subprocess\.\w+\([^)]*shell\s*=\s*True""")
 OS_SYSTEM_RE = re.compile(r"""\bos\.system\s*\(""")
 EVAL_EXEC_PY_RE = re.compile(r"""(?<![.\w])(?:eval|exec)\s*\(""")
 EVAL_JS_RE = re.compile(r"""(?<![.\w])(?:eval|new\s+Function)\s*\(""")
+NODE_CHILD_PROC_RE = re.compile(r"""\bchild_process\.(?:exec|execSync)\s*\(""")
+NODE_EXEC_CALL_RE = re.compile(r"""(?<![.\w])(?:exec|execSync)\s*\(""")
 PICKLE_LOAD_RE = re.compile(r"""\b(?:pickle|marshal|cPickle)\.loads?\s*\(""")
 XSS_SINK_RE = re.compile(r"""(?:dangerouslySetInnerHTML|\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\()""")
 JS_URI_SINK_RE = re.compile(r"""(?:insertAdjacentHTML\s*\(|["']javascript:\s*[^"']*["'])""", re.I)
@@ -173,8 +179,16 @@ class ScanCoverage:
     skipped: Counter[str] = field(default_factory=Counter)
 
     @property
+    def has_real_errors(self) -> bool:
+        return self.files_scanned == 0 or bool(REAL_SCAN_ERRORS.intersection(self.skipped))
+
+    @property
+    def has_generic_only(self) -> bool:
+        return bool(self.skipped.get("generic_only_files"))
+
+    @property
     def incomplete(self) -> bool:
-        return self.files_scanned == 0 or bool(SCAN_ERRORS.intersection(self.skipped))
+        return self.has_real_errors or self.has_generic_only
 
 
 def _is_test_path(rel_path: Path) -> bool:
@@ -405,6 +419,11 @@ def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Findin
                     val = cred_match.group(2)
                     if not _PLACEHOLDER_WORDS.search(val) and not val.startswith(("$", "{", "os.", "env")):
                         _add(findings, line, "SEC003", "critical", "SEC", rel_str, lineno, "Possible hardcoded credential or secret assignment")
+                db_match = DB_URL_CRED_RE.search(line)
+                if db_match:
+                    pwd = db_match.group(1)
+                    if not _PLACEHOLDER_WORDS.search(pwd) and not pwd.startswith(("$", "{", "%", "<")):
+                        _add(findings, line, "SEC011", "critical", "SEC", rel_str, lineno, "Possible hardcoded credentials in connection URL")
 
             # SQL string formatting / interpolation
             for exts, sql_re in SQL_INTERP_PATTERNS:
@@ -432,6 +451,8 @@ def scan_path(target: Path, coverage: ScanCoverage | None = None) -> list[Findin
                     _add(findings, line, "SEC009", "critical", "SEC", rel_str, lineno, "insertAdjacentHTML or javascript: URI XSS sink")
                 if not is_test and EVAL_JS_RE.search(line):
                     _add(findings, line, "SEC006", "critical", "SEC", rel_str, lineno, "Dynamic code execution via eval()/new Function()")
+                if NODE_CHILD_PROC_RE.search(line) or ("child_process" in text and NODE_EXEC_CALL_RE.search(line)):
+                    _add(findings, line, "SEC005", "critical", "SEC", rel_str, lineno, "Shell command execution via child_process exec/execSync (use execFile/spawn with argument array)")
 
             # Rust checks
             if ext in RS_EXTS:
@@ -484,7 +505,7 @@ def _summarize(findings: list[Finding]) -> dict[str, int]:
     return counts
 
 
-def _to_sarif(findings: list[Finding]) -> dict[str, object]:
+def _to_sarif(findings: list[Finding], coverage: ScanCoverage) -> dict[str, object]:
     rules_by_id: dict[str, dict[str, object]] = {}
     results: list[dict[str, object]] = []
     for f in findings:
@@ -507,6 +528,29 @@ def _to_sarif(findings: list[Finding]) -> dict[str, object]:
                 ],
             }
         )
+    notifications: list[dict[str, object]] = []
+    if coverage.has_generic_only:
+        notifications.append(
+            {
+                "level": "warning",
+                "message": {
+                    "text": (
+                        f"Partial coverage: {coverage.skipped['generic_only_files']} file(s) checked for "
+                        "secrets, credentials, and markers only; language-specific rules are not implemented."
+                    )
+                },
+            }
+        )
+    if coverage.has_real_errors:
+        detail = ", ".join(
+            f"{k}={coverage.skipped[k]}" for k in sorted(REAL_SCAN_ERRORS) if coverage.skipped.get(k)
+        )
+        text = (
+            f"Scan incomplete ({detail})."
+            if detail
+            else "Scan incomplete: no nonempty source files scanned."
+        )
+        notifications.append({"level": "error", "message": {"text": text}})
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
@@ -518,6 +562,12 @@ def _to_sarif(findings: list[Finding]) -> dict[str, object]:
                         "rules": [rules_by_id[k] for k in sorted(rules_by_id)],
                     }
                 },
+                "invocations": [
+                    {
+                        "executionSuccessful": not coverage.has_real_errors,
+                        "toolExecutionNotifications": notifications,
+                    }
+                ],
                 "results": results,
             }
         ],
@@ -538,6 +588,11 @@ def main(argv: list[str] | None = None) -> int:
         default="high",
         help="Minimum severity that triggers exit code 1 (default: high)",
     )
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Exit 0 with status PARTIAL when the only gap is generic-only language coverage (still fails on findings and real scan errors)",
+    )
     args = parser.parse_args(argv)
 
     target = Path(args.path).expanduser().resolve()
@@ -555,8 +610,13 @@ def main(argv: list[str] | None = None) -> int:
     blocking = [f for f in findings if SEVERITY_RANK[f.severity] >= threshold]
     if blocking:
         status, exit_code = "BLOCKED", 1
-    elif coverage.incomplete:
+    elif coverage.has_real_errors:
         status, exit_code = "INCOMPLETE", 2
+    elif coverage.has_generic_only:
+        if args.allow_partial:
+            status, exit_code = "PARTIAL", 0
+        else:
+            status, exit_code = "INCOMPLETE", 2
     else:
         status, exit_code = "PASS", 0
 
@@ -570,12 +630,13 @@ def main(argv: list[str] | None = None) -> int:
             "files_scanned": coverage.files_scanned,
             "skipped": dict(coverage.skipped),
             "coverage_incomplete": coverage.incomplete,
+            "partial_allowed": args.allow_partial,
             "findings": [asdict(f) for f in findings],
         }
         print(json.dumps(payload, indent=2))
         return exit_code
     if args.sarif:
-        print(json.dumps(_to_sarif(findings), indent=2))
+        print(json.dumps(_to_sarif(findings, coverage), indent=2))
         return exit_code
 
     print(
@@ -585,14 +646,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     if coverage.skipped:
         print("Skipped: " + ", ".join(f"{reason}={count}" for reason, count in sorted(coverage.skipped.items())))
-    if coverage.incomplete:
-        if coverage.skipped.get("generic_only_files"):
-            print(
-                f"Partial coverage: {coverage.skipped['generic_only_files']} file(s) checked for "
-                "secrets/credentials/markers only (no language-specific rules)."
-            )
-        else:
-            print("Coverage incomplete: no nonempty source files scanned or some selected inputs could not be scanned.")
+    if coverage.has_generic_only:
+        print(
+            f"Partial coverage: {coverage.skipped['generic_only_files']} file(s) checked for "
+            "secrets/credentials/markers only (no language-specific rules)."
+        )
+    if coverage.has_real_errors:
+        print("Coverage incomplete: no nonempty source files scanned or some selected inputs could not be scanned.")
     if findings:
         for f in findings:
             print(f"  [{f.severity.upper():8s}] {f.rule_id} {f.file}:{f.line} — {f.message}")

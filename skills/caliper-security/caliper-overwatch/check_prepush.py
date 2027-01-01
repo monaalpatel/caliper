@@ -301,12 +301,21 @@ def _run_security_scanner(
 
         skipped = payload.get("skipped") if isinstance(payload.get("skipped"), dict) else {}
         file_generic = int(skipped.get("generic_only_files", 0))
+        files_scanned = int(payload.get("files_scanned", payload.get("scanned_files", 0)))
         generic_only_count += file_generic
+        real_error_keys = (
+            "unreadable_directories",
+            "unreadable_files",
+            "oversized_files",
+            "binary_files",
+            "undecodable_files",
+        )
         if proc.returncode == 2 or payload.get("coverage_incomplete"):
             all_ok = False
-            if not file_generic or any(
-                k != "generic_only_files" and k in {"unreadable_directories", "unreadable_files", "oversized_files", "binary_files", "undecodable_files"}
-                for k in skipped
+            if (
+                files_scanned == 0
+                or not file_generic
+                or any(skipped.get(k) for k in real_error_keys)
             ):
                 scanner_error = True
 
@@ -353,7 +362,12 @@ def _split_location(raw: str) -> tuple[str, int | None]:
     return raw, None
 
 
-def _to_sarif(findings: list[dict[str, Any]]) -> dict[str, Any]:
+def _to_sarif(
+    findings: list[dict[str, Any]],
+    *,
+    scanner_error: bool,
+    generic_only_count: int,
+) -> dict[str, Any]:
     rules_by_id: dict[str, dict[str, Any]] = {}
     results: list[dict[str, Any]] = []
     for item in findings:
@@ -376,6 +390,26 @@ def _to_sarif(findings: list[dict[str, Any]]) -> dict[str, Any]:
                 "locations": [{"physicalLocation": phys}],
             }
         )
+    notifications: list[dict[str, Any]] = []
+    if generic_only_count:
+        notifications.append(
+            {
+                "level": "warning",
+                "message": {
+                    "text": (
+                        f"Partial coverage: {generic_only_count} source file(s) checked for "
+                        "secrets/credentials/markers only; language-specific security rules are not implemented."
+                    )
+                },
+            }
+        )
+    if scanner_error:
+        notifications.append(
+            {
+                "level": "error",
+                "message": {"text": "check_security.py did not complete; security scan coverage is incomplete."},
+            }
+        )
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
@@ -387,6 +421,12 @@ def _to_sarif(findings: list[dict[str, Any]]) -> dict[str, Any]:
                         "rules": [rules_by_id[k] for k in sorted(rules_by_id)],
                     }
                 },
+                "invocations": [
+                    {
+                        "executionSuccessful": not scanner_error,
+                        "toolExecutionNotifications": notifications,
+                    }
+                ],
                 "results": results,
             }
         ],
@@ -417,6 +457,11 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--base", default=None, help="Base Git ref to diff against (default: upstream/main)")
     parser.add_argument("--all", action="store_true", dest="scan_all", help="Scan all tracked files")
     parser.add_argument("--fail-on", choices=("critical", "high", "medium"), default="high")
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Exit 0 with verdict PARTIAL when the only gap is generic-only language coverage (still fails on findings and real scan errors)",
+    )
     fmt_group = parser.add_mutually_exclusive_group()
     fmt_group.add_argument("--json", action="store_true", help="Emit JSON report")
     fmt_group.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 report")
@@ -464,9 +509,16 @@ def main(argv: list[str]) -> int:
     if blocking:
         verdict = "BLOCKED"
         exit_code = 1
-    elif not sec_ok:
+    elif scanner_error:
         verdict = "INCOMPLETE"
         exit_code = 2
+    elif generic_only_count:
+        if args.allow_partial:
+            verdict = "PARTIAL"
+            exit_code = 0
+        else:
+            verdict = "INCOMPLETE"
+            exit_code = 2
     else:
         verdict = "PASS"
         exit_code = 0
@@ -478,6 +530,8 @@ def main(argv: list[str]) -> int:
         "fail_on": args.fail_on,
         "files_checked": len(files),
         "security_scan_ok": sec_ok,
+        "partial_coverage": bool(generic_only_count),
+        "partial_allowed": args.allow_partial,
         "blocking_count": len(blocking),
         "findings": findings,
         "notes": notes,
@@ -485,7 +539,7 @@ def main(argv: list[str]) -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     elif args.sarif:
-        print(json.dumps(_to_sarif(findings), indent=2))
+        print(json.dumps(_to_sarif(findings, scanner_error=scanner_error, generic_only_count=generic_only_count), indent=2))
     else:
         print(_format_human(report))
     return exit_code

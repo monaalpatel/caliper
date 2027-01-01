@@ -159,6 +159,7 @@ class CheckPrepushTests(unittest.TestCase):
             self.assertEqual(sarif["version"], "2.1.0")
             run = sarif["runs"][0]
             self.assertEqual(run["tool"]["driver"]["name"], "caliper-overwatch")
+            self.assertTrue(run["invocations"][0]["executionSuccessful"])
             by_rule = {r["ruleId"]: r for r in run["results"]}
             self.assertIn("OW-SECRET-FILE", by_rule)
             self.assertNotIn("region", by_rule["OW-SECRET-FILE"]["locations"][0]["physicalLocation"])
@@ -166,6 +167,44 @@ class CheckPrepushTests(unittest.TestCase):
                 by_rule["OW-CONFLICT-MARKER"]["locations"][0]["physicalLocation"]["region"]["startLine"],
                 1,
             )
+
+    def test_allow_partial_distinguishes_language_gap_from_real_errors(self) -> None:
+        fake_gh = "gh" + "p_" + ("K1l2M3n4" * 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _init_repo(repo)
+            (repo / "main.go").write_text("package main\nfunc main() {}\n", encoding="utf-8")
+
+            code_partial, report_partial = _run_overwatch(repo, "--base", "main", "--allow-partial")
+            self.assertEqual(code_partial, 0)
+            self.assertEqual(report_partial["verdict"], "PARTIAL")
+            self.assertTrue(report_partial["partial_coverage"])
+            self.assertTrue(report_partial["partial_allowed"])
+            self.assertFalse(report_partial["security_scan_ok"])
+
+            sarif_proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(repo), "--base", "main", "--allow-partial", "--sarif"],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            self.assertEqual(sarif_proc.returncode, 0)
+            inv = json.loads(sarif_proc.stdout)["runs"][0]["invocations"][0]
+            self.assertTrue(inv["executionSuccessful"])
+            self.assertEqual(inv["toolExecutionNotifications"][0]["level"], "warning")
+
+            # Binary file still forces INCOMPLETE (exit 2) even with --allow-partial
+            (repo / "blob.py").write_bytes(b"\x00binary")
+            code_err, report_err = _run_overwatch(repo, "--base", "main", "--allow-partial")
+            self.assertEqual(code_err, 2)
+            self.assertEqual(report_err["verdict"], "INCOMPLETE")
+
+            # Secret in Go still forces BLOCKED (exit 1) even with --allow-partial
+            (repo / "main.go").write_text(f'package main\nconst t = "{fake_gh}"\n', encoding="utf-8")
+            code_blk, report_blk = _run_overwatch(repo, "--base", "main", "--allow-partial")
+            self.assertEqual(code_blk, 1)
+            self.assertEqual(report_blk["verdict"], "BLOCKED")
 
     def test_invalid_flag_like_base_ref_exits_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
